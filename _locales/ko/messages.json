@@ -283,5 +283,13 @@
   },
   "rateUs": {
     "message": "평가하기"
+  },
+  "thanksTitle": {
+    "message": "함께해 주셔서 감사합니다",
+    "description": "Title of the post-update thank-you card."
+  },
+  "thanksText": {
+    "message": "Voice to Text를 사용해 주셔서 감사합니다 — 도움이 되기를 바랍니다. 긍정적인 평가나 작은 후원은 큰 힘이 되지만, 확장 프로그램을 사용해 주시는 것 자체가 이미 저희에게 큰 보상입니다.",
+    "description": "Body of the post-update thank-you card."
   }
 }

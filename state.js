@@ -15,6 +15,7 @@ let state = {
   wordReplacements: [],
   hasSeenOnboarding: false,
   hasSeenReviewPrompt: false,
+  lastSeenVersion: '',
   theme: 'system',
   uiLanguage: 'auto',
   floatingButtonX: undefined,

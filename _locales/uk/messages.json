@@ -283,5 +283,13 @@
   },
   "rateUs": {
     "message": "Оцінити"
+  },
+  "thanksTitle": {
+    "message": "Дякуємо, що ви з нами",
+    "description": "Title of the post-update thank-you card."
+  },
+  "thanksText": {
+    "message": "Дякуємо, що користуєтеся Voice to Text — сподіваємося, він вам допомагає. Позитивна оцінка чи невеликий донат будуть дуже цінними, але сам факт, що ви користуєтеся розширенням — уже велика нагорода для нас.",
+    "description": "Body of the post-update thank-you card."
   }
 }

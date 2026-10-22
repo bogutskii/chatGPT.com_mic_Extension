@@ -283,5 +283,13 @@
   },
   "rateUs": {
     "message": "给我们评分"
+  },
+  "thanksTitle": {
+    "message": "感谢您的陪伴",
+    "description": "Title of the post-update thank-you card."
+  },
+  "thanksText": {
+    "message": "感谢您使用 Voice to Text — 希望它对您有所帮助。一个好评或一笔小小的捐助都将非常宝贵，但您使用这个扩展本身就是对我们最大的奖励。",
+    "description": "Body of the post-update thank-you card."
   }
 }

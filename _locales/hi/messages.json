@@ -283,5 +283,13 @@
   },
   "rateUs": {
     "message": "रेटिंग दें"
+  },
+  "thanksTitle": {
+    "message": "हमारे साथ रहने के लिए धन्यवाद",
+    "description": "Title of the post-update thank-you card."
+  },
+  "thanksText": {
+    "message": "Voice to Text इस्तेमाल करने के लिए धन्यवाद — हमें उम्मीद है कि यह आपकी मदद करता है। एक सकारात्मक रेटिंग या छोटा-सा दान बहुत मूल्यवान होगा, लेकिन एक्सटेंशन का उपयोग करना ही हमारे लिए सबसे बड़ा इनाम है।",
+    "description": "Body of the post-update thank-you card."
   }
 }

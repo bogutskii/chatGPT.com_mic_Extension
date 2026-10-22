@@ -1,5 +1,43 @@
 // Changelog data per version and locale
 const CHANGELOG_DATA = {
+  '2.9': {
+    en: [
+      'Fixed auto-send on ChatGPT and DeepSeek: the silence timer now performs a real send (pointer events + Enter fallback) instead of just clearing the input, and the picker can no longer hit the extension\'s own floating buttons instead of the site\'s send button.',
+      'Interface language, mic position memory, edge-snapping and review prompts land together in this release.',
+    ],
+    ru: [
+      'Исправлена автоотправка в ChatGPT и DeepSeek: таймер теперь реально отправляет сообщение (pointer-события + Enter), а не просто очищает поле, и больше не может кликнуть по нашим плавающим кнопкам вместо кнопки отправки сайта.',
+      'В этот релиз вошли выбор языка интерфейса, запоминание позиции микрофона, прилипание к краям и призыв оценить расширение.',
+    ],
+    uk: [
+      'Виправлено автовідправку в ChatGPT і DeepSeek: таймер тепер справді надсилає повідомлення (pointer-події + Enter), а не просто очищає поле, і більше не може клацнути по наших плаваючих кнопках замість кнопки надсилання сайту.',
+      'У цей реліз увійшли вибір мови інтерфейсу, запам\'ятовування позиції мікрофона, прилипання до країв і прохання оцінити розширення.',
+    ],
+    es: [
+      'Corregido el envío automático en ChatGPT y DeepSeek: el temporizador ahora envía de verdad (eventos pointer + Enter) en lugar de solo vaciar el campo, y ya no puede pulsar los botones flotantes de la extensión en lugar del botón de envío del sitio.',
+      'Esta versión incluye selector de idioma de interfaz, memoria de posición del micrófono, ajuste a los bordes y solicitud de valoración.',
+    ],
+    fr: [
+      'Correction de l\'envoi automatique sur ChatGPT et DeepSeek : le minuteur envoie désormais réellement (événements pointer + Enter) au lieu de vider le champ, et ne peut plus cliquer sur les boutons flottants de l\'extension à la place du bouton d\'envoi du site.',
+      'Cette version inclut le sélecteur de langue, la mémorisation de la position du micro, l\'aimantation aux bords et l\'invitation à noter l\'extension.',
+    ],
+    hi: [
+      'ChatGPT और DeepSeek पर ऑटो-सेंड ठीक किया गया: टाइमर अब वास्तव में भेजता है (pointer इवेंट + Enter फ़ॉलबैक), सिर्फ़ फ़ील्ड साफ़ नहीं करता, और अब साइट के भेजें बटन की जगह एक्सटेंशन के अपने फ़्लोटिंग बटन पर क्लिक नहीं हो सकता।',
+      'इस रिलीज़ में इंटरफ़ेस भाषा चयन, माइक्रोफ़ोन स्थिति स्मृति, किनारों से स्नैप और रेटिंग अनुरोध शामिल हैं।',
+    ],
+    ko: [
+      'ChatGPT와 DeepSeek 자동 전송 수정: 타이머가 입력을 지우기만 하는 대신 실제로 전송합니다(pointer 이벤트 + Enter 폴백). 이제 사이트의 전송 버튼 대신 확장 프로그램의 플로팅 버튼을 클릭할 수 없습니다.',
+      '이번 릴리스에는 인터페이스 언어 선택, 마이크 위치 기억, 화면 가장자리 스냅, 리뷰 요청이 포함됩니다.',
+    ],
+    pt: [
+      'Corrigido o envio automático no ChatGPT e DeepSeek: o temporizador agora envia de verdade (eventos de ponteiro + Enter) em vez de apenas limpar o campo, e não pode mais clicar nos botões flutuantes da extensão no lugar do botão de envio do site.',
+      'Esta versão inclui seletor de idioma da interface, memória de posição do microfone, encaixe nas bordas e pedido de avaliação.',
+    ],
+    zh: [
+      '修复了 ChatGPT 和 DeepSeek 上的自动发送：计时器现在会真正发送消息（指针事件 + Enter 回退），而不是只清空输入框，并且不会再误点扩展自身的浮动按钮而不是网站的发送按钮。',
+      '此版本包含界面语言选择、麦克风位置记忆、屏幕边缘吸附和评分请求。',
+    ],
+  },
   '2.8': {
     en: [
       'One active microphone across tabs: starting dictation on ChatGPT or DeepSeek mutes the other — no more overlapping sessions.',
@@ -511,7 +549,7 @@ const CHANGELOG_DATA = {
   },
 };
 
-export const CURRENT_VERSION = '2.8';
+export const CURRENT_VERSION = '2.9';
 
 export const VERSIONS = Object.keys(CHANGELOG_DATA).sort().reverse();
 

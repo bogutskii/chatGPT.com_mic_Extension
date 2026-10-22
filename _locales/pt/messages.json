@@ -283,5 +283,13 @@
   },
   "rateUs": {
     "message": "Avaliar"
+  },
+  "thanksTitle": {
+    "message": "Obrigado por estar aqui",
+    "description": "Title of the post-update thank-you card."
+  },
+  "thanksText": {
+    "message": "Obrigado por usar o Voice to Text — esperamos que ele ajude você. Uma avaliação positiva ou uma pequena doação seria muito valiosa, mas o simples fato de você usar a extensão já é uma grande recompensa para nós.",
+    "description": "Body of the post-update thank-you card."
   }
 }

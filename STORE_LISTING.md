@@ -37,6 +37,10 @@ Your voice data never leaves your device. All processing happens inside the brow
 
 **What’s New**
 
+**Version 2.9**  
+- Fixed auto-send on ChatGPT and DeepSeek: the silence timer now performs a real send (pointer events + Enter fallback) instead of just clearing the input, and the picker can no longer hit the extension's own floating buttons instead of the site's send button.
+- Interface language, mic position memory, edge-snapping and review prompts land together in this release.
+
 **Version 2.8**  
 - One active microphone across tabs: starting dictation on ChatGPT or DeepSeek mutes the other — no more overlapping sessions.
 - The silence countdown now only runs when there is text to send — an empty input never triggers an auto-send.
@@ -127,6 +131,10 @@ Your voice data never leaves your device. All processing happens inside the brow
 
 **Что нового**
 
+**Версия 2.9**  
+- Исправлена автоотправка в ChatGPT и DeepSeek: таймер теперь реально отправляет сообщение (pointer-события + Enter), а не просто очищает поле, и больше не может кликнуть по нашим плавающим кнопкам вместо кнопки отправки сайта.
+- В этот релиз вошли выбор языка интерфейса, запоминание позиции микрофона, прилипание к краям и призыв оценить расширение.
+
 **Версия 2.8**  
 - Один активный микрофон на все вкладки: запуск диктовки в ChatGPT или DeepSeek выключает её на другой вкладке — сессии больше не пересекаются.
 - Отсчёт по тишине теперь работает только когда есть что отправить — пустое поле не вызовет автоотправку.
@@ -215,6 +223,10 @@ Características principales:
 Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza dentro del navegador mediante la API Web Speech integrada.
 
 **Novedades**
+
+**Versión 2.9**  
+- Corregido el envío automático en ChatGPT y DeepSeek: el temporizador ahora envía de verdad (eventos pointer + Enter) en lugar de solo vaciar el campo, y ya no puede pulsar los botones flotantes de la extensión en lugar del botón de envío del sitio.
+- Esta versión incluye selector de idioma de interfaz, memoria de posición del micrófono, ajuste a los bordes y solicitud de valoración.
 
 **Versión 2.8**  
 - Un solo micrófono activo entre pestañas: iniciar el dictado en ChatGPT o DeepSeek silencia la otra — no más sesiones superpuestas.
@@ -305,6 +317,10 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 
 **Що нового**
 
+**Версія 2.9**  
+- Виправлено автовідправку в ChatGPT і DeepSeek: таймер тепер справді надсилає повідомлення (pointer-події + Enter), а не просто очищає поле, і більше не може клацнути по наших плаваючих кнопках замість кнопки надсилання сайту.
+- У цей реліз увійшли вибір мови інтерфейсу, запам'ятовування позиції мікрофона, прилипання до країв і прохання оцінити розширення.
+
 **Версія 2.8**  
 - Один активний мікрофон на всі вкладки: запуск диктування в ChatGPT або DeepSeek вимикає його на іншій вкладці — сесії більше не перетинаються.
 - Відлік за тишею тепер працює лише коли є що надіслати — порожнє поле не викличе автовідправку.
@@ -393,6 +409,10 @@ ChatGPT 和 DeepSeek 语音输入
 您的语音数据永远不会离开您的设备。所有处理都在浏览器内通过内置的 Web Speech API 完成。
 
 **更新内容**
+
+**版本 2.9**  
+- 修复了 ChatGPT 和 DeepSeek 上的自动发送：计时器现在会真正发送消息（指针事件 + Enter 回退），而不是只清空输入框，并且不会再误点扩展自身的浮动按钮而不是网站的发送按钮。
+- 此版本包含界面语言选择、麦克风位置记忆、屏幕边缘吸附和评分请求。
 
 **版本 2.8**  
 - 各标签页只保留一个活跃麦克风：在 ChatGPT 或 DeepSeek 上开始听写会关闭另一页——会话不再重叠。
@@ -483,6 +503,10 @@ ChatGPT 및 DeepSeek에서 음성을 텍스트로 변환하세요.
 
 **업데이트 내용**
 
+**버전 2.9**  
+- ChatGPT와 DeepSeek 자동 전송 수정: 타이머가 입력을 지우기만 하는 대신 실제로 전송합니다(pointer 이벤트 + Enter 폴백). 이제 사이트의 전송 버튼 대신 확장 프로그램의 플로팅 버튼을 클릭할 수 없습니다.
+- 이번 릴리스에는 인터페이스 언어 선택, 마이크 위치 기억, 화면 가장자리 스냅, 리뷰 요청이 포함됩니다.
+
 **버전 2.8**  
 - 모든 탭에서 마이크는 하나만 활성화됩니다: ChatGPT 또는 DeepSeek에서 받아쓰기를 시작하면 다른 탭은 꺼집니다 — 세션이 겹치지 않습니다.
 - 이제 카운트다운은 보낼 텍스트가 있을 때만 작동합니다 — 빈 입력란은 자동 전송을 유발하지 않습니다.
@@ -571,6 +595,10 @@ Fonctionnalités principales :
 Vos données vocales ne quittent jamais votre appareil. Tout le traitement s'effectue dans le navigateur via l'API Web Speech intégrée.
 
 **Nouveautés**
+
+**Version 2.9**  
+- Correction de l'envoi automatique sur ChatGPT et DeepSeek : le minuteur envoie désormais réellement (événements pointer + Enter) au lieu de vider le champ, et ne peut plus cliquer sur les boutons flottants de l'extension à la place du bouton d'envoi du site.
+- Cette version inclut le sélecteur de langue, la mémorisation de la position du micro, l'aimantation aux bords et l'invitation à noter l'extension.
 
 **Version 2.8**  
 - Un seul micro actif entre les onglets : lancer la dictée sur ChatGPT ou DeepSeek coupe l'autre — fini les sessions qui se chevauchent.
@@ -661,6 +689,10 @@ Seus dados de voz nunca saem do seu dispositivo. Todo o processamento ocorre den
 
 **Novidades**
 
+**Versão 2.9**  
+- Corrigido o envio automático no ChatGPT e DeepSeek: o temporizador agora envia de verdade (eventos de ponteiro + Enter) em vez de apenas limpar o campo, e não pode mais clicar nos botões flutuantes da extensão no lugar do botão de envio do site.
+- Esta versão inclui seletor de idioma da interface, memória de posição do microfone, encaixe nas bordas e pedido de avaliação.
+
 **Versão 2.8**  
 - Um único microfone ativo entre abas: iniciar o ditado no ChatGPT ou DeepSeek silencia a outra — sem sessões sobrepostas.
 - A contagem regressiva só corre quando há texto para enviar — um campo vazio nunca dispara o envio automático.
@@ -749,6 +781,10 @@ ChatGPT और DeepSeek के लिए वॉइस टाइपिंग
 आपकी आवाज़ का डेटा कभी भी आपके डिवाइस को नहीं छोड़ता। सारी प्रोसेसिंग बिल्ट-इन Web Speech API के माध्यम से ब्राउज़र के अंदर होती है।
 
 **नया क्या है**
+
+**संस्करण 2.9**  
+- ChatGPT और DeepSeek पर ऑटो-सेंड ठीक किया गया: टाइमर अब वास्तव में भेजता है (pointer इवेंट + Enter फ़ॉलबैक), सिर्फ़ फ़ील्ड साफ़ नहीं करता, और अब साइट के भेजें बटन की जगह एक्सटेंशन के अपने फ़्लोटिंग बटन पर क्लिक नहीं हो सकता।
+- इस रिलीज़ में इंटरफ़ेस भाषा चयन, माइक्रोफ़ोन स्थिति स्मृति, किनारों से स्नैप और रेटिंग अनुरोध शामिल हैं।
 
 **संस्करण 2.8**  
 - टैबों में एक ही सक्रिय माइक्रोफ़ोन: ChatGPT या DeepSeek पर डिक्टेशन शुरू करने से दूसरा टैब म्यूट हो जाता है — सत्र अब ओवरलैप नहीं होते।

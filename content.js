@@ -235,6 +235,7 @@ const resolveCurrentTabId = async () => {
   }
 
   let t, loadLocaleOverride, getEffectiveUILanguage, getStoreReviewUrl;
+  let CURRENT_VERSION;
   let languages;
   let createContainer, createButton, createSelect;
   let initializeState, getState, setState, subscribe;
@@ -252,6 +253,7 @@ const resolveCurrentTabId = async () => {
       speechModule,
       modalModule,
       widthModule,
+      changelogModule,
     ] = await Promise.all([
       import(chrome.runtime.getURL('i18n.js')),
       import(chrome.runtime.getURL('languages.js')),
@@ -260,6 +262,7 @@ const resolveCurrentTabId = async () => {
       import(chrome.runtime.getURL('speech.js')),
       import(chrome.runtime.getURL('modal.js')),
       import(chrome.runtime.getURL('widthAdjustment.js')),
+      import(chrome.runtime.getURL('changelog.js')),
     ]);
 
     ({t, loadLocaleOverride, getEffectiveUILanguage, getStoreReviewUrl} = i18nModule);
@@ -269,6 +272,7 @@ const resolveCurrentTabId = async () => {
     ({initializeSpeechRecognition} = speechModule);
     ({createModal, createModalOverlay, setupModal, stylesReady} = modalModule);
     ({setupWidthAdjustment} = widthModule);
+    ({CURRENT_VERSION} = changelogModule);
   } catch {
     location.reload();
     return;
@@ -380,7 +384,11 @@ const resolveCurrentTabId = async () => {
       }
       const candidates = [
         ...(scope || document).querySelectorAll('.ds-icon-button, [role="button"], button'),
-      ].filter(b => b.getClientRects().length > 0);
+      ].filter(b => b.getClientRects().length > 0 &&
+        // Never pick our own controls — the floating trash/mic/settings
+        // buttons sit near the composer and a "send" click on them would
+        // clear the field or toggle the mic instead of sending.
+        !b.closest('.mainMenu-container, .floating-button-container, .modal, .modal-overlay, .onboarding-tooltip, .silence-send-timer'));
       if (input && candidates.length) {
         const rect = input.getBoundingClientRect();
         let best = null;
@@ -532,6 +540,27 @@ const resolveCurrentTabId = async () => {
     }
   };
 
+  // Some send controls (DeepSeek's div-button) react to pointer events, not
+  // a plain click — replay the whole sequence so any handler fires.
+  const triggerSendClick = (sendButton) => {
+    const opts = {bubbles: true, cancelable: true, view: window};
+    try {
+      sendButton.dispatchEvent(new PointerEvent('pointerdown', opts));
+      sendButton.dispatchEvent(new MouseEvent('mousedown', opts));
+      sendButton.dispatchEvent(new PointerEvent('pointerup', opts));
+      sendButton.dispatchEvent(new MouseEvent('mouseup', opts));
+    } catch {}
+    sendButton.click();
+  };
+
+  // Standard submit path for chat composers that bind to the Enter key.
+  const dispatchEnterToInput = (el) => {
+    const opts = {key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true};
+    el.dispatchEvent(new KeyboardEvent('keydown', opts));
+    el.dispatchEvent(new KeyboardEvent('keypress', opts));
+    el.dispatchEvent(new KeyboardEvent('keyup', opts));
+  };
+
   const attemptAutoSendOnSilence = () => {
     if (isAutoSending) {
       return;
@@ -570,18 +599,38 @@ const resolveCurrentTabId = async () => {
       playAutoSendBeep();
     }
 
-    sendButton.click();
+    triggerSendClick(sendButton);
 
-    // Reset transcript state after React processes the send.
-    // If keepMicOnAfterAutoSend is enabled, restart the silence countdown
-    // so the user can continue dictating without re-clicking the mic.
+    // Some composers (DeepSeek) bind sending to pointer events or Enter —
+    // if the click didn't clear the field, press Enter as a fallback, then
+    // only wipe transcripts when the site actually consumed the text.
     setTimeout(() => {
-      clearRecognizedText();
-      isAutoSending = false;
-      if (isRecognitionRunning && Boolean(getState().keepMicOnAfterAutoSend)) {
-        startSilenceCountdown();
+      if (readInputValue().trim()) {
+        dispatchEnterToInput(input);
       }
-    }, 80);
+      setTimeout(() => {
+        const sent = !readInputValue().trim();
+        if (sent) {
+          clearRecognizedText();
+        } else {
+          // Nothing was sent — keep the user's text and continue dictating
+          // from it instead of silently erasing their message.
+          rebaseTranscriptsFromCurrentInput();
+        }
+        // When the send went through the button click, the click listener
+        // already manages the mic; an Enter-only send needs an explicit stop.
+        const sessionActive = isRecognitionRunning || shouldAutoRestart;
+        const keepMicOn = sessionActive && Boolean(getState().keepMicOnAfterAutoSend);
+        if (sent && sessionActive && !keepMicOn) {
+          stopRecognitionLocally();
+          floatingMicButton.style.backgroundImage = MIC_IMG_OFF_URL;
+        }
+        isAutoSending = false;
+        if (isRecognitionRunning && keepMicOn) {
+          startSilenceCountdown();
+        }
+      }, 120);
+    }, 120);
   };
 
   let lastSilenceCountdownRender = 0;
@@ -1129,6 +1178,9 @@ const resolveCurrentTabId = async () => {
 
     input.setAttribute(INPUT_BOUND_ATTR, 'true');
     input.addEventListener('keydown', (event) => {
+      // Our own synthetic Enter during auto-send: the completion block
+      // manages transcripts and the mic lifecycle itself.
+      if (isAutoSending) return;
       if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
         if (isRecognitionRunning || shouldAutoRestart) {
           stopRecognitionLocally();
@@ -2269,5 +2321,60 @@ const resolveCurrentTabId = async () => {
 
     // Auto-dismiss after 15 seconds.
     setTimeout(dismissOnboarding, 15000);
+  }
+
+  // Thank-you card — shown once per version to existing users right after
+  // an update, in the top-right corner like the other notices. Skipped on
+  // a fresh install/reset (the welcome + review cards cover that flow).
+  const prevVersion = getState().lastSeenVersion;
+  if (getState().hasSeenOnboarding && prevVersion !== CURRENT_VERSION) {
+    setState({lastSeenVersion: CURRENT_VERSION});
+    setTimeout(() => {
+      const card = document.createElement('div');
+      card.classList.add('onboarding-tooltip', 'thanks-card');
+
+      const title = document.createElement('div');
+      title.classList.add('onboarding-title');
+      title.textContent = t('thanksTitle');
+
+      const text = document.createElement('div');
+      text.classList.add('onboarding-text');
+      text.textContent = t('thanksText');
+
+      const actions = document.createElement('div');
+      actions.classList.add('review-prompt-actions');
+
+      const rateLink = document.createElement('a');
+      rateLink.classList.add('onboarding-button');
+      rateLink.href = getStoreReviewUrl();
+      rateLink.target = '_blank';
+      rateLink.rel = 'noopener noreferrer';
+      rateLink.textContent = t('rateUs');
+      rateLink.addEventListener('click', () => card.remove());
+
+      const donateLink = document.createElement('a');
+      donateLink.classList.add('onboarding-button');
+      donateLink.href = 'https://buymeacoffee.com/bogutskii';
+      donateLink.target = '_blank';
+      donateLink.rel = 'noopener noreferrer';
+      donateLink.textContent = t('donate');
+      donateLink.addEventListener('click', () => card.remove());
+
+      const dismissBtn = document.createElement('button');
+      dismissBtn.classList.add('review-prompt-later');
+      dismissBtn.textContent = t('onboardingGotIt');
+      dismissBtn.addEventListener('click', () => card.remove());
+
+      actions.appendChild(rateLink);
+      actions.appendChild(donateLink);
+      actions.appendChild(dismissBtn);
+      card.appendChild(title);
+      card.appendChild(text);
+      card.appendChild(actions);
+      document.body.appendChild(card);
+
+      // Auto-dismiss after 30 seconds.
+      setTimeout(() => card.remove(), 30000);
+    }, 3000);
   }
 })();
