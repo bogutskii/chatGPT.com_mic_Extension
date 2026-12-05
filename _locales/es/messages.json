@@ -127,6 +127,12 @@
     "message": "Di los nombres de los signos — «coma», «punto», «nueva línea». Los comandos se reconocen automáticamente en el idioma de dictado (los comandos en inglés también funcionan). No se añade espacio antes del signo.",
     "description": "Pista para los comandos de puntuación por voz."
   },
+  "voiceCommands": {
+    "message": "Comandos de voz"
+  },
+  "voiceCommandsHint": {
+    "message": "Diga \"deshacer\" para eliminar la última frase, \"mayúscula\" para la siguiente palabra con mayúscula, \"párrafo\" / \"sangría\" para salto de línea o tabulación, \"borrar todo\" para vaciar el campo, \"para\" para detener el micrófono, \"cambiar idioma\" para alternar idiomas.\n\nCada acción tiene su propio interruptor y su lista de frases es editable. Puedes mezclar idiomas en un mismo campo —por ejemplo, «deshacer, undo, отмена»— y cualquiera de esas frases funcionará sin importar el idioma en el que estés dictando.\n\nConsejo: di los comandos por separado del dictado y en una sola frase — haz una pequeña pausa antes y después del comando para que se reconozca como comando y no como parte del texto."
+  },
   "wordReplacements": {
     "message": "Reemplazo de palabras",
     "description": "Opción: reemplazo personalizado de palabras."
@@ -291,5 +297,77 @@
   "thanksText": {
     "message": "Gracias por usar Voice to Text — esperamos que te ayude. Una valoración positiva o una pequeña donación serían muy valiosas, pero el simple hecho de que uses la extensión ya es una gran recompensa para nosotros.",
     "description": "Body of the post-update thank-you card."
+  },
+  "voiceCmd_undo": {
+    "message": "Deshacer última frase"
+  },
+  "voiceCmdHint_undo": {
+    "message": "Elimina la última frase dictada. Integrado: «deshacer», «undo». Añade tus propias frases separadas por comas."
+  },
+  "voiceCmd_paragraph": {
+    "message": "Nuevo párrafo"
+  },
+  "voiceCmdHint_paragraph": {
+    "message": "Inserta un salto de línea. Integrado: «párrafo», «paragraph»."
+  },
+  "voiceCmd_clear": {
+    "message": "Borrar campo"
+  },
+  "voiceCmdHint_clear": {
+    "message": "Vacía todo el campo de entrada. Integrado: «borrar todo», «clear all»."
+  },
+  "voiceCmd_stop": {
+    "message": "Detener micrófono"
+  },
+  "voiceCmdHint_stop": {
+    "message": "Apaga el micrófono. Integrado: «stop», «stop listening»."
+  },
+  "voiceCmd_switchLanguage": {
+    "message": "Cambiar idioma"
+  },
+  "voiceCmdHint_switchLanguage": {
+    "message": "Cambia el idioma de reconocimiento. Integrado: «cambiar idioma», «switch language»."
+  },
+  "voiceCmdCustomPlaceholder": {
+    "message": "Tus frases, separadas por comas"
+  },
+  "voiceCmdTargetLabel": {
+    "message": "Idioma de destino"
+  },
+  "voiceCmdTargetHint": {
+    "message": "A qué idioma cambia el comando. «Rotar favoritos» recorre tus idiomas favoritos."
+  },
+  "voiceCmdTargetCycle": {
+    "message": "Rotar favoritos"
+  },
+  "voiceCmd_send": {
+    "message": "Enviar mensaje"
+  },
+  "voiceCmdHint_send": {
+    "message": "Envía el mensaje escrito, como pulsar el botón de enviar. Integrado: «enviar», «send», «send message»."
+  },
+  "voiceCmd_setTimer": {
+    "message": "Establecer temporizador"
+  },
+  "voiceCmdHint_setTimer": {
+    "message": "Activa el temporizador de autoenvío. Di un número tras el comando: «establecer temporizador 15». Valores mayores de 30 se ajustan a 30. Integrado: «poner temporizador», «set timer»."
+  },
+  "voiceCmd_removeTimer": {
+    "message": "Quitar temporizador"
+  },
+  "voiceCmdHint_removeTimer": {
+    "message": "Desactiva el temporizador de autoenvío. Integrado: «quitar temporizador», «remove timer»."
+  },
+  "settingsTabGeneral": {
+    "message": "General"
+  },
+  "settingsTabDictation": {
+    "message": "Dictado"
+  },
+  "settingsTabCommands": {
+    "message": "Comandos"
+  },
+  "settingsTabReplacements": {
+    "message": "Reemplazos"
   }
 }

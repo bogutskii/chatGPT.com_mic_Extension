@@ -127,6 +127,12 @@
     "message": "\"쉼표\", \"마침표\", \"줄바꿈\" 같은 구두점 이름을 말하세요 — 받아쓰기 언어로 자동 인식됩니다(영어 명령도 항상 작동). 기호 앞에 불필요한 공백이 들어가지 않습니다.",
     "description": "음성 문장 부호 명령에 대한 힌트."
   },
+  "voiceCommands": {
+    "message": "음성 명령"
+  },
+  "voiceCommandsHint": {
+    "message": "\"취소\" — 마지막 문구 삭제, \"대문자\" — 다음 단어 대문자로, \"단락\" / \"들여쓰기\" — 줄 바꿈 또는 탭, \"모두 지우기\" — 입력창 비우기, \"정지\" — 마이크 끄기, \"언어 변경\" — 즐겨찾는 언어 순환.\n\n각 작업에는 자체 스위치가 있으며 문구 목록을 편집할 수 있습니다. 한 필드에 여러 언어를 섞어 쓸 수 있습니다 — 예: «취소, undo, отмена» — 어떤 언어로 받아쓰든 이 문구들이 모두 동작합니다.\n\n팁: 명령은 받아쓰기와 분리해서 한 문장으로 말하세요 — 명령 전후에 잠시 쉬면 텍스트가 아닌 명령으로 인식됩니다."
+  },
   "wordReplacements": {
     "message": "단어 교체",
     "description": "옵션: 사용자 정의 단어 교체."
@@ -291,5 +297,77 @@
   "thanksText": {
     "message": "Voice to Text를 사용해 주셔서 감사합니다 — 도움이 되기를 바랍니다. 긍정적인 평가나 작은 후원은 큰 힘이 되지만, 확장 프로그램을 사용해 주시는 것 자체가 이미 저희에게 큰 보상입니다.",
     "description": "Body of the post-update thank-you card."
+  },
+  "voiceCmd_undo": {
+    "message": "마지막 문구 실행 취소"
+  },
+  "voiceCmdHint_undo": {
+    "message": "마지막으로 받아쓴 문구를 삭제합니다. 기본: «undo», «취소». 쉼표로 구분해 나만의 문구를 추가하세요."
+  },
+  "voiceCmd_paragraph": {
+    "message": "새 단락"
+  },
+  "voiceCmdHint_paragraph": {
+    "message": "줄 바꿈을 삽입합니다. 기본: «paragraph»."
+  },
+  "voiceCmd_clear": {
+    "message": "입력 필드 지우기"
+  },
+  "voiceCmdHint_clear": {
+    "message": "입력 필드 전체를 비웁니다. 기본: «clear all»."
+  },
+  "voiceCmd_stop": {
+    "message": "마이크 중지"
+  },
+  "voiceCmdHint_stop": {
+    "message": "마이크를 끕니다. 기본: «stop», «stop listening»."
+  },
+  "voiceCmd_switchLanguage": {
+    "message": "언어 전환"
+  },
+  "voiceCmdHint_switchLanguage": {
+    "message": "인식 언어를 전환합니다. 기본: «switch language»."
+  },
+  "voiceCmdCustomPlaceholder": {
+    "message": "나만의 문구, 쉼표로 구분"
+  },
+  "voiceCmdTargetLabel": {
+    "message": "전환 대상 언어"
+  },
+  "voiceCmdTargetHint": {
+    "message": "명령이 전환할 언어입니다. «즐겨찾기 순환»은 즐겨찾는 언어를 순서대로 돌립니다."
+  },
+  "voiceCmdTargetCycle": {
+    "message": "즐겨찾기 순환"
+  },
+  "voiceCmd_send": {
+    "message": "메시지 보내기"
+  },
+  "voiceCmdHint_send": {
+    "message": "입력한 메시지를 전송합니다 — 전송 버튼 클릭과 동일합니다. 기본: «send», «전송», «보내»."
+  },
+  "voiceCmd_setTimer": {
+    "message": "타이머 설정"
+  },
+  "voiceCmdHint_setTimer": {
+    "message": "무음 자동 전송 타이머를 켭니다. 명령 뒤에 숫자를 말하면 초가 설정됩니다: «타이머 설정 15». 30을 넘으면 30으로 맞춰집니다. 기본: «타이머 설정», «set timer»."
+  },
+  "voiceCmd_removeTimer": {
+    "message": "타이머 제거"
+  },
+  "voiceCmdHint_removeTimer": {
+    "message": "무음 자동 전송 타이머를 끕니다. 기본: «타이머 제거», «remove timer»."
+  },
+  "settingsTabGeneral": {
+    "message": "일반"
+  },
+  "settingsTabDictation": {
+    "message": "받아쓰기"
+  },
+  "settingsTabCommands": {
+    "message": "명령"
+  },
+  "settingsTabReplacements": {
+    "message": "치환"
   }
 }

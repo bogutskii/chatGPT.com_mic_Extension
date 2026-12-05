@@ -127,6 +127,12 @@
     "message": "विराम चिह्नों के नाम बोलें — \"अल्पविराम\", \"पूर्ण विराम\", \"नई पंक्ति\"। कमांड आपकी डिक्टेशन भाषा में अपने आप पहचाने जाते हैं (अंग्रेज़ी कमांड भी काम करते हैं)। चिह्न से पहले कोई अतिरिक्त स्पेस नहीं जोड़ा जाता।",
     "description": "वॉइस विराम चिह्न आदेशों के लिए संकेत।"
   },
+  "voiceCommands": {
+    "message": "वॉइस कमांड"
+  },
+  "voiceCommandsHint": {
+    "message": "\"रद्द\" — अंतिम वाक्य हटाएं, \"बड़ा अक्षर\" — अगला शब्द बड़े अक्षर से, \"पैराग्राफ\" / \"इंडेंट\" — नई पंक्ति या टैब, \"clear all\" — फ़ील्ड खाली करें, \"stop\" — माइक बंद करें, \"switch language\" — भाषाएं बदलें।\n\nहर ऐक्शन का अपना स्विच है और उसकी वाक्यांश सूची संपादन योग्य है। आप एक ही फ़ील्ड में भाषाएँ मिला सकते हैं — जैसे «undo, отмена, відміна» — और आप जिस भी भाषा में बोल रहे हों, इनमें से कोई भी वाक्यांश काम करेगा।\n\nसुझाव: कमांड को डिक्टेशन से अलग और एक ही फ्रेज़ में बोलें — कमांड से पहले और बाद में थोड़ा ठहरें, ताकि वह टेक्स्ट के हिस्से के बजाय कमांड के रूप में पहचानी जाए।"
+  },
   "wordReplacements": {
     "message": "शब्द प्रतिस्थापन",
     "description": "ऑप्शन: कस्टम शब्द प्रतिस्थापन।"
@@ -291,5 +297,77 @@
   "thanksText": {
     "message": "Voice to Text इस्तेमाल करने के लिए धन्यवाद — हमें उम्मीद है कि यह आपकी मदद करता है। एक सकारात्मक रेटिंग या छोटा-सा दान बहुत मूल्यवान होगा, लेकिन एक्सटेंशन का उपयोग करना ही हमारे लिए सबसे बड़ा इनाम है।",
     "description": "Body of the post-update thank-you card."
+  },
+  "voiceCmd_undo": {
+    "message": "अंतिम वाक्य पूर्ववत करें"
+  },
+  "voiceCmdHint_undo": {
+    "message": "अंतिम बोला गया वाक्य हटाता है। बिल्ट-इन: «undo», «पूर्ववत»। अपने वाक्यांश कॉमा से अलग करके जोड़ें।"
+  },
+  "voiceCmd_paragraph": {
+    "message": "नया पैराग्राफ"
+  },
+  "voiceCmdHint_paragraph": {
+    "message": "नई पंक्ति जोड़ता है। बिल्ट-इन: «paragraph»।"
+  },
+  "voiceCmd_clear": {
+    "message": "फ़ील्ड साफ़ करें"
+  },
+  "voiceCmdHint_clear": {
+    "message": "पूरा इनपुट फ़ील्ड खाली करता है। बिल्ट-इन: «clear all»।"
+  },
+  "voiceCmd_stop": {
+    "message": "माइक्रोफ़ोन बंद करें"
+  },
+  "voiceCmdHint_stop": {
+    "message": "माइक्रोफ़ोन बंद कर देता है। बिल्ट-इन: «stop», «stop listening»।"
+  },
+  "voiceCmd_switchLanguage": {
+    "message": "भाषा बदलें"
+  },
+  "voiceCmdHint_switchLanguage": {
+    "message": "पहचान भाषा बदलता है। बिल्ट-इन: «switch language»।"
+  },
+  "voiceCmdCustomPlaceholder": {
+    "message": "अपने वाक्यांश, कॉमा से अलग"
+  },
+  "voiceCmdTargetLabel": {
+    "message": "लक्ष्य भाषा"
+  },
+  "voiceCmdTargetHint": {
+    "message": "कमांड किस भाषा पर स्विच करे। «पसंदीदा चक्र» आपकी पसंदीदा भाषाओं में घूमता है।"
+  },
+  "voiceCmdTargetCycle": {
+    "message": "पसंदीदा चक्र"
+  },
+  "voiceCmd_send": {
+    "message": "संदेश भेजें"
+  },
+  "voiceCmdHint_send": {
+    "message": "लिखा गया संदेश भेजता है — भेजें बटन के क्लिक जैसा। बिल्ट-इन: «send», «send message»।"
+  },
+  "voiceCmd_setTimer": {
+    "message": "टाइमर सेट करें"
+  },
+  "voiceCmdHint_setTimer": {
+    "message": "साइलेंस ऑटो-सेंड टाइमर चालू करता है। सेकंड सेट करने के लिए कमांड के बाद संख्या बोलें: «set timer 15»। 30 से ऊपर के मान 30 हो जाते हैं। बिल्ट-इन: «set timer»।"
+  },
+  "voiceCmd_removeTimer": {
+    "message": "टाइमर हटाएं"
+  },
+  "voiceCmdHint_removeTimer": {
+    "message": "साइलेंस ऑटो-सेंड टाइमर बंद करता है। बिल्ट-इन: «remove timer»।"
+  },
+  "settingsTabGeneral": {
+    "message": "सामान्य"
+  },
+  "settingsTabDictation": {
+    "message": "डिक्टेशन"
+  },
+  "settingsTabCommands": {
+    "message": "कमांड"
+  },
+  "settingsTabReplacements": {
+    "message": "प्रतिस्थापन"
   }
 }

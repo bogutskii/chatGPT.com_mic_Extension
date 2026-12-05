@@ -51,6 +51,7 @@
 .modal-body {
     padding: 24px;
     overflow-y: auto;
+    overflow-x: hidden;
     max-height: calc(90vh - 130px);
 }
 
@@ -727,6 +728,162 @@ input[type="range"]::-moz-range-thumb:hover {
     color: #9ca3af;
 }
 
+/* Master auto-send control renders as a real toggle switch instead of a
+   plain checkbox — it is the on/off gate for the whole feature card. */
+.modal input[type="checkbox"].toggle-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 38px;
+    height: 22px;
+    border: none;
+    border-radius: 11px;
+    background: #d1d5db;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+/* The generic modal checkbox draws its checkmark with ::after — a toggle
+   has no checkmark, the thumb is ::before. */
+.modal input[type="checkbox"].toggle-switch::after {
+    display: none;
+}
+
+.modal input[type="checkbox"].toggle-switch::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.modal input[type="checkbox"].toggle-switch:checked {
+    background: #8b5cf6;
+}
+
+.modal input[type="checkbox"].toggle-switch:checked::before {
+    transform: translateX(16px);
+}
+
+.modal input[type="checkbox"].toggle-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.modal input[type="checkbox"].toggle-switch:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+}
+
+[data-vtt-theme="dark"] .modal input[type="checkbox"].toggle-switch {
+    background: #3a3a4a;
+}
+
+[data-vtt-theme="dark"] .modal input[type="checkbox"].toggle-switch:checked {
+    background: #8b5cf6;
+}
+
+/* Settings tabs — group the right column so it no longer scrolls through
+   every card at once. */
+.settings-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.settings-tab-button {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+    margin-bottom: -1px;
+}
+
+.settings-tab-button:hover {
+    color: #374151;
+}
+
+.settings-tab-button.is-active {
+    color: #7c3aed;
+    border-bottom-color: #7c3aed;
+    font-weight: 600;
+}
+
+.settings-tab-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-tab-panel.is-active {
+    display: flex;
+}
+
+[data-vtt-theme="dark"] .settings-tab-bar {
+    border-bottom-color: #3a3a4a;
+}
+
+[data-vtt-theme="dark"] .settings-tab-button {
+    color: #9ca3af;
+}
+
+[data-vtt-theme="dark"] .settings-tab-button:hover {
+    color: #d1d5db;
+}
+
+[data-vtt-theme="dark"] .settings-tab-button.is-active {
+    color: #a78bfa;
+    border-bottom-color: #a78bfa;
+}
+
+.modal input[type="checkbox"].toggle-switch--small {
+    width: 30px;
+    height: 17px;
+    border-radius: 9px;
+}
+
+.modal input[type="checkbox"].toggle-switch--small::before {
+    width: 13px;
+    height: 13px;
+}
+
+.modal input[type="checkbox"].toggle-switch--small:checked::before {
+    transform: translateX(13px);
+}
+
+.voice-command-row.is-action-disabled .voice-command-label,
+.voice-command-row.is-action-disabled .voice-command-input {
+    opacity: 0.45;
+}
+
+/* Dependent auto-send rows fade out when the master switch is off. Inputs
+   are also disabled in JS, so nothing reacts to clicks — the dimming is
+   purely visual feedback. Hint icons stay readable on purpose. */
+.silence-autosend-row.is-disabled {
+    opacity: 0.45;
+}
+
+.silence-autosend-row.is-disabled .control-group,
+.silence-autosend-row.is-disabled select {
+    pointer-events: none;
+}
+
 .silence-delay-warning {
     margin-top: 0;
     font-size: 12px;
@@ -1143,6 +1300,58 @@ input[type="range"]::-moz-range-thumb:hover {
     position: relative;
 }
 
+.changelog-review-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.changelog-review-text {
+    margin: 0 0 10px 0;
+    padding-left: 0;
+}
+
+.changelog-review-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.changelog-review-rate {
+    display: inline-block;
+    background: #8b5cf6;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.changelog-review-rate:hover {
+    background: #7c3aed;
+    color: #fff;
+}
+
+.changelog-review-donate {
+    display: inline-block;
+    background: transparent;
+    color: #fbbf24;
+    padding: 5px 10px;
+    border: 1px solid #fbbf24;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.changelog-review-donate:hover {
+    background: #fbbf24;
+    color: #333;
+}
+
 .changelog-tooltip p::before {
     content: '•';
     position: absolute;
@@ -1232,6 +1441,67 @@ input[type="range"]::-moz-range-thumb:hover {
     outline: none;
     border-color: #8b5cf6;
     box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1);
+}
+
+.voice-commands-details {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: opacity 0.2s;
+}
+
+.voice-commands-details.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.voice-command-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-command-label {
+    flex: 0 0 42%;
+    min-width: 0;
+    font-size: 12px;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.voice-command-input {
+    flex: 1;
+}
+
+.voice-command-target-select {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #1f2937;
+    background: #fff;
+}
+
+.voice-command-target-select:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1);
+}
+
+[data-vtt-theme="dark"] .voice-command-target-select {
+    background: #1e1e2e;
+    border-color: #3a3a4a;
+    color: #e0e0e0;
+}
+
+[data-vtt-theme="dark"] .voice-command-label {
+    color: #c0c0d0;
 }
 
 .replacement-arrow {

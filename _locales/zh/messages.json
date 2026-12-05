@@ -127,6 +127,12 @@
     "message": "说出标点名称，如\"逗号\"、\"句号\"、\"换行\"——命令会按您的听写语言自动识别（英文命令也始终有效），符号前不会添加多余空格。",
     "description": "语音标点命令的提示。"
   },
+  "voiceCommands": {
+    "message": "语音命令"
+  },
+  "voiceCommandsHint": {
+    "message": "说\"撤销\"删除上一段，\"大写\"下一个词首字母大写，\"段落\"/\"缩进\"换行或制表符，\"清空\"清空输入框，\"停止\"关闭麦克风，\"切换语言\"循环切换常用语言。\n\n每个操作都有独立开关,短语列表可编辑。您可以在同一输入框中混用多种语言——例如「撤销、undo、отмена」——无论当前用哪种语言听写,这些短语都会触发。\n\n提示:请将命令与听写内容分开,并作为一个完整短语说出——在命令前后稍作停顿,这样它会被识别为命令而非文本的一部分。"
+  },
   "wordReplacements": {
     "message": "单词替换",
     "description": "选项：自定义单词替换。"
@@ -291,5 +297,77 @@
   "thanksText": {
     "message": "感谢您使用 Voice to Text — 希望它对您有所帮助。一个好评或一笔小小的捐助都将非常宝贵，但您使用这个扩展本身就是对我们最大的奖励。",
     "description": "Body of the post-update thank-you card."
+  },
+  "voiceCmd_undo": {
+    "message": "撤销上一句"
+  },
+  "voiceCmdHint_undo": {
+    "message": "删除最后听写的句子。内置:«undo»«撤销»。可在输入框中用逗号分隔添加自定义短语。"
+  },
+  "voiceCmd_paragraph": {
+    "message": "新段落"
+  },
+  "voiceCmdHint_paragraph": {
+    "message": "插入换行。内置:«paragraph»。"
+  },
+  "voiceCmd_clear": {
+    "message": "清空输入框"
+  },
+  "voiceCmdHint_clear": {
+    "message": "清空整个输入框。内置:«clear all»。"
+  },
+  "voiceCmd_stop": {
+    "message": "停止麦克风"
+  },
+  "voiceCmdHint_stop": {
+    "message": "关闭麦克风。内置:«stop»«stop listening»。"
+  },
+  "voiceCmd_switchLanguage": {
+    "message": "切换语言"
+  },
+  "voiceCmdHint_switchLanguage": {
+    "message": "切换识别语言。内置:«switch language»。"
+  },
+  "voiceCmdCustomPlaceholder": {
+    "message": "自定义短语,用逗号分隔"
+  },
+  "voiceCmdTargetLabel": {
+    "message": "切换目标语言"
+  },
+  "voiceCmdTargetHint": {
+    "message": "「切换语言」命令切换到的语言。「循环收藏」依次轮换您收藏的语言。"
+  },
+  "voiceCmdTargetCycle": {
+    "message": "循环收藏"
+  },
+  "voiceCmd_send": {
+    "message": "发送消息"
+  },
+  "voiceCmdHint_send": {
+    "message": "发送已输入的消息,如同点击发送按钮。内置:«send»«发送»«send message»。"
+  },
+  "voiceCmd_setTimer": {
+    "message": "设置计时器"
+  },
+  "voiceCmdHint_setTimer": {
+    "message": "开启静音自动发送计时器。在命令后说出数字即可设置秒数:「设置计时器 15」。超过30的值按30处理。内置:「设置计时器」「set timer」。"
+  },
+  "voiceCmd_removeTimer": {
+    "message": "移除计时器"
+  },
+  "voiceCmdHint_removeTimer": {
+    "message": "关闭静音自动发送计时器。内置:「关闭计时器」「remove timer」。"
+  },
+  "settingsTabGeneral": {
+    "message": "常规"
+  },
+  "settingsTabDictation": {
+    "message": "听写"
+  },
+  "settingsTabCommands": {
+    "message": "命令"
+  },
+  "settingsTabReplacements": {
+    "message": "替换"
   }
 }

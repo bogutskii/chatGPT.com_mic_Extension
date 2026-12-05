@@ -127,6 +127,12 @@
     "message": "Dictez les noms des signes — «virgule», «point», «nouvelle ligne». Les commandes sont reconnues automatiquement dans la langue de dictée (les commandes anglaises fonctionnent aussi). Aucun espace ajouté avant le signe.",
     "description": "Indice pour les commandes de ponctuation vocale."
   },
+  "voiceCommands": {
+    "message": "Commandes vocales"
+  },
+  "voiceCommandsHint": {
+    "message": "Dites \"annuler\" pour supprimer la dernière phrase, \"majuscule\" pour la prochaine lettre en majuscule, \"paragraphe\" / \"retrait\" pour un saut de ligne ou une tabulation, \"tout effacer\" pour vider le champ, \"stop\" pour arrêter le micro, \"changer de langue\" pour alterner les langues.\n\nChaque action a son propre interrupteur et sa liste de phrases est modifiable. Vous pouvez mélanger les langues dans un même champ — par exemple « annuler, undo, отмена » — et chacune de ces phrases fonctionnera quelle que soit la langue de dictée.\n\nConseil : prononcez les commandes séparément de la dictée et en une seule phrase — faites une petite pause avant et après la commande pour qu'elle soit reconnue comme une commande et non comme du texte."
+  },
   "wordReplacements": {
     "message": "Remplacement de mots",
     "description": "Option : remplacement personnalisé de mots."
@@ -291,5 +297,77 @@
   "thanksText": {
     "message": "Merci d’utiliser Voice to Text — nous espérons qu’il vous aide. Une note positive ou un petit don serait très précieux, mais le simple fait d’utiliser l’extension est déjà une belle récompense pour nous.",
     "description": "Body of the post-update thank-you card."
+  },
+  "voiceCmd_undo": {
+    "message": "Annuler la dernière phrase"
+  },
+  "voiceCmdHint_undo": {
+    "message": "Supprime la dernière phrase dictée. Intégré : « annuler », « undo ». Ajoutez vos propres phrases séparées par des virgules."
+  },
+  "voiceCmd_paragraph": {
+    "message": "Nouveau paragraphe"
+  },
+  "voiceCmdHint_paragraph": {
+    "message": "Insère un saut de ligne. Intégré : « paragraphe », « paragraph »."
+  },
+  "voiceCmd_clear": {
+    "message": "Effacer le champ"
+  },
+  "voiceCmdHint_clear": {
+    "message": "Vide tout le champ de saisie. Intégré : « tout effacer », « clear all »."
+  },
+  "voiceCmd_stop": {
+    "message": "Arrêter le micro"
+  },
+  "voiceCmdHint_stop": {
+    "message": "Éteint le microphone. Intégré : « stop », « stop listening »."
+  },
+  "voiceCmd_switchLanguage": {
+    "message": "Changer de langue"
+  },
+  "voiceCmdHint_switchLanguage": {
+    "message": "Change la langue de reconnaissance. Intégré : « changer de langue », « switch language »."
+  },
+  "voiceCmdCustomPlaceholder": {
+    "message": "Vos phrases, séparées par des virgules"
+  },
+  "voiceCmdTargetLabel": {
+    "message": "Langue cible"
+  },
+  "voiceCmdTargetHint": {
+    "message": "Langue vers laquelle la commande bascule. « Favoris en boucle » parcourt vos langues favorites."
+  },
+  "voiceCmdTargetCycle": {
+    "message": "Favoris en boucle"
+  },
+  "voiceCmd_send": {
+    "message": "Envoyer le message"
+  },
+  "voiceCmdHint_send": {
+    "message": "Envoie le message saisi, comme un clic sur le bouton d'envoi. Intégré : « envoyer », « send », « send message »."
+  },
+  "voiceCmd_setTimer": {
+    "message": "Régler le minuteur"
+  },
+  "voiceCmdHint_setTimer": {
+    "message": "Active le minuteur d'envoi automatique. Dites un nombre juste après la commande : « régler le minuteur 15 ». Les valeurs au-dessus de 30 sont plafonnées à 30. Intégré : « mettre le minuteur », « set timer »."
+  },
+  "voiceCmd_removeTimer": {
+    "message": "Enlever le minuteur"
+  },
+  "voiceCmdHint_removeTimer": {
+    "message": "Désactive le minuteur d'envoi automatique. Intégré : « enlever le minuteur », « remove timer »."
+  },
+  "settingsTabGeneral": {
+    "message": "Général"
+  },
+  "settingsTabDictation": {
+    "message": "Dictée"
+  },
+  "settingsTabCommands": {
+    "message": "Commandes"
+  },
+  "settingsTabReplacements": {
+    "message": "Remplacements"
   }
 }

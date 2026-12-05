@@ -1,6 +1,15 @@
 let finalTranscript = '';
 let interimTranscript = '';
 let baseTranscript = '';
+// Finalized fragments are tracked as chunks so voice commands like "undo"
+// can drop the last dictated piece without touching earlier text.
+let finalChunks = [];
+// Trailing words of a final fragment that form a proper prefix of a
+// multi-word voice command are held here instead of being committed, so a
+// command split across two finals ("сменить" | "язык") can still complete.
+// A flush timer commits them as plain text if no continuation arrives.
+let pendingCommandTail = '';
+let pendingTailFlushTimer = null;
 let lastFinalResultIndex = -1;
 // Set when transcript state is reset while the session keeps running
 // (send with "keep mic on"): the next onresult must skip every final result
@@ -193,23 +202,32 @@ const applyTranscriptsToInput = () => {
 const clearRecognizedText = () => {
   baseTranscript = '';
   finalTranscript = '';
+  finalChunks = [];
   interimTranscript = '';
   lastFinalResultIndex = -1;
   skipBufferedFinals = true;
+  pendingCommandTail = '';
+  clearTimeout(pendingTailFlushTimer);
+  pendingTailFlushTimer = null;
   applyTranscriptsToInput();
 };
 
 const resetTranscriptState = () => {
   baseTranscript = '';
   finalTranscript = '';
+  finalChunks = [];
   interimTranscript = '';
   lastFinalResultIndex = -1;
   skipBufferedFinals = true;
+  pendingCommandTail = '';
+  clearTimeout(pendingTailFlushTimer);
+  pendingTailFlushTimer = null;
 };
 
 const rebaseTranscriptsFromCurrentInput = () => {
   baseTranscript = readInputValue();
   finalTranscript = '';
+  finalChunks = [];
   interimTranscript = '';
 };
 
@@ -242,6 +260,16 @@ const resolveCurrentTabId = async () => {
   let initializeSpeechRecognition;
   let createModal, createModalOverlay, setupModal, stylesReady;
   let setupWidthAdjustment;
+  let undoCommandsByLanguage;
+  let paragraphCommandsByLanguage;
+  let universalUndoCommands;
+  let universalParagraphCommands;
+  let clearCommandsByLanguage, stopCommandsByLanguage, switchLanguageCommandsByLanguage;
+  let universalClearCommands, universalStopCommands, universalSwitchLanguageCommands;
+  let sendCommandsByLanguage, universalSendCommands;
+  let setTimerCommandsByLanguage, removeTimerCommandsByLanguage;
+  let universalSetTimerCommands, universalRemoveTimerCommands;
+  let parseVoiceCommandList;
 
   try {
     // Load all modules in parallel to minimize startup latency.
@@ -254,6 +282,7 @@ const resolveCurrentTabId = async () => {
       modalModule,
       widthModule,
       changelogModule,
+      voiceCommandsModule,
     ] = await Promise.all([
       import(chrome.runtime.getURL('i18n.js')),
       import(chrome.runtime.getURL('languages.js')),
@@ -263,6 +292,7 @@ const resolveCurrentTabId = async () => {
       import(chrome.runtime.getURL('modal.js')),
       import(chrome.runtime.getURL('widthAdjustment.js')),
       import(chrome.runtime.getURL('changelog.js')),
+      import(chrome.runtime.getURL('voiceCommands.js')),
     ]);
 
     ({t, loadLocaleOverride, getEffectiveUILanguage, getStoreReviewUrl} = i18nModule);
@@ -273,6 +303,25 @@ const resolveCurrentTabId = async () => {
     ({createModal, createModalOverlay, setupModal, stylesReady} = modalModule);
     ({setupWidthAdjustment} = widthModule);
     ({CURRENT_VERSION} = changelogModule);
+    ({
+      undoCommandsByLanguage,
+      paragraphCommandsByLanguage,
+      clearCommandsByLanguage,
+      stopCommandsByLanguage,
+      switchLanguageCommandsByLanguage,
+      universalUndoCommands,
+      universalParagraphCommands,
+      universalClearCommands,
+      universalStopCommands,
+      universalSwitchLanguageCommands,
+      sendCommandsByLanguage,
+      universalSendCommands,
+      setTimerCommandsByLanguage,
+      removeTimerCommandsByLanguage,
+      universalSetTimerCommands,
+      universalRemoveTimerCommands,
+      parseVoiceCommandList,
+    } = voiceCommandsModule);
   } catch {
     location.reload();
     return;
@@ -590,6 +639,14 @@ const resolveCurrentTabId = async () => {
       return;
     }
 
+    executeSend(input, sendButton);
+  };
+
+  // Shared send flow used by both the silence auto-send and the "send" voice
+  // command: click the site's send button, fall back to Enter for composers
+  // that bind to keyboard, then reset or rebase transcripts depending on
+  // whether the site actually consumed the text.
+  const executeSend = (input, sendButton) => {
     isAutoSending = true;
     silenceDeadlineTimestamp = null;
     stopSilenceCountdown();
@@ -1563,7 +1620,8 @@ const resolveCurrentTabId = async () => {
     } else {
       baseTranscript = inputField ? readInputValue() : '';
       finalTranscript = '';
-      interimTranscript = '';
+      finalChunks = [];
+          interimTranscript = '';
       shouldAutoRestart = true;
       isTimerPaused = false;
       notifyOtherTabsToStop(() => {
@@ -1590,7 +1648,8 @@ const resolveCurrentTabId = async () => {
     const inputField = getInputField();
     baseTranscript = inputField ? readInputValue() : '';
     finalTranscript = '';
-    interimTranscript = '';
+    finalChunks = [];
+      interimTranscript = '';
     shouldAutoRestart = false; // Don't auto-restart in PTT mode
     isTimerPaused = false;
     notifyOtherTabsToStop(() => {
@@ -1862,6 +1921,267 @@ const resolveCurrentTabId = async () => {
     return replCacheEntries;
   };
 
+  // Voice commands (undo / paragraph / clear / stop / switchLanguage / send /
+  // timers). Unlike voice punctuation they act on the chunk structure or the
+  // extension itself: undo drops the last finalized chunk, paragraph inserts a
+  // line break, the rest control the field, the mic, the language or the timer.
+  let cmdCacheKey = null;
+  let cmdCacheEntries = [];
+
+  const getCommandEntries = (lang, useBoundary) => {
+    const customCommands = getState().voiceCustomCommands || {};
+    const commandToggles = getState().voiceCommandToggles || {};
+    const key = `${lang}|${useBoundary}|${JSON.stringify(customCommands)}|${JSON.stringify(commandToggles)}`;
+    if (key !== cmdCacheKey) {
+      // Once the user edits the phrase list it fully replaces the built-ins —
+      // deleting a phrase from the input must actually disable that phrase.
+      const localized = (universal, byLanguage, actionType) => {
+        const custom = parseVoiceCommandList(customCommands[actionType] || '');
+        const source = custom.length > 0
+          ? custom
+          : [...universal, ...((byLanguage && byLanguage[lang]) || [])];
+        return [
+          ...new Set(
+            source
+              .map((command) => (command || '').trim())
+              .filter(Boolean)
+          ),
+        ];
+      };
+      // Per-action switches: explicitly false means the action is off.
+      const isActionEnabled = (actionType) => commandToggles[actionType] !== false;
+      const all = [
+        ...localized(universalUndoCommands, undoCommandsByLanguage, 'undo').map((command) => ({type: 'undo', command})),
+        ...localized(universalParagraphCommands, paragraphCommandsByLanguage, 'paragraph').map((command) => ({type: 'paragraph', command})),
+        ...localized(universalClearCommands, clearCommandsByLanguage, 'clear').map((command) => ({type: 'clear', command})),
+        ...localized(universalStopCommands, stopCommandsByLanguage, 'stop').map((command) => ({type: 'stop', command})),
+        ...localized(universalSwitchLanguageCommands, switchLanguageCommandsByLanguage, 'switchLanguage').map((command) => ({type: 'switchLanguage', command})),
+        ...localized(universalSendCommands, sendCommandsByLanguage, 'send').map((command) => ({type: 'send', command})),
+        ...localized(universalSetTimerCommands, setTimerCommandsByLanguage, 'setTimer').map((command) => ({type: 'setTimer', command})),
+        ...localized(universalRemoveTimerCommands, removeTimerCommandsByLanguage, 'removeTimer').map((command) => ({type: 'removeTimer', command})),
+      ];
+      cmdCacheEntries = all
+        .filter(({type}) => isActionEnabled(type))
+        .sort((a, b) => b.command.length - a.command.length)
+        .map(({type, command}) => {
+          let inner = escapeRegExp(command).replace(/\s+/g, '\\s+');
+          if (type === 'setTimer') {
+            // "set timer 15 seconds" — capture the digits, optionally eat a
+            // trailing unit word so it doesn't leak into the dictated text.
+            inner += '(?:\\s+(\\d{1,3})(?:\\s+[\\p{L}]{2,10})?)?';
+          }
+          return {
+            type,
+            command,
+            re: new RegExp(withBoundary(inner, useBoundary), 'giu'),
+          };
+        });
+      cmdCacheKey = key;
+    }
+    return cmdCacheEntries;
+  };
+
+  const findEarliestCommand = (text, entries) => {
+    let earliest = null;
+    for (const {type, re} of entries) {
+      re.lastIndex = 0;
+      const match = re.exec(text);
+      if (match && (!earliest || match.index < earliest.start
+        || (match.index === earliest.start && match[0].length > earliest.end - earliest.start))) {
+        earliest = {type, start: match.index, end: match.index + match[0].length, number: match[1] || null};
+      }
+    }
+    return earliest;
+  };
+
+  // Split a finalized fragment into sequential operations. Text pieces are
+  // appended as chunks in order, so "hello undo" first adds "hello" and then
+  // drops it again — the net result is nothing, which matches what the user
+  // meant by correcting themselves mid-sentence.
+  const parseVoiceCommandOperations = (text, entries) => {
+    const operations = [];
+    let remaining = text.trim();
+    let guard = 0;
+    while (remaining && guard < 200) {
+      guard += 1;
+      const match = findEarliestCommand(remaining, entries);
+      if (!match) {
+        operations.push({type: 'append', text: remaining});
+        break;
+      }
+      const before = remaining.slice(0, match.start).replace(/\s+/g, ' ').trim();
+      if (before) {
+        operations.push({type: 'append', text: before});
+      }
+      operations.push({type: match.type, number: match.number});
+      remaining = remaining.slice(match.end).trim();
+    }
+    return operations;
+  };
+
+  const rebuildFinalTranscript = () => {
+    finalTranscript = finalChunks.reduce((acc, chunk) => joinTranscriptParts(acc, chunk), '');
+  };
+
+  const pushTextChunk = (chunkText) => {
+    if (!chunkText) {
+      return;
+    }
+    finalChunks.push(chunkText);
+    rebuildFinalTranscript();
+  };
+
+  // Cycle to the next favorite recognition language — mirrors what the
+  // language selector does, including the mid-session restart dance.
+  const switchToNextFavoriteLanguage = () => {
+    const favorites = getState().favoriteLanguages || [];
+    const current = getState().recognitionLanguage;
+    // A fixed target picked in settings wins over cycling — the command then
+    // always jumps to that concrete language.
+    const configuredTarget = getState().voiceSwitchLanguageTarget;
+    let nextLanguage = null;
+    if (configuredTarget && configuredTarget !== current) {
+      nextLanguage = configuredTarget;
+    } else if (!configuredTarget && favorites.length >= 2) {
+      const currentIndex = favorites.indexOf(current);
+      nextLanguage = favorites[(currentIndex + 1) % favorites.length];
+    }
+    if (!nextLanguage || nextLanguage === current) {
+      return;
+    }
+    setState({recognitionLanguage: nextLanguage});
+    if (recognition) {
+      if (isRecognitionRunning) {
+        pendingLanguageChange = nextLanguage;
+        shouldAutoRestart = true;
+        try {
+          recognition.stop();
+        } catch {
+          // Already stopped — onstart of the next run applies the new lang.
+        }
+      } else {
+        recognition.lang = nextLanguage;
+      }
+    }
+  };
+
+  const flushPendingCommandTail = () => {
+    if (!pendingCommandTail) {
+      return;
+    }
+    const text = pendingCommandTail;
+    pendingCommandTail = '';
+    pushTextChunk(processTranscript(text));
+    applyTranscriptsToInput();
+  };
+
+  const schedulePendingTailFlush = () => {
+    clearTimeout(pendingTailFlushTimer);
+    pendingTailFlushTimer = setTimeout(flushPendingCommandTail, 2500);
+  };
+
+  // Longest trailing run of words (up to 3) that is a proper prefix of some
+  // command phrase — i.e. the command has more words after it.
+  const findCommandPrefixTail = (text, entries) => {
+    const words = text.split(/\s+/);
+    for (let len = Math.min(3, words.length); len >= 1; len--) {
+      const tailWords = words.slice(-len);
+      const suffix = tailWords.join(' ').toLowerCase();
+      const isProperPrefix = entries.some(({command}) =>
+        command.toLowerCase().startsWith(`${suffix} `)
+      );
+      if (isProperPrefix) {
+        return {tail: tailWords.join(' '), head: words.slice(0, -len).join(' ')};
+      }
+    }
+    return null;
+  };
+
+  const applyVoiceCommandOperations = (rawFragment) => {
+    const lang = (getState().recognitionLanguage || 'en-US').split('-')[0];
+    const useBoundary = !NO_WORD_BOUNDARY_LANGS.has(lang);
+    const entries = getCommandEntries(lang, useBoundary);
+
+    // A new final arrived — it either completes the held tail into a command
+    // or absorbs it as plain text; either way the flush timer is obsolete.
+    clearTimeout(pendingTailFlushTimer);
+    pendingTailFlushTimer = null;
+
+    let combined = rawFragment;
+    if (pendingCommandTail) {
+      combined = `${pendingCommandTail} ${rawFragment}`;
+      pendingCommandTail = '';
+    }
+
+    const operations = parseVoiceCommandOperations(combined, entries);
+
+    // Hold back a trailing command prefix so a split multi-word command can
+    // complete in the next final instead of leaking into the text.
+    const lastOp = operations[operations.length - 1];
+    if (lastOp && lastOp.type === 'append') {
+      const split = findCommandPrefixTail(lastOp.text, entries);
+      if (split) {
+        pendingCommandTail = split.tail;
+        if (split.head) {
+          lastOp.text = split.head;
+        } else {
+          operations.pop();
+        }
+        schedulePendingTailFlush();
+      }
+    }
+
+    operations.forEach((operation) => {
+      if (operation.type === 'append') {
+        pushTextChunk(processTranscript(operation.text));
+      } else if (operation.type === 'undo') {
+        if (finalChunks.length > 0) {
+          finalChunks.pop();
+          rebuildFinalTranscript();
+        }
+      } else if (operation.type === 'paragraph') {
+        finalChunks.push('\n');
+        rebuildFinalTranscript();
+      } else if (operation.type === 'clear') {
+        clearRecognizedText();
+      } else if (operation.type === 'stop') {
+        stopRecognitionLocally();
+      } else if (operation.type === 'switchLanguage') {
+        switchToNextFavoriteLanguage();
+      } else if (operation.type === 'setTimer') {
+        // Voice: "set timer 15" — clamps into the 2..30s range the settings
+        // slider uses; without a number it just re-enables the auto-send.
+        const patch = {isAutoSendOnSilenceEnabled: true};
+        if (operation.number) {
+          const parsed = parseInt(operation.number, 10);
+          if (Number.isFinite(parsed)) {
+            patch.autoSendSilenceDelaySec = Math.min(
+              AUTO_SEND_SILENCE_MAX_SEC,
+              Math.max(AUTO_SEND_SILENCE_MIN_SEC, parsed)
+            );
+          }
+        }
+        setState(patch);
+        if (isRecognitionRunning) {
+          startSilenceCountdown();
+        }
+      } else if (operation.type === 'removeTimer') {
+        setState({isAutoSendOnSilenceEnabled: false});
+        stopSilenceCountdown();
+      } else if (operation.type === 'send') {
+        const input = getInputField();
+        const sendButton = getSendButton();
+        const sendDisabled = !sendButton || sendButton.disabled
+          || sendButton.getAttribute('aria-disabled') === 'true';
+        // Only send when there is something to send — an accidental trigger
+        // on an empty field must not disturb the dictation.
+        if (input && readInputValue().trim() && !sendDisabled && !isAutoSending) {
+          executeSend(input, sendButton);
+        }
+      }
+    });
+  };
+
   // Apply voice punctuation commands and word replacements to a transcript fragment.
   const processTranscript = (text) => {
     let result = text;
@@ -1920,19 +2240,22 @@ const resolveCurrentTabId = async () => {
       skipBufferedFinals = false;
     }
 
-    let finalTranscriptFragment = '';
     let newInterimTranscript = '';
+    const voiceCommandsEnabled = Boolean(getState().isVoiceCommandsEnabled);
     const startIndex = Math.max(event.resultIndex, lastFinalResultIndex + 1);
     for (let i = startIndex; i < event.results.length; ++i) {
-      const transcript = processTranscript(event.results[i][0].transcript.trim());
+      const rawTranscript = event.results[i][0].transcript.trim();
       if (event.results[i].isFinal) {
-        finalTranscriptFragment = joinTranscriptParts(finalTranscriptFragment, transcript);
+        if (voiceCommandsEnabled) {
+          applyVoiceCommandOperations(rawTranscript);
+        } else {
+          pushTextChunk(processTranscript(rawTranscript));
+        }
         lastFinalResultIndex = Math.max(lastFinalResultIndex, i);
       } else {
-        newInterimTranscript = joinTranscriptParts(newInterimTranscript, transcript);
+        newInterimTranscript = joinTranscriptParts(newInterimTranscript, processTranscript(rawTranscript));
       }
     }
-    finalTranscript = joinTranscriptParts(finalTranscript, finalTranscriptFragment);
     interimTranscript = newInterimTranscript;
     applyTranscriptsToInput();
     startSilenceCountdown();
@@ -2069,7 +2392,8 @@ const resolveCurrentTabId = async () => {
     const inputField = getInputField();
     baseTranscript = inputField ? readInputValue() : '';
     finalTranscript = '';
-    interimTranscript = '';
+    finalChunks = [];
+      interimTranscript = '';
     lastFinalResultIndex = -1;
     startSilenceCountdown();
     if (pendingLanguageChange) {

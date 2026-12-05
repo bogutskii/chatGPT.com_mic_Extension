@@ -1,5 +1,34 @@
 // Changelog data per version and locale
 const CHANGELOG_DATA = {
+  '3.0': {
+    en: [
+      'Voice commands: say "undo" to drop the last dictated phrase, "capital" to capitalize the next word, "paragraph" / "indent" for a line break or tab, "clear all" to empty the input, "stop" to stop the mic and "switch language" to cycle favorites. Commands work in dozens of languages and can be toggled in settings.',
+    ],
+    ru: [
+      'Голосовые команды: «отмена» — убрать последнюю фразу, «заглавное» — слово с большой буквы, «абзац» / «отступ» — перенос или табуляция, «очисти поле» — очистить поле, «стоп» — выключить микрофон, «сменить язык» — переключить язык. Работают на десятках языков, включаются в настройках.',
+    ],
+    uk: [
+      'Голосові команди: скажіть «скасувати», щоб прибрати останню фразу, «заголовна» — наступне слово з великої літери, «абзац» — перенесення рядка, «відступ» — табуляція. Команди працюють десятками мов і вмикаються в налаштуваннях.',
+    ],
+    es: [
+      'Comandos de voz: diga "deshacer" para eliminar la última frase, "mayúscula" para escribir la siguiente palabra con mayúscula, "párrafo" para un salto de línea y "sangría" para una tabulación. Funcionan en decenas de idiomas y se activan en los ajustes.',
+    ],
+    fr: [
+      'Commandes vocales : dites "annuler" pour supprimer la dernière phrase, "majuscule" pour mettre le mot suivant en majuscule, "paragraphe" pour un saut de ligne et "retrait" pour une tabulation. Elles fonctionnent dans des dizaines de langues et s\'activent dans les réglages.',
+    ],
+    hi: [
+      'वॉइस कमांड: "रद्द" कहकर अंतिम वाक्य हटाएं, "बड़ा अक्षर" से अगला शब्द बड़े अक्षर में, "पैराग्राफ" से नई पंक्ति और "इंडेंट" से टैब जोड़ें। ये दर्जनों भाषाओं में काम करती हैं और सेटिंग्स में चालू की जा सकती हैं।',
+    ],
+    ko: [
+      '음성 명령: "취소"로 마지막 문구 삭제, "대문자"로 다음 단어를 대문자로, "단락"으로 줄 바꿈, "들여쓰기"로 탭을 삽입합니다. 수십 개 언어에서 작동하며 설정에서 켤 수 있습니다.',
+    ],
+    pt: [
+      'Comandos de voz: diga "desfazer" para remover a última frase, "maiúscula" para escrever a próxima palavra com maiúscula, "parágrafo" para uma quebra de linha e "recuo" para uma tabulação. Funcionam em dezenas de idiomas e podem ser ativados nas configurações.',
+    ],
+    zh: [
+      '语音命令：说"撤销"删除上一段，说"大写"让下一个词首字母大写，说"段落"换行，说"缩进"插入制表符。支持数十种语言，可在设置中开启。',
+    ],
+  },
   '2.9': {
     en: [
       'Fixed auto-send on ChatGPT and DeepSeek: the silence timer now performs a real send (pointer events + Enter fallback) instead of just clearing the input, and the picker can no longer hit the extension\'s own floating buttons instead of the site\'s send button.',
@@ -549,7 +578,7 @@ const CHANGELOG_DATA = {
   },
 };
 
-export const CURRENT_VERSION = '2.9';
+export const CURRENT_VERSION = '3.0';
 
 export const VERSIONS = Object.keys(CHANGELOG_DATA).sort().reverse();
 

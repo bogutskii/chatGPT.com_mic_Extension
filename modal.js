@@ -1,6 +1,6 @@
 import {getState, setState} from './state.js';
-import {t, UI_LANGUAGES, getEffectiveUILanguage, getStoreReviewUrl} from './i18n.js';
-import {getChangelog, CURRENT_VERSION} from './changelog.js';
+import {t, UI_LANGUAGES, getStoreReviewUrl} from './i18n.js';
+import {CURRENT_VERSION} from './changelog.js';
 
 const loadCSS = (url) => {
   const existingLink = document.querySelector(`link[href="${url}"]`);
@@ -177,6 +177,45 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   const settingsContainer = document.createElement('div');
   settingsContainer.classList.add('column');
 
+  // Settings are grouped into tabs so the column no longer scrolls through
+  // an ever-growing list of cards. The language column on the left stays as
+  // is — only the right column is tabbed.
+  const settingsTabBar = document.createElement('div');
+  settingsTabBar.classList.add('settings-tab-bar');
+
+  const settingsPanels = {};
+  const settingsTabButtons = {};
+  const SETTINGS_TABS = [
+    {id: 'general', labelKey: 'settingsTabGeneral'},
+    {id: 'dictation', labelKey: 'settingsTabDictation'},
+    {id: 'commands', labelKey: 'settingsTabCommands'},
+    {id: 'replacements', labelKey: 'settingsTabReplacements'},
+  ];
+
+  const activateSettingsTab = (tabId) => {
+    SETTINGS_TABS.forEach(({id}) => {
+      settingsPanels[id].classList.toggle('is-active', id === tabId);
+      settingsTabButtons[id].classList.toggle('is-active', id === tabId);
+    });
+  };
+
+  SETTINGS_TABS.forEach(({id, labelKey}) => {
+    const tabButton = document.createElement('button');
+    tabButton.classList.add('settings-tab-button');
+    tabButton.textContent = t(labelKey);
+    tabButton.addEventListener('click', () => activateSettingsTab(id));
+    settingsTabBar.appendChild(tabButton);
+    settingsTabButtons[id] = tabButton;
+
+    const panel = document.createElement('div');
+    panel.classList.add('settings-tab-panel');
+    settingsPanels[id] = panel;
+  });
+
+  settingsContainer.appendChild(settingsTabBar);
+  SETTINGS_TABS.forEach(({id}) => settingsContainer.appendChild(settingsPanels[id]));
+  activateSettingsTab('general');
+
   // Interface language override — 'auto' follows the browser UI language.
   // Changing it writes uiLanguage to state; the content script reloads the
   // locale messages and rebuilds this modal (see subscribe() in content.js).
@@ -207,7 +246,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
 
   uiLangContainer.appendChild(uiLangLabel);
   uiLangContainer.appendChild(uiLangSelect);
-  settingsContainer.appendChild(uiLangContainer);
+  settingsPanels.general.appendChild(uiLangContainer);
 
   // Content width is a ChatGPT-only feature — it scales ChatGPT's
   // --thread-content-max-width variables and has no effect on DeepSeek.
@@ -253,7 +292,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
 
   widthSliderContainer.appendChild(widthSliderLabel);
   widthSliderContainer.appendChild(widthSlider);
-  settingsContainer.appendChild(widthSliderContainer);
+  settingsPanels.general.appendChild(widthSliderContainer);
 
   widthSlider.addEventListener('input', () => {
     widthSliderValue.textContent = `${widthSlider.value}%`;
@@ -275,6 +314,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   const autoSendOnSilenceCheckbox = document.createElement('input');
   autoSendOnSilenceCheckbox.type = 'checkbox';
   autoSendOnSilenceCheckbox.id = 'autoSendOnSilenceCheckbox';
+  autoSendOnSilenceCheckbox.classList.add('toggle-switch');
   autoSendOnSilenceCheckbox.checked = Boolean(state.isAutoSendOnSilenceEnabled);
   const autoSendControl = document.createElement('span');
   autoSendControl.classList.add('control-group');
@@ -316,9 +356,23 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
     autoSendOnSilenceDelayValue.classList.toggle('disabled', !autoSendOnSilenceCheckbox.checked);
   };
 
+  // Dependent options (keep-mic, sounds, countdown) only make sense when the
+  // master auto-send switch is on — gray them out and block interaction
+  // otherwise. The delay slider is handled inside renderAutoSendOnSilenceDelay.
+  const updateAutoSendDependents = () => {
+    const masterOn = autoSendOnSilenceCheckbox.checked;
+    const dependentRows = [keepMicOnRow, soundRow, countdownSoundRow];
+    dependentRows.forEach((row) => row.classList.toggle('is-disabled', !masterOn));
+    keepMicOnCheckbox.disabled = !masterOn;
+    soundCheckbox.disabled = !masterOn;
+    countdownSoundCheckbox.disabled = !masterOn;
+    countdownSecSelect.disabled = !masterOn || !countdownSoundCheckbox.checked;
+  };
+
   autoSendOnSilenceCheckbox.addEventListener('change', () => {
     setState({isAutoSendOnSilenceEnabled: autoSendOnSilenceCheckbox.checked});
     renderAutoSendOnSilenceDelay();
+    updateAutoSendDependents();
   });
 
   autoSendOnSilenceDelaySlider.addEventListener('input', () => {
@@ -419,7 +473,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
 
   countdownSoundCheckbox.addEventListener('change', () => {
     setState({soundOnCountdownWarning: countdownSoundCheckbox.checked});
-    countdownSecSelect.disabled = !countdownSoundCheckbox.checked;
+    countdownSecSelect.disabled = !autoSendOnSilenceCheckbox.checked || !countdownSoundCheckbox.checked;
   });
 
   countdownSecSelect.addEventListener('change', () => {
@@ -430,8 +484,9 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   countdownSoundRow.appendChild(countdownSoundControl);
   countdownSoundRow.appendChild(countdownSecControl);
   autoSendOnSilenceContainer.appendChild(countdownSoundRow);
-  settingsContainer.appendChild(autoSendOnSilenceContainer);
+  settingsPanels.dictation.appendChild(autoSendOnSilenceContainer);
   renderAutoSendOnSilenceDelay();
+  updateAutoSendDependents();
 
   const pttContainer = document.createElement('div');
   pttContainer.classList.add('silence-autosend-container', 'ptt-container', 'settings-card');
@@ -499,7 +554,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   pttRow.appendChild(pttControl);
   pttRow.appendChild(pttKeyControl);
   pttContainer.appendChild(pttRow);
-  settingsContainer.appendChild(pttContainer);
+  settingsPanels.dictation.appendChild(pttContainer);
   renderPttState();
 
   // Voice punctuation commands
@@ -529,7 +584,147 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   punctuationRow.appendChild(punctuationLabel);
   punctuationRow.appendChild(punctuationControl);
   punctuationContainer.appendChild(punctuationRow);
-  settingsContainer.appendChild(punctuationContainer);
+  settingsPanels.dictation.appendChild(punctuationContainer);
+
+  // Voice commands (undo / paragraph / clear / stop / switch / send / timers)
+  const voiceCommandsContainer = document.createElement('div');
+  voiceCommandsContainer.classList.add('silence-autosend-container', 'settings-card');
+
+  const voiceCommandsRow = document.createElement('div');
+  voiceCommandsRow.classList.add('silence-autosend-row');
+
+  const voiceCommandsLabel = document.createElement('label');
+  voiceCommandsLabel.classList.add('autogeneration-info');
+  voiceCommandsLabel.htmlFor = 'voiceCommandsCheckbox';
+  voiceCommandsLabel.appendChild(makeLabelText(t('voiceCommands'), t('voiceCommandsHint')));
+
+  const voiceCommandsCheckbox = document.createElement('input');
+  voiceCommandsCheckbox.type = 'checkbox';
+  voiceCommandsCheckbox.id = 'voiceCommandsCheckbox';
+  voiceCommandsCheckbox.classList.add('toggle-switch');
+  voiceCommandsCheckbox.checked = Boolean(state.isVoiceCommandsEnabled);
+  const voiceCommandsControl = document.createElement('span');
+  voiceCommandsControl.classList.add('control-group');
+  voiceCommandsControl.appendChild(voiceCommandsCheckbox);
+
+  voiceCommandsCheckbox.addEventListener('change', () => {
+    setState({isVoiceCommandsEnabled: voiceCommandsCheckbox.checked});
+  });
+
+  voiceCommandsRow.appendChild(voiceCommandsLabel);
+  voiceCommandsRow.appendChild(voiceCommandsControl);
+  voiceCommandsContainer.appendChild(voiceCommandsRow);
+  settingsPanels.commands.appendChild(voiceCommandsContainer);
+
+  // Per-action custom command inputs: built-in phrases always work, the user
+  // can add their own comma-separated phrases for each action — and pick a
+  // fixed target language for the "switch language" command.
+  const voiceCommandsDetails = document.createElement('div');
+  voiceCommandsDetails.classList.add('voice-commands-details');
+  if (!voiceCommandsCheckbox.checked) {
+    voiceCommandsDetails.classList.add('is-disabled');
+  }
+  voiceCommandsCheckbox.addEventListener('change', () => {
+    voiceCommandsDetails.classList.toggle('is-disabled', !voiceCommandsCheckbox.checked);
+  });
+
+  const VOICE_COMMAND_ACTIONS = [
+    'undo', 'paragraph', 'clear', 'stop', 'switchLanguage', 'send',
+    'setTimer', 'removeTimer',
+  ];
+
+  // Pre-fill inputs with the built-in phrases so users see what the commands
+  // are and edit them in place — once edited, the list fully replaces the
+  // built-ins.
+  const {getDefaultCommandsForAction} = await import(chrome.runtime.getURL('voiceCommands.js'));
+  const baseRecognitionLang = (state.recognitionLanguage || 'en-US').split('-')[0];
+
+  VOICE_COMMAND_ACTIONS.forEach((action) => {
+    const actionRow = document.createElement('div');
+    actionRow.classList.add('voice-command-row');
+
+    const actionToggle = document.createElement('input');
+    actionToggle.type = 'checkbox';
+    actionToggle.id = `voiceCommandToggle-${action}`;
+    actionToggle.classList.add('toggle-switch', 'toggle-switch--small');
+    actionToggle.checked = (getState().voiceCommandToggles || {})[action] !== false;
+    actionToggle.setAttribute('aria-label', t(`voiceCmd_${action}`));
+
+    const actionLabel = document.createElement('label');
+    actionLabel.classList.add('voice-command-label');
+    actionLabel.htmlFor = `voiceCommandInput-${action}`;
+    actionLabel.appendChild(makeLabelText(t(`voiceCmd_${action}`), t(`voiceCmdHint_${action}`)));
+
+    const actionInput = document.createElement('input');
+    actionInput.type = 'text';
+    actionInput.id = `voiceCommandInput-${action}`;
+    actionInput.classList.add('replacement-input', 'voice-command-input');
+    actionInput.placeholder = t('voiceCmdCustomPlaceholder');
+    const savedPhrases = ((getState().voiceCustomCommands || {})[action] || '').trim();
+    actionInput.value = savedPhrases ||
+      getDefaultCommandsForAction(action, baseRecognitionLang).join(', ');
+    actionInput.addEventListener('input', () => {
+      const updated = {...(getState().voiceCustomCommands || {})};
+      updated[action] = actionInput.value;
+      setState({voiceCustomCommands: updated});
+    });
+
+    const syncRowDisabled = () => {
+      const enabled = actionToggle.checked;
+      actionInput.disabled = !enabled;
+      actionRow.classList.toggle('is-action-disabled', !enabled);
+    };
+    actionToggle.addEventListener('change', () => {
+      const updated = {...(getState().voiceCommandToggles || {})};
+      updated[action] = actionToggle.checked;
+      setState({voiceCommandToggles: updated});
+      syncRowDisabled();
+    });
+    syncRowDisabled();
+
+    actionRow.appendChild(actionToggle);
+    actionRow.appendChild(actionLabel);
+    actionRow.appendChild(actionInput);
+    voiceCommandsDetails.appendChild(actionRow);
+  });
+
+  // Fixed target language for the switch-language command: empty selection
+  // keeps the default behavior of cycling through favorite languages.
+  const targetRow = document.createElement('div');
+  targetRow.classList.add('voice-command-row');
+
+  const targetLabel = document.createElement('label');
+  targetLabel.classList.add('voice-command-label');
+  targetLabel.htmlFor = 'voiceCommandTargetSelect';
+  targetLabel.appendChild(makeLabelText(t('voiceCmdTargetLabel'), t('voiceCmdTargetHint')));
+
+  const targetSelect = document.createElement('select');
+  targetSelect.id = 'voiceCommandTargetSelect';
+  targetSelect.classList.add('voice-command-target-select');
+
+  const cycleOption = document.createElement('option');
+  cycleOption.value = '';
+  cycleOption.textContent = t('voiceCmdTargetCycle');
+  targetSelect.appendChild(cycleOption);
+
+  const {languages: allLanguages} = await import(chrome.runtime.getURL('languages.js'));
+  (state.favoriteLanguages || []).forEach((langCode) => {
+    const languageData = allLanguages.find((lang) => lang.code === langCode);
+    const option = document.createElement('option');
+    option.value = langCode;
+    option.textContent = languageData ? languageData.name : langCode;
+    targetSelect.appendChild(option);
+  });
+  targetSelect.value = state.voiceSwitchLanguageTarget || '';
+  targetSelect.addEventListener('change', () => {
+    setState({voiceSwitchLanguageTarget: targetSelect.value});
+  });
+
+  targetRow.appendChild(targetLabel);
+  targetRow.appendChild(targetSelect);
+  voiceCommandsDetails.appendChild(targetRow);
+
+  voiceCommandsContainer.appendChild(voiceCommandsDetails);
 
   // Word replacements dictionary
   const replacementsContainer = document.createElement('div');
@@ -606,7 +801,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   replacementsContainer.appendChild(replacementsTitle);
   replacementsContainer.appendChild(replacementsList);
   replacementsContainer.appendChild(addReplacementBtn);
-  settingsContainer.appendChild(replacementsContainer);
+  settingsPanels.replacements.appendChild(replacementsContainer);
   renderReplacements();
 
   // Hotkeys info below Push-to-Talk, above Center buttons
@@ -640,7 +835,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   hotkeysInfoContainer.appendChild(hotkeysInfoTitle);
   hotkeysInfoContainer.appendChild(hotkeysInfo);
   hotkeysInfoContainer.appendChild(hotkeysIcon);
-  settingsContainer.appendChild(hotkeysInfoContainer);
+  settingsPanels.general.appendChild(hotkeysInfoContainer);
 
   const centerButtonsRow = document.createElement('div');
   centerButtonsRow.classList.add('center-buttons-row');
@@ -669,7 +864,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
 
   centerButtonsRow.appendChild(centerMicButton);
   centerButtonsRow.appendChild(centerPanelButton);
-  settingsContainer.appendChild(centerButtonsRow);
+  settingsPanels.general.appendChild(centerButtonsRow);
 
   // Changelog badge + tooltip
   const changelogBadge = document.createElement('button');
@@ -680,20 +875,38 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   const changelogTooltip = document.createElement('div');
   changelogTooltip.classList.add('changelog-tooltip');
 
-  const userLocale = (() => {
-    try {
-      const uiLang = getEffectiveUILanguage();
-      if (uiLang) return uiLang;
-    } catch {}
-    return (navigator.language || 'en').split('-')[0];
-  })();
+  // Clicking the version badge shows the rate/donate prompt — the same
+  // message users see in the onboarding review card.
+  const reviewTitle = document.createElement('div');
+  reviewTitle.classList.add('changelog-review-title');
+  reviewTitle.textContent = t('reviewPromptTitle');
 
-  const changes = getChangelog(CURRENT_VERSION, userLocale);
-  changes.forEach((change) => {
-    const p = document.createElement('p');
-    p.textContent = change;
-    changelogTooltip.appendChild(p);
-  });
+  const reviewText = document.createElement('p');
+  reviewText.classList.add('changelog-review-text');
+  reviewText.textContent = t('reviewPromptText');
+
+  const reviewActions = document.createElement('div');
+  reviewActions.classList.add('changelog-review-actions');
+
+  const reviewRateLink = document.createElement('a');
+  reviewRateLink.href = getStoreReviewUrl();
+  reviewRateLink.target = '_blank';
+  reviewRateLink.rel = 'noopener noreferrer';
+  reviewRateLink.classList.add('changelog-review-rate');
+  reviewRateLink.textContent = t('reviewPromptButton');
+
+  const reviewDonateLink = document.createElement('a');
+  reviewDonateLink.href = 'https://buymeacoffee.com/bogutskii';
+  reviewDonateLink.target = '_blank';
+  reviewDonateLink.rel = 'noopener noreferrer';
+  reviewDonateLink.classList.add('changelog-review-donate');
+  reviewDonateLink.textContent = t('donate');
+
+  reviewActions.appendChild(reviewRateLink);
+  reviewActions.appendChild(reviewDonateLink);
+  changelogTooltip.appendChild(reviewTitle);
+  changelogTooltip.appendChild(reviewText);
+  changelogTooltip.appendChild(reviewActions);
 
   // The tooltip pins to the viewport's top-right corner (near the extension
   // toolbar icon), so it must live on <body> — the modal's own transform

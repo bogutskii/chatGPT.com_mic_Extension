@@ -127,6 +127,12 @@
     "message": "Say punctuation names like \"comma\", \"period\", \"question mark\", \"new line\" — commands are recognized in your dictation language automatically (English commands always work too). No extra space is added before the mark.",
     "description": "Hint for voice punctuation commands."
   },
+  "voiceCommands": {
+    "message": "Voice commands"
+  },
+  "voiceCommandsHint": {
+    "message": "Say \"undo\" to remove the last phrase, \"capital\" to capitalize the next word, \"paragraph\" / \"indent\" for a line break or tab, \"clear all\" to empty the field, \"stop\" to stop the mic, \"switch language\" to cycle your favorite languages.\n\nEach action has its own switch, and its phrase list is editable. You can mix languages in one field — e.g. \"отмена, undo, відміна\" — and any of these phrases will trigger no matter which language you are currently dictating in.\n\nTip: speak commands separately from your dictation and as a single phrase — pause briefly before and after the command so it is recognized as a command and not as part of your text."
+  },
   "wordReplacements": {
     "message": "Word replacements",
     "description": "Option to configure custom word replacements."
@@ -291,5 +297,77 @@
   "thanksText": {
     "message": "Thanks for using Voice to Text — we hope it helps you. A positive review or a small donation would mean a lot, but the fact that you use the extension is already the best reward for us.",
     "description": "Body of the post-update thank-you card."
+  },
+  "voiceCmd_undo": {
+    "message": "Undo last phrase"
+  },
+  "voiceCmdHint_undo": {
+    "message": "Removes the last dictated phrase. Built-in: \"undo\", \"отмена\" and many others. Add your own phrases comma-separated in the field."
+  },
+  "voiceCmd_paragraph": {
+    "message": "New paragraph"
+  },
+  "voiceCmdHint_paragraph": {
+    "message": "Inserts a line break. Built-in: \"paragraph\", \"new line\", \"абзац\"."
+  },
+  "voiceCmd_clear": {
+    "message": "Clear field"
+  },
+  "voiceCmdHint_clear": {
+    "message": "Clears the entire input field while listening. Built-in: \"clear all\", \"очисти поле\"."
+  },
+  "voiceCmd_stop": {
+    "message": "Stop microphone"
+  },
+  "voiceCmdHint_stop": {
+    "message": "Turns the microphone off. Built-in: \"stop\", \"stop listening\", \"стоп\", \"стоп таймер\"."
+  },
+  "voiceCmd_switchLanguage": {
+    "message": "Switch language"
+  },
+  "voiceCmdHint_switchLanguage": {
+    "message": "Switches the recognition language. Built-in: \"switch language\", \"сменить язык\"."
+  },
+  "voiceCmdCustomPlaceholder": {
+    "message": "Your phrases, comma-separated"
+  },
+  "voiceCmdTargetLabel": {
+    "message": "Switch language target"
+  },
+  "voiceCmdTargetHint": {
+    "message": "Which language the \"switch language\" command jumps to. \"Cycle favorites\" rotates through your favorite languages."
+  },
+  "voiceCmdTargetCycle": {
+    "message": "Cycle favorites"
+  },
+  "voiceCmd_send": {
+    "message": "Send message"
+  },
+  "voiceCmdHint_send": {
+    "message": "Sends the typed message, like clicking the send button. Built-in: \"send\", \"send message\", \"отправь\". Note: \"send\" is a common word — be careful when dictating it as plain text."
+  },
+  "voiceCmd_setTimer": {
+    "message": "Set / enable timer"
+  },
+  "voiceCmdHint_setTimer": {
+    "message": "Enables the silence auto-send timer. Say a number right after the command to set the seconds: \"set timer 15\". Values above 30 clamp to 30. Built-in: \"set timer\", \"установи таймер\"."
+  },
+  "voiceCmd_removeTimer": {
+    "message": "Remove timer"
+  },
+  "voiceCmdHint_removeTimer": {
+    "message": "Disables the silence auto-send timer. Built-in: \"remove timer\", \"убери таймер\"."
+  },
+  "settingsTabGeneral": {
+    "message": "General"
+  },
+  "settingsTabDictation": {
+    "message": "Dictation"
+  },
+  "settingsTabCommands": {
+    "message": "Commands"
+  },
+  "settingsTabReplacements": {
+    "message": "Replacements"
   }
 }
