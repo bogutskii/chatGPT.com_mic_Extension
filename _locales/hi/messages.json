@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai और Perplexity में बोलकर लिखें। वॉइस कमांड, टेक्स्ट बदलना और ऑटो-सेंड।",
+    "message": "ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai और Perplexity में बोलकर लिखें — वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, ऑटो-सेंड।",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -369,5 +369,38 @@
   },
   "qwenDarkThemeHint": {
     "message": "Qwen वेबसाइट को उसकी अंतर्निहित थीम से डार्क रंगों में बदलता है।"
+  },
+  "voiceCommandsNoticeTitle": {
+    "message": "नया: वॉइस कमांड"
+  },
+  "voiceCommandsNoticeText": {
+    "message": "बिना अतिरिक्त क्लिक के सब कुछ आवाज़ से नियंत्रित करें: “भेजें”, “साफ़ करें”, “पूर्ववत करें” या “नया पैराग्राफ” कहें, भाषा बदलें और ऑटो-सेंड टाइमर सेट करें। इन्हें कमांड टैब में चालू करें।"
+  },
+  "voiceCommandsNoticeOpen": {
+    "message": "कमांड खोलें"
+  },
+  "voiceCommandsGuideTitle": {
+    "message": "यह कैसे काम करता है"
+  },
+  "voiceCommandsGuideIntro": {
+    "message": "बोलते समय कमांड कहें — वह चल जाती है और टेक्स्ट में नहीं आती। कमांड मौजूदा डिक्टेशन भाषा में पहचानी जाती हैं; फ्रेज़ ऊपर बदले जा सकती हैं।"
+  },
+  "voiceCommandsGuideExampleLabel": {
+    "message": "उदाहरण — आप कहते हैं:"
+  },
+  "voiceCommandsGuideExample": {
+    "message": "नमस्ते, कैसे हो? नया पैराग्राफ। कल मिलते हैं। भेजें"
+  },
+  "voiceCommandsGuideResult": {
+    "message": "फ़ील्ड में “नमस्ते, कैसे हो?” और नई लाइन में “कल मिलते हैं” रहता है — कमांड शब्दों के बिना — और संदेश भेज दिया जाता है।"
+  },
+  "betaBadge": {
+    "message": "बीटा"
+  },
+  "voiceCommandsGuideBetaNote": {
+    "message": "यह सुविधा बीटा में है और अभी पूरी तरह परखी नहीं गई है — कुछ गड़बड़ हो तो हमें बताएं।"
+  },
+  "voiceCommandsGuideBetaReport": {
+    "message": "बग रिपोर्ट करें"
   }
 }

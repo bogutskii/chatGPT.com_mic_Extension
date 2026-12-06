@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "Dictate in ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai and Perplexity. Voice commands, phrase replacement and silence auto-send.",
+    "message": "Dictate in ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai and Perplexity — voice commands, phrase replacements, auto-send.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -369,5 +369,38 @@
   },
   "qwenDarkThemeHint": {
     "message": "Switches the Qwen website itself to dark colors using the site’s own built-in theme."
+  },
+  "voiceCommandsNoticeTitle": {
+    "message": "New: voice commands"
+  },
+  "voiceCommandsNoticeText": {
+    "message": "Control everything by voice — no extra clicks. Say “send”, “clear”, “undo” or “new paragraph”, switch languages and set the auto-send timer. Turn them on in the Commands tab."
+  },
+  "voiceCommandsNoticeOpen": {
+    "message": "Open Commands"
+  },
+  "voiceCommandsGuideTitle": {
+    "message": "How it works"
+  },
+  "voiceCommandsGuideIntro": {
+    "message": "Say a command as part of your speech — it runs and never appears in the text. Commands are recognized in the current dictation language; you can edit the phrases above."
+  },
+  "voiceCommandsGuideExampleLabel": {
+    "message": "Example — you say:"
+  },
+  "voiceCommandsGuideExample": {
+    "message": "Hello, how are you? New paragraph. Let’s meet tomorrow. Send"
+  },
+  "voiceCommandsGuideResult": {
+    "message": "The field keeps “Hello, how are you?” and “Let’s meet tomorrow” on a new line — without the command words — and the message is sent."
+  },
+  "betaBadge": {
+    "message": "Beta"
+  },
+  "voiceCommandsGuideBetaNote": {
+    "message": "This feature is in beta and not fully tested yet — if something misbehaves, please let us know."
+  },
+  "voiceCommandsGuideBetaReport": {
+    "message": "Report a bug"
   }
 }

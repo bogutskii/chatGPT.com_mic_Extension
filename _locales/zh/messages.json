@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "在 ChatGPT、DeepSeek、Kimi、Qwen、Grok、Z.ai 和 Perplexity 中听写。支持语音命令、短语替换和静音自动发送。",
+    "message": "在 ChatGPT、DeepSeek、Kimi、Qwen、Grok、Z.ai 和 Perplexity 中语音输入——语音命令、短语替换、自动发送。",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -369,5 +369,38 @@
   },
   "qwenDarkThemeHint": {
     "message": "使用网站内置主题将 Qwen 网站本身切换为深色。"
+  },
+  "voiceCommandsNoticeTitle": {
+    "message": "新功能：语音命令"
+  },
+  "voiceCommandsNoticeText": {
+    "message": "无需额外点击，用语音控制一切：说“发送”、“清除”、“撤销”或“新段落”，切换语言并设置自动发送计时器。在“命令”选项卡中启用。"
+  },
+  "voiceCommandsNoticeOpen": {
+    "message": "打开命令"
+  },
+  "voiceCommandsGuideTitle": {
+    "message": "工作原理"
+  },
+  "voiceCommandsGuideIntro": {
+    "message": "在说话中直接说出命令——命令会执行而不会出现在文本中。命令以当前听写语言识别；可以在上方编辑短语。"
+  },
+  "voiceCommandsGuideExampleLabel": {
+    "message": "示例——您说："
+  },
+  "voiceCommandsGuideExample": {
+    "message": "你好，最近怎么样？新段落。我们明天见。发送"
+  },
+  "voiceCommandsGuideResult": {
+    "message": "输入框中保留“你好，最近怎么样？”和换行的“我们明天见”——不含命令词——然后消息被发送。"
+  },
+  "betaBadge": {
+    "message": "测试版"
+  },
+  "voiceCommandsGuideBetaNote": {
+    "message": "此功能处于测试阶段，尚未完全测试——如遇问题，请告诉我们。"
+  },
+  "voiceCommandsGuideBetaReport": {
+    "message": "报告错误"
   }
 }

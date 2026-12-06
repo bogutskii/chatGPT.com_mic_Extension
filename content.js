@@ -135,7 +135,7 @@ const SITE_PROFILES = [
   {
     id: 'kimi',
     label: 'Kimi',
-    domains: ['kimi.com', 'kimi.moonshot.cn'],
+    domains: ['kimi.com', 'kimi.moonshot.cn', 'kimi.ai'],
     inputs: [
       'div.chat-input-editor[role="textbox"][contenteditable="true"]',
       'div.chat-input-editor[contenteditable="true"]',
@@ -231,7 +231,11 @@ const COMMON_SEND_SELECTORS = [
 // non-Chinese browser locale. Default it to English unless the user already
 // picked a language in the site's own switcher (it writes KIMI_LOCALE) or
 // their browser is Chinese. The key persists, so the reload happens once.
+// kimi.ai is properly localized (including Russian) — forcing English there
+// would downgrade the UI. Only kimi.com/moonshot fall back to Chinese for
+// non-Chinese browsers and need the default.
 if (SITE_ID === 'kimi'
+    && !location.hostname.toLowerCase().endsWith('kimi.ai')
     && !localStorage.getItem('KIMI_LOCALE')
     && !navigator.language.toLowerCase().startsWith('zh')) {
   localStorage.setItem('KIMI_LOCALE', 'en-US');
@@ -2530,13 +2534,23 @@ const resolveCurrentTabId = async () => {
         stopSilenceCountdown();
       } else if (operation.type === 'send') {
         const input = getInputField();
-        const sendButton = getSendButton();
-        const sendDisabled = !sendButton || sendButton.disabled
-          || sendButton.getAttribute('aria-disabled') === 'true';
-        // Only send when there is something to send — an accidental trigger
-        // on an empty field must not disturb the dictation.
-        if (input && readInputValue().trim() && !sendDisabled && !isAutoSending) {
-          executeSend(input, sendButton);
+        if (input && !isAutoSending) {
+          // The composer still shows the interim preview, which includes the
+          // command word itself — the input rewrite below only happens after
+          // all operations finish. Clicking send now would send "…отправить"
+          // along with the message. Rewrite synchronously with committed text
+          // only; speech after the command belongs to the next message and
+          // is rebuilt from upcoming recognition events anyway.
+          interimTranscript = '';
+          applyTranscriptsToInput();
+          const sendButton = getSendButton();
+          const sendDisabled = !sendButton || sendButton.disabled
+            || sendButton.getAttribute('aria-disabled') === 'true';
+          // Only send when there is something to send — an accidental trigger
+          // on an empty field must not disturb the dictation.
+          if (readInputValue().trim() && !sendDisabled) {
+            executeSend(input, sendButton);
+          }
         }
       }
     });

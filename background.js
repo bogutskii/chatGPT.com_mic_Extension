@@ -85,6 +85,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       '*://chat.deepseek.com/*',
       '*://kimi.com/*',
       '*://www.kimi.com/*',
+      '*://kimi.ai/*',
+      '*://www.kimi.ai/*',
       '*://kimi.moonshot.cn/*',
       '*://chat.qwen.ai/*',
       '*://grok.com/*',

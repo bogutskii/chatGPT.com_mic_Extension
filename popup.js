@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         'chat.deepseek.com',
         'kimi.com',
         'kimi.moonshot.cn',
+        'kimi.ai',
         'chat.qwen.ai',
         'grok.com',
         'z.ai',

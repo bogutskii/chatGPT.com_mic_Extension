@@ -4,7 +4,7 @@
     "description": "Название расширения в панели Chrome и Web Store."
   },
   "extensionDescription": {
-    "message": "Диктуйте в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai и Perplexity. Команды, замены фраз и автоотправка.",
+    "message": "Диктовка в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai и Perplexity — команды, замены фраз, автоотправка.",
     "description": "Краткое описание для Chrome Web Store и страницы управления расширениями."
   },
   "settingsTitle": {
@@ -369,5 +369,38 @@
   },
   "qwenDarkThemeHint": {
     "message": "Переключает сам сайт Qwen на тёмное оформление — используется встроенная тема сайта."
+  },
+  "voiceCommandsNoticeTitle": {
+    "message": "Новое: голосовые команды"
+  },
+  "voiceCommandsNoticeText": {
+    "message": "Управляйте всем голосом, без лишних кликов: «отправить», «очистить», «отменить», «новый абзац», смена языка и таймер автоотправки. Включите команды во вкладке «Команды»."
+  },
+  "voiceCommandsNoticeOpen": {
+    "message": "Открыть команды"
+  },
+  "voiceCommandsGuideTitle": {
+    "message": "Как это работает"
+  },
+  "voiceCommandsGuideIntro": {
+    "message": "Проговаривайте команду прямо в речи — она выполнится и не попадёт в текст. Команды распознаются на языке диктовки; фразы можно изменить выше."
+  },
+  "voiceCommandsGuideExampleLabel": {
+    "message": "Пример — вы говорите:"
+  },
+  "voiceCommandsGuideExample": {
+    "message": "Привет, как дела? Новый абзац. Давай встретимся завтра. Отправить"
+  },
+  "voiceCommandsGuideResult": {
+    "message": "В поле останется «Привет, как дела?» и с новой строки «Давай встретимся завтра» — без слов команд — и сообщение отправится."
+  },
+  "betaBadge": {
+    "message": "Бета"
+  },
+  "voiceCommandsGuideBetaNote": {
+    "message": "Функция в бета-версии и ещё не полностью оттестирована — если что-то работает не так, сообщите нам."
+  },
+  "voiceCommandsGuideBetaReport": {
+    "message": "Сообщить об ошибке"
   }
 }

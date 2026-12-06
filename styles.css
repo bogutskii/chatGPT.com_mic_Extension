@@ -2006,3 +2006,188 @@ a.onboarding-button {
     border-color: #8b5cf6;
     color: #ddd6fe;
 }
+
+/* One-time voice commands notice in settings */
+.voice-commands-notice {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(59, 130, 246, 0.08));
+}
+
+.voice-commands-notice-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.voice-commands-notice-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7c3aed;
+    margin-bottom: 4px;
+}
+
+.voice-commands-notice-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #4b5563;
+}
+
+.voice-commands-notice-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.voice-commands-notice-open {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: #7c3aed;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.voice-commands-notice-open:hover {
+    background: #6d28d9;
+}
+
+.voice-commands-notice-close {
+    padding: 2px 8px;
+    font-size: 16px;
+    line-height: 1;
+    color: #6b7280;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.voice-commands-notice-close:hover {
+    color: #111827;
+    background: rgba(0, 0, 0, 0.06);
+}
+
+[data-vtt-theme="dark"] .voice-commands-notice {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.14));
+    border-color: rgba(139, 92, 246, 0.55);
+}
+
+[data-vtt-theme="dark"] .voice-commands-notice-title {
+    color: #a78bfa;
+}
+
+[data-vtt-theme="dark"] .voice-commands-notice-text {
+    color: #cbd5e1;
+}
+
+[data-vtt-theme="dark"] .voice-commands-notice-close {
+    color: #94a3b8;
+}
+
+[data-vtt-theme="dark"] .voice-commands-notice-close:hover {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Voice commands how-it-works guide */
+.voice-commands-guide {
+    padding: 12px 14px;
+}
+
+.voice-commands-guide-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7c3aed;
+    margin-bottom: 6px;
+}
+
+.voice-commands-guide-text {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #4b5563;
+    margin-bottom: 8px;
+}
+
+.voice-commands-guide-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #9ca3af;
+    margin-bottom: 4px;
+}
+
+.voice-commands-guide-example {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #1f2937;
+    background: rgba(139, 92, 246, 0.08);
+    border-left: 3px solid #7c3aed;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    font-style: italic;
+}
+
+[data-vtt-theme="dark"] .voice-commands-guide-title {
+    color: #a78bfa;
+}
+
+[data-vtt-theme="dark"] .voice-commands-guide-text {
+    color: #cbd5e1;
+}
+
+[data-vtt-theme="dark"] .voice-commands-guide-example {
+    color: #e2e8f0;
+    background: rgba(139, 92, 246, 0.16);
+}
+
+/* Beta badge for experimental features */
+.beta-badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border-radius: 999px;
+}
+
+.voice-commands-guide-beta {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+}
+
+.voice-commands-guide-beta a {
+    color: #b45309;
+    font-weight: 600;
+}
+
+[data-vtt-theme="dark"] .voice-commands-guide-beta {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+[data-vtt-theme="dark"] .voice-commands-guide-beta a {
+    color: #fbbf24;
+}

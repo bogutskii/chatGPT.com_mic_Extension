@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "Dictez dans ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai et Perplexity. Commandes vocales, remplacements et envoi auto.",
+    "message": "Dictez dans ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai et Perplexity — commandes vocales, remplacements, envoi auto.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -369,5 +369,38 @@
   },
   "qwenDarkThemeHint": {
     "message": "Fait passer le site Qwen lui-même en couleurs sombres via son thème intégré."
+  },
+  "voiceCommandsNoticeTitle": {
+    "message": "Nouveau : commandes vocales"
+  },
+  "voiceCommandsNoticeText": {
+    "message": "Contrôlez tout à la voix, sans clics supplémentaires : dites « envoyer », « effacer », « annuler » ou « nouveau paragraphe », changez de langue et réglez le minuteur d’envoi automatique. Activez-les dans l’onglet Commandes."
+  },
+  "voiceCommandsNoticeOpen": {
+    "message": "Ouvrir Commandes"
+  },
+  "voiceCommandsGuideTitle": {
+    "message": "Comment ça marche"
+  },
+  "voiceCommandsGuideIntro": {
+    "message": "Prononcez la commande dans votre discours : elle s’exécute et n’apparaît pas dans le texte. Les commandes sont reconnues dans la langue de dictée actuelle ; modifiez les phrases ci-dessus."
+  },
+  "voiceCommandsGuideExampleLabel": {
+    "message": "Exemple — vous dites :"
+  },
+  "voiceCommandsGuideExample": {
+    "message": "Bonjour, comment ça va ? Nouveau paragraphe. On se voit demain. Envoyer"
+  },
+  "voiceCommandsGuideResult": {
+    "message": "Le champ garde « Bonjour, comment ça va ? » et « On se voit demain » sur une nouvelle ligne — sans les mots de commande — et le message est envoyé."
+  },
+  "betaBadge": {
+    "message": "Bêta"
+  },
+  "voiceCommandsGuideBetaNote": {
+    "message": "Cette fonctionnalité est en bêta et pas encore entièrement testée — si quelque chose ne va pas, signalez-le nous."
+  },
+  "voiceCommandsGuideBetaReport": {
+    "message": "Signaler un bug"
   }
 }

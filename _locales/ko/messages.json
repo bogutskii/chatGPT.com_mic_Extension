@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity에 받아쓰세요. 음성 명령, 문구 대체, 무음 자동 전송.",
+    "message": "ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity에서 받아쓰기 — 음성 명령, 구문 대체, 자동 전송.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -369,5 +369,38 @@
   },
   "qwenDarkThemeHint": {
     "message": "Qwen 웹사이트 자체를 내장 테마를 사용해 어두운 색상으로 전환합니다."
+  },
+  "voiceCommandsNoticeTitle": {
+    "message": "새 기능: 음성 명령"
+  },
+  "voiceCommandsNoticeText": {
+    "message": "추가 클릭 없이 음성으로 모든 것을 제어하세요. “보내기”, “지우기”, “실행 취소”, “새 단락”이라고 말하고, 언어를 전환하고 자동 전송 타이머를 설정하세요. 명령 탭에서 활성화하세요."
+  },
+  "voiceCommandsNoticeOpen": {
+    "message": "명령 열기"
+  },
+  "voiceCommandsGuideTitle": {
+    "message": "작동 방식"
+  },
+  "voiceCommandsGuideIntro": {
+    "message": "말하는 도중에 명령을 말하면 실행되고 텍스트에는 나타나지 않습니다. 명령은 현재 받아쓰기 언어로 인식되며 위에서 문구를 편집할 수 있습니다."
+  },
+  "voiceCommandsGuideExampleLabel": {
+    "message": "예시 — 이렇게 말합니다:"
+  },
+  "voiceCommandsGuideExample": {
+    "message": "안녕, 어떻게 지내? 새 단락. 내일 만나자. 보내기"
+  },
+  "voiceCommandsGuideResult": {
+    "message": "필드에는 “안녕, 어떻게 지내?”와 새 줄의 “내일 만나자”만 남고 — 명령어는 빠지고 — 메시지가 전송됩니다."
+  },
+  "betaBadge": {
+    "message": "베타"
+  },
+  "voiceCommandsGuideBetaNote": {
+    "message": "이 기능은 베타 버전으로 아직 완전히 테스트되지 않았습니다. 문제가 발생하면 알려 주세요."
+  },
+  "voiceCommandsGuideBetaReport": {
+    "message": "버그 신고"
   }
 }

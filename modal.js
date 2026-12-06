@@ -49,7 +49,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   const SITE_DOMAINS = [
     {id: 'chatgpt', domains: ['chatgpt.com']},
     {id: 'deepseek', domains: ['chat.deepseek.com']},
-    {id: 'kimi', domains: ['kimi.com', 'kimi.moonshot.cn']},
+    {id: 'kimi', domains: ['kimi.com', 'kimi.moonshot.cn', 'kimi.ai']},
     {id: 'qwen', domains: ['chat.qwen.ai']},
     {id: 'grok', domains: ['grok.com']},
     {id: 'zai', domains: ['z.ai']},
@@ -62,7 +62,9 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   const SITE_URLS = {
     chatgpt: 'https://chatgpt.com/',
     deepseek: 'https://chat.deepseek.com/',
-    kimi: 'https://www.kimi.com/',
+    // kimi.ai is the localized international version (Russian included);
+    // kimi.com is the Chinese-facing one.
+    kimi: navigator.language.toLowerCase().startsWith('zh') ? 'https://www.kimi.com/' : 'https://www.kimi.ai/',
     qwen: 'https://chat.qwen.ai/',
     grok: 'https://grok.com/',
     zai: 'https://chat.z.ai/',
@@ -236,6 +238,58 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   settingsContainer.appendChild(settingsTabBar);
   SETTINGS_TABS.forEach(({id}) => settingsContainer.appendChild(settingsPanels[id]));
   activateSettingsTab('general');
+
+  // One-time notice about voice commands — shown above the tabs the first
+  // time settings open after the feature arrived, then never again. The
+  // primary button jumps straight to the Commands tab; the × just dismisses.
+  if (!getState().hasSeenVoiceCommandsNotice) {
+    const notice = document.createElement('div');
+    notice.classList.add('voice-commands-notice');
+
+    const noticeBody = document.createElement('div');
+    noticeBody.classList.add('voice-commands-notice-body');
+
+    const noticeTitle = document.createElement('div');
+    noticeTitle.classList.add('voice-commands-notice-title');
+    noticeTitle.textContent = t('voiceCommandsNoticeTitle');
+
+    const noticeText = document.createElement('div');
+    noticeText.classList.add('voice-commands-notice-text');
+    noticeText.textContent = t('voiceCommandsNoticeText');
+
+    noticeBody.appendChild(noticeTitle);
+    noticeBody.appendChild(noticeText);
+
+    const noticeActions = document.createElement('div');
+    noticeActions.classList.add('voice-commands-notice-actions');
+
+    const dismissNotice = () => {
+      notice.remove();
+      setState({hasSeenVoiceCommandsNotice: true});
+    };
+
+    const openCommandsBtn = document.createElement('button');
+    openCommandsBtn.type = 'button';
+    openCommandsBtn.classList.add('voice-commands-notice-open');
+    openCommandsBtn.textContent = t('voiceCommandsNoticeOpen');
+    openCommandsBtn.addEventListener('click', () => {
+      activateSettingsTab('commands');
+      dismissNotice();
+    });
+
+    const closeNoticeBtn = document.createElement('button');
+    closeNoticeBtn.type = 'button';
+    closeNoticeBtn.classList.add('voice-commands-notice-close');
+    closeNoticeBtn.textContent = '×';
+    closeNoticeBtn.setAttribute('aria-label', t('ariaClose'));
+    closeNoticeBtn.addEventListener('click', dismissNotice);
+
+    noticeActions.appendChild(openCommandsBtn);
+    noticeActions.appendChild(closeNoticeBtn);
+    notice.appendChild(noticeBody);
+    notice.appendChild(noticeActions);
+    settingsContainer.insertBefore(notice, settingsTabBar);
+  }
 
   // Interface language override — 'auto' follows the browser UI language.
   // Changing it writes uiLanguage to state; the content script reloads the
@@ -615,6 +669,11 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   voiceCommandsLabel.htmlFor = 'voiceCommandsCheckbox';
   voiceCommandsLabel.appendChild(makeLabelText(t('voiceCommands'), t('voiceCommandsHint')));
 
+  const voiceCommandsBetaBadge = document.createElement('span');
+  voiceCommandsBetaBadge.classList.add('beta-badge');
+  voiceCommandsBetaBadge.textContent = t('betaBadge');
+  voiceCommandsLabel.appendChild(voiceCommandsBetaBadge);
+
   const voiceCommandsCheckbox = document.createElement('input');
   voiceCommandsCheckbox.type = 'checkbox';
   voiceCommandsCheckbox.id = 'voiceCommandsCheckbox';
@@ -706,6 +765,49 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   });
 
   voiceCommandsContainer.appendChild(voiceCommandsDetails);
+
+  // How-it-works guide at the bottom of the Commands tab — a compact example
+  // showing that command words execute and never appear in the text.
+  const guideCard = document.createElement('div');
+  guideCard.classList.add('silence-autosend-container', 'settings-card', 'voice-commands-guide');
+
+  const guideTitle = document.createElement('div');
+  guideTitle.classList.add('voice-commands-guide-title');
+  guideTitle.textContent = t('voiceCommandsGuideTitle');
+
+  const guideIntro = document.createElement('div');
+  guideIntro.classList.add('voice-commands-guide-text');
+  guideIntro.textContent = t('voiceCommandsGuideIntro');
+
+  const guideExampleLabel = document.createElement('div');
+  guideExampleLabel.classList.add('voice-commands-guide-label');
+  guideExampleLabel.textContent = t('voiceCommandsGuideExampleLabel');
+
+  const guideExample = document.createElement('div');
+  guideExample.classList.add('voice-commands-guide-example');
+  guideExample.textContent = t('voiceCommandsGuideExample');
+
+  const guideResult = document.createElement('div');
+  guideResult.classList.add('voice-commands-guide-text');
+  guideResult.textContent = t('voiceCommandsGuideResult');
+
+  const guideBetaNote = document.createElement('div');
+  guideBetaNote.classList.add('voice-commands-guide-beta');
+  guideBetaNote.appendChild(document.createTextNode(t('voiceCommandsGuideBetaNote') + ' '));
+  const betaReportLink = document.createElement('a');
+  betaReportLink.href = getStoreReviewUrl();
+  betaReportLink.target = '_blank';
+  betaReportLink.rel = 'noopener noreferrer';
+  betaReportLink.textContent = t('voiceCommandsGuideBetaReport');
+  guideBetaNote.appendChild(betaReportLink);
+
+  guideCard.appendChild(guideTitle);
+  guideCard.appendChild(guideBetaNote);
+  guideCard.appendChild(guideIntro);
+  guideCard.appendChild(guideExampleLabel);
+  guideCard.appendChild(guideExample);
+  guideCard.appendChild(guideResult);
+  settingsPanels.commands.appendChild(guideCard);
 
   // Word replacements dictionary
   const replacementsContainer = document.createElement('div');

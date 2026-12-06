@@ -17,6 +17,7 @@ let state = {
   voiceCommandToggles: {},
   wordReplacements: [],
   hasSeenOnboarding: false,
+  hasSeenVoiceCommandsNotice: false,
   hasSeenReviewPrompt: false,
   lastSeenVersion: '',
   theme: 'system',

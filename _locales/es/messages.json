@@ -4,7 +4,7 @@
     "description": "Nombre de la extensión en la barra de Chrome y la Web Store."
   },
   "extensionDescription": {
-    "message": "Dicta en ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai y Perplexity. Comandos de voz, reemplazos y envío automático.",
+    "message": "Dicta en ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai y Perplexity: comandos de voz, reemplazos y autoenvío.",
     "description": "Descripción corta para la Chrome Web Store y la página de gestión de extensiones."
   },
   "settingsTitle": {
@@ -369,5 +369,38 @@
   },
   "qwenDarkThemeHint": {
     "message": "Cambia el propio sitio web de Qwen a colores oscuros usando su tema integrado."
+  },
+  "voiceCommandsNoticeTitle": {
+    "message": "Novedad: comandos de voz"
+  },
+  "voiceCommandsNoticeText": {
+    "message": "Controla todo con la voz, sin clics adicionales: di «enviar», «borrar», «deshacer» o «nuevo párrafo», cambia de idioma y ajusta el temporizador de autoenvío. Actívalos en la pestaña Comandos."
+  },
+  "voiceCommandsNoticeOpen": {
+    "message": "Abrir Comandos"
+  },
+  "voiceCommandsGuideTitle": {
+    "message": "Cómo funciona"
+  },
+  "voiceCommandsGuideIntro": {
+    "message": "Pronuncia el comando como parte del habla: se ejecuta y no aparece en el texto. Los comandos se reconocen en el idioma de dictado actual; puedes editar las frases arriba."
+  },
+  "voiceCommandsGuideExampleLabel": {
+    "message": "Ejemplo — dices:"
+  },
+  "voiceCommandsGuideExample": {
+    "message": "Hola, ¿cómo estás? Nuevo párrafo. Nos vemos mañana. Enviar"
+  },
+  "voiceCommandsGuideResult": {
+    "message": "El campo conserva “Hola, ¿cómo estás?” y “Nos vemos mañana” en una línea nueva — sin las palabras de comando — y el mensaje se envía."
+  },
+  "betaBadge": {
+    "message": "Beta"
+  },
+  "voiceCommandsGuideBetaNote": {
+    "message": "Esta función está en beta y aún no se ha probado por completo: si algo falla, avísanos."
+  },
+  "voiceCommandsGuideBetaReport": {
+    "message": "Informar de un error"
   }
 }
