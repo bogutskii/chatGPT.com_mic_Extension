@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "ChatGPT 和 DeepSeek 语音输入",
+    "message": "AI 聊天语音输入",
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "在 ChatGPT 和 DeepSeek 上说话代替打字。静音自动发送、一键通、浮动麦克风面板等。",
+    "message": "在 ChatGPT、DeepSeek、Kimi、Qwen、Grok、Z.ai 和 Perplexity 中听写。支持语音命令、短语替换和静音自动发送。",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -24,12 +24,8 @@
     "description": "Button label to center the settings panel."
   },
   "reloadPageAlert": {
-    "message": "请重新加载 ChatGPT 页面以使用此功能。",
+    "message": "请刷新此受支持的 AI 聊天页面以使用此功能。",
     "description": "Alert shown when the content script is not loaded."
-  },
-  "notChatGptAlert": {
-    "message": "请打开 ChatGPT 或 DeepSeek 标签页以使用此功能。",
-    "description": "Alert shown when the active tab is not chatgpt.com."
   },
   "contextMenuCenterMic": {
     "message": "居中麦克风",
@@ -66,10 +62,6 @@
   "autoSendOnSilence": {
     "message": "静音时自动发送：",
     "description": "Label for the auto-send checkbox."
-  },
-  "autoSendWarning": {
-    "message": "20-30秒时，自动发送可能会被睡眠模式、标签页挂起或页面刷新中断。",
-    "description": "Warning about long auto-send delays."
   },
   "autoSendBeta": {
     "message": "测试功能：我们正在收集有关性能和限制的反馈。",
@@ -234,7 +226,7 @@
     "description": "Button in the extension popup that opens the settings modal."
   },
   "switchToSiteTabHint": {
-    "message": "要更改这些设置，请打开 $site$ 标签页。",
+    "message": "点击在新标签页中打开 $site$。",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -320,25 +312,16 @@
     "message": "停止麦克风"
   },
   "voiceCmdHint_stop": {
-    "message": "关闭麦克风。内置:«stop»«stop listening»。"
+    "message": "关闭麦克风。只有明确的短语才有效:「关闭麦克风」「stop listening」「stop microphone」。单独的「stop」用于控制计时器。"
   },
   "voiceCmd_switchLanguage": {
     "message": "切换语言"
   },
   "voiceCmdHint_switchLanguage": {
-    "message": "切换识别语言。内置:«switch language»。"
+    "message": "切换到收藏列表中的下一个语言，最后一个之后回到第一个。顺序与收藏列表一致。内置命令：「switch language」。"
   },
   "voiceCmdCustomPlaceholder": {
     "message": "自定义短语,用逗号分隔"
-  },
-  "voiceCmdTargetLabel": {
-    "message": "切换目标语言"
-  },
-  "voiceCmdTargetHint": {
-    "message": "「切换语言」命令切换到的语言。「循环收藏」依次轮换您收藏的语言。"
-  },
-  "voiceCmdTargetCycle": {
-    "message": "循环收藏"
   },
   "voiceCmd_send": {
     "message": "发送消息"
@@ -350,13 +333,13 @@
     "message": "设置计时器"
   },
   "voiceCmdHint_setTimer": {
-    "message": "开启静音自动发送计时器。在命令后说出数字即可设置秒数:「设置计时器 15」。超过30的值按30处理。内置:「设置计时器」「set timer」。"
+    "message": "开启静音自动发送计时器。在命令后说出整数秒数,例如「设置计时器 8」。范围为2–10秒;超过10秒会限制为10秒。不说数字时使用默认值10秒。"
   },
   "voiceCmd_removeTimer": {
     "message": "移除计时器"
   },
   "voiceCmdHint_removeTimer": {
-    "message": "关闭静音自动发送计时器。内置:「关闭计时器」「remove timer」。"
+    "message": "关闭静音自动发送计时器。内置:「stop」「stop timer」「关闭计时器」。麦克风保持开启。"
   },
   "settingsTabGeneral": {
     "message": "常规"
@@ -369,5 +352,22 @@
   },
   "settingsTabReplacements": {
     "message": "替换"
+  },
+  "themeLabel": {
+    "message": "主题"
+  },
+  "themeLabelHint": {
+    "message": "浅色、深色或跟随操作系统。"
+  },
+  "notSupportedSiteAlert": {
+    "message": "请打开受支持的 AI 聊天标签页以使用此功能。",
+    "description": "Notice shown when the active tab is not a supported AI chat site."
+  },
+  "qwenDarkThemeLabel": {
+    "message": "网站深色主题",
+    "description": "Label for the Qwen site dark theme toggle."
+  },
+  "qwenDarkThemeHint": {
+    "message": "使用网站内置主题将 Qwen 网站本身切换为深色。"
   }
 }

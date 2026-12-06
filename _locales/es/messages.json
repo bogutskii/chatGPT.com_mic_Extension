@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Dictado por voz para ChatGPT y DeepSeek",
+    "message": "Dictado por voz para chats IA",
     "description": "Nombre de la extensión en la barra de Chrome y la Web Store."
   },
   "extensionDescription": {
-    "message": "Habla en vez de escribir en ChatGPT y DeepSeek. Envío automático tras silencio, modo walkie-talkie, micrófono flotante y más.",
+    "message": "Dicta en ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai y Perplexity. Comandos de voz, reemplazos y envío automático.",
     "description": "Descripción corta para la Chrome Web Store y la página de gestión de extensiones."
   },
   "settingsTitle": {
@@ -24,12 +24,8 @@
     "description": "Etiqueta del botón para centrar el panel de ajustes."
   },
   "reloadPageAlert": {
-    "message": "Recarga la página de ChatGPT para usar esta función.",
+    "message": "Recarga esta página de chat de IA compatible para usar esta función.",
     "description": "Alerta cuando el content script no está cargado."
-  },
-  "notChatGptAlert": {
-    "message": "Abre una pestaña de ChatGPT o DeepSeek para usar esta función.",
-    "description": "Alerta cuando la pestaña activa no es chatgpt.com."
   },
   "contextMenuCenterMic": {
     "message": "Centrar micrófono",
@@ -66,10 +62,6 @@
   "autoSendOnSilence": {
     "message": "Enviar automáticamente tras silencio:",
     "description": "Etiqueta del checkbox de envío automático."
-  },
-  "autoSendWarning": {
-    "message": "Con 20–30 s de espera, el envío automático puede interrumpirse por modo suspensión, cierre de pestaña o recarga de página.",
-    "description": "Advertencia sobre retardos largos de envío automático."
   },
   "autoSendBeta": {
     "message": "Función beta: estamos recopilando opiniones sobre rendimiento y limitaciones.",
@@ -234,7 +226,7 @@
     "description": "Button in the extension popup that opens the settings modal."
   },
   "switchToSiteTabHint": {
-    "message": "Para cambiar estos ajustes, abre una pestaña de $site$.",
+    "message": "Haz clic para abrir $site$ en una pestaña nueva.",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -320,25 +312,16 @@
     "message": "Detener micrófono"
   },
   "voiceCmdHint_stop": {
-    "message": "Apaga el micrófono. Integrado: «stop», «stop listening»."
+    "message": "Apaga el micrófono. Solo funcionan frases explícitas: «apagar micrófono», «detener micrófono», \"stop listening\". El simple «stop» controla el temporizador."
   },
   "voiceCmd_switchLanguage": {
     "message": "Cambiar idioma"
   },
   "voiceCmdHint_switchLanguage": {
-    "message": "Cambia el idioma de reconocimiento. Integrado: «cambiar idioma», «switch language»."
+    "message": "Cambia al siguiente idioma favorito y, después del último, vuelve al primero. El orden sigue tu lista de favoritos. Integrado: «cambiar idioma», \"switch language\"."
   },
   "voiceCmdCustomPlaceholder": {
     "message": "Tus frases, separadas por comas"
-  },
-  "voiceCmdTargetLabel": {
-    "message": "Idioma de destino"
-  },
-  "voiceCmdTargetHint": {
-    "message": "A qué idioma cambia el comando. «Rotar favoritos» recorre tus idiomas favoritos."
-  },
-  "voiceCmdTargetCycle": {
-    "message": "Rotar favoritos"
   },
   "voiceCmd_send": {
     "message": "Enviar mensaje"
@@ -350,13 +333,13 @@
     "message": "Establecer temporizador"
   },
   "voiceCmdHint_setTimer": {
-    "message": "Activa el temporizador de autoenvío. Di un número tras el comando: «establecer temporizador 15». Valores mayores de 30 se ajustan a 30. Integrado: «poner temporizador», «set timer»."
+    "message": "Activa el temporizador de envío automático por silencio. Di un número entero de segundos después del comando, por ejemplo: «establecer temporizador 8». Rango: 2–10 segundos; los valores superiores a 10 se limitan a 10. Sin número, se usa el valor predeterminado de 10 segundos."
   },
   "voiceCmd_removeTimer": {
     "message": "Quitar temporizador"
   },
   "voiceCmdHint_removeTimer": {
-    "message": "Desactiva el temporizador de autoenvío. Integrado: «quitar temporizador», «remove timer»."
+    "message": "Desactiva el temporizador de autoenvío. Integrado: «stop», «stop timer», «quitar temporizador». El micrófono sigue escuchando."
   },
   "settingsTabGeneral": {
     "message": "General"
@@ -369,5 +352,22 @@
   },
   "settingsTabReplacements": {
     "message": "Reemplazos"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeLabelHint": {
+    "message": "Claro, oscuro o el mismo del sistema operativo."
+  },
+  "notSupportedSiteAlert": {
+    "message": "Abre una pestaña de un chat de IA compatible para usar esta función.",
+    "description": "Notice shown when the active tab is not a supported AI chat site."
+  },
+  "qwenDarkThemeLabel": {
+    "message": "Tema oscuro del sitio",
+    "description": "Label for the Qwen site dark theme toggle."
+  },
+  "qwenDarkThemeHint": {
+    "message": "Cambia el propio sitio web de Qwen a colores oscuros usando su tema integrado."
   }
 }

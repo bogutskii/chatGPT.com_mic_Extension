@@ -1,5 +1,43 @@
 // Changelog data per version and locale
 const CHANGELOG_DATA = {
+  '3.1': {
+    en: [
+      "Added support for Kimi, Qwen, Grok, Z.ai and Perplexity: dictation, voice commands, phrase replacements, language switching and silence auto-send now use site-specific composer adapters.",
+      "Added direct Lexical and Tiptap editor integration so multiline text is inserted, replaced and cleared reliably in modern chat composers.",
+    ],
+    ru: [
+      "Добавлена поддержка Kimi, Qwen, Grok, Z.ai и Perplexity: диктовка, голосовые команды, замены фраз, переключение языка и автоотправка теперь работают через адаптеры конкретных сайтов.",
+      "Добавлена прямая интеграция с редакторами Lexical и Tiptap: многострочный текст надёжно вставляется, заменяется и очищается в современных полях ввода.",
+    ],
+    uk: [
+      "Додано підтримку Kimi, Qwen, Grok, Z.ai і Perplexity: диктування, голосові команди, заміни фраз, перемикання мови й автовідправка працюють через адаптери конкретних сайтів.",
+      "Додано пряму інтеграцію з редакторами Lexical і Tiptap: багаторядковий текст надійно вставляється, замінюється й очищається в сучасних полях введення.",
+    ],
+    es: [
+      "Añadido soporte para Kimi, Qwen, Grok, Z.ai y Perplexity: el dictado, los comandos de voz, los reemplazos, el cambio de idioma y el envío automático usan adaptadores específicos de cada sitio.",
+      "Añadida integración directa con los editores Lexical y Tiptap para insertar, reemplazar y borrar texto multilínea de forma fiable.",
+    ],
+    fr: [
+      "Ajout de la prise en charge de Kimi, Qwen, Grok, Z.ai et Perplexity : dictée, commandes vocales, remplacements, changement de langue et envoi automatique utilisent des adaptateurs propres à chaque site.",
+      "Ajout d’une intégration directe aux éditeurs Lexical et Tiptap pour insérer, remplacer et effacer le texte multiligne de façon fiable.",
+    ],
+    hi: [
+      "Kimi, Qwen, Grok, Z.ai और Perplexity के लिए समर्थन जोड़ा गया: डिक्टेशन, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, भाषा स्विचिंग और ऑटो-सेंड अब साइट-विशिष्ट कंपोज़र एडाप्टर इस्तेमाल करते हैं।",
+      "Lexical और Tiptap एडिटर के लिए सीधा एकीकरण जोड़ा गया, जिससे मल्टीलाइन टेक्स्ट भरना, बदलना और साफ़ करना भरोसेमंद है।",
+    ],
+    ko: [
+      "Kimi, Qwen, Grok, Z.ai, Perplexity 지원을 추가했습니다. 받아쓰기, 음성 명령, 문구 대체, 언어 전환, 무음 자동 전송이 사이트별 작성기 어댑터를 사용합니다.",
+      "Lexical 및 Tiptap 편집기 직접 통합을 추가해 여러 줄 텍스트를 안정적으로 삽입, 교체, 삭제할 수 있습니다.",
+    ],
+    pt: [
+      "Adicionado suporte para Kimi, Qwen, Grok, Z.ai e Perplexity: ditado, comandos de voz, substituições, troca de idioma e envio automático usam adaptadores específicos de cada site.",
+      "Adicionada integração direta com os editores Lexical e Tiptap para inserir, substituir e limpar texto multilinha de forma confiável.",
+    ],
+    zh: [
+      "新增对 Kimi、Qwen、Grok、Z.ai 和 Perplexity 的支持：听写、语音命令、短语替换、语言切换和静音自动发送现在都使用站点专用输入适配器。",
+      "新增 Lexical 和 Tiptap 编辑器直接集成，可在现代聊天输入框中可靠插入、替换和清除多行文本。",
+    ],
+  },
   '3.0': {
     en: [
       'Voice commands: say "undo" to drop the last dictated phrase, "capital" to capitalize the next word, "paragraph" / "indent" for a line break or tab, "clear all" to empty the input, "stop" to stop the mic and "switch language" to cycle favorites. Commands work in dozens of languages and can be toggled in settings.',
@@ -578,7 +616,7 @@ const CHANGELOG_DATA = {
   },
 };
 
-export const CURRENT_VERSION = '3.0';
+export const CURRENT_VERSION = '3.1';
 
 export const VERSIONS = Object.keys(CHANGELOG_DATA).sort().reverse();
 

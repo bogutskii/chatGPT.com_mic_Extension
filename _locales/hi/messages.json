@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "ChatGPT और DeepSeek के लिए वॉइस टाइपिंग",
+    "message": "AI चैट के लिए वॉइस इनपुट",
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "ChatGPT और DeepSeek पर टाइपिंग के बजाय बोलें। शांति पर ऑटो-सेंड, पुश-टू-टॉक, फ्लोटिंग माइक पैनल और बहुत कुछ।",
+    "message": "ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai और Perplexity में बोलकर लिखें। वॉइस कमांड, टेक्स्ट बदलना और ऑटो-सेंड।",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -24,12 +24,8 @@
     "description": "Button label to center the settings panel."
   },
   "reloadPageAlert": {
-    "message": "इस सुविधा का उपयोग करने के लिए कृपया ChatGPT पेज को रीलोड करें।",
+    "message": "इस सुविधा का उपयोग करने के लिए समर्थित AI चैट पेज रीफ़्रेश करें।",
     "description": "Alert shown when the content script is not loaded."
-  },
-  "notChatGptAlert": {
-    "message": "इस सुविधा का उपयोग करने के लिए ChatGPT या DeepSeek टैब खोलें।",
-    "description": "Alert shown when the active tab is not chatgpt.com."
   },
   "contextMenuCenterMic": {
     "message": "माइक्रोफ़ोन केंद्रित करें",
@@ -66,10 +62,6 @@
   "autoSendOnSilence": {
     "message": "शांति पर ऑटो-सेंड:",
     "description": "Label for the auto-send checkbox."
-  },
-  "autoSendWarning": {
-    "message": "20-30 सेकंड पर, स्लीप मोड, टैब सस्पेंशन या पेज रीलोड द्वारा ऑटो-सेंड बाधित हो सकता है।",
-    "description": "Warning about long auto-send delays."
   },
   "autoSendBeta": {
     "message": "बीटा सुविधा: हम प्रदर्शन और सीमाओं पर फीडबैक एकत्र कर रहे हैं।",
@@ -234,7 +226,7 @@
     "description": "Button in the extension popup that opens the settings modal."
   },
   "switchToSiteTabHint": {
-    "message": "इन सेटिंग्स को बदलने के लिए $site$ टैब खोलें।",
+    "message": "$site$ को नए टैब में खोलने के लिए क्लिक करें।",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -320,25 +312,16 @@
     "message": "माइक्रोफ़ोन बंद करें"
   },
   "voiceCmdHint_stop": {
-    "message": "माइक्रोफ़ोन बंद कर देता है। बिल्ट-इन: «stop», «stop listening»।"
+    "message": "माइक्रोफ़ोन बंद करता है। केवल स्पष्ट वाक्यांश काम करते हैं: \"stop listening\", \"stop microphone\", «выключи микрофон»। साधारण \"stop\" टाइमर को नियंत्रित करता है।"
   },
   "voiceCmd_switchLanguage": {
     "message": "भाषा बदलें"
   },
   "voiceCmdHint_switchLanguage": {
-    "message": "पहचान भाषा बदलता है। बिल्ट-इन: «switch language»।"
+    "message": "पसंदीदा सूची में अगले भाषा पर जाता है और आख़िरी के बाद पहली पर लौटता है। क्रम आपकी पसंदीदा भाषाओं की सूची के अनुसार है। बिल्ट-इन: «switch language»।"
   },
   "voiceCmdCustomPlaceholder": {
     "message": "अपने वाक्यांश, कॉमा से अलग"
-  },
-  "voiceCmdTargetLabel": {
-    "message": "लक्ष्य भाषा"
-  },
-  "voiceCmdTargetHint": {
-    "message": "कमांड किस भाषा पर स्विच करे। «पसंदीदा चक्र» आपकी पसंदीदा भाषाओं में घूमता है।"
-  },
-  "voiceCmdTargetCycle": {
-    "message": "पसंदीदा चक्र"
   },
   "voiceCmd_send": {
     "message": "संदेश भेजें"
@@ -350,13 +333,13 @@
     "message": "टाइमर सेट करें"
   },
   "voiceCmdHint_setTimer": {
-    "message": "साइलेंस ऑटो-सेंड टाइमर चालू करता है। सेकंड सेट करने के लिए कमांड के बाद संख्या बोलें: «set timer 15»। 30 से ऊपर के मान 30 हो जाते हैं। बिल्ट-इन: «set timer»।"
+    "message": "साइलेंस ऑटो-सेंड टाइमर चालू करता है। कमांड के बाद सेकंड की पूर्ण संख्या बोलें, जैसे «set timer 8»। सीमा 2–10 सेकंड है; 10 से ऊपर का मान 10 हो जाता है। संख्या न बोलने पर डिफ़ॉल्ट 10 सेकंड सेट होते हैं।"
   },
   "voiceCmd_removeTimer": {
     "message": "टाइमर हटाएं"
   },
   "voiceCmdHint_removeTimer": {
-    "message": "साइलेंस ऑटो-सेंड टाइमर बंद करता है। बिल्ट-इन: «remove timer»।"
+    "message": "साइलेंस ऑटो-सेंड टाइमर बंद करता है। बिल्ट-इन: \"stop\", \"stop timer\", \"remove timer\"। माइक्रोफ़ोन चालू रहता है।"
   },
   "settingsTabGeneral": {
     "message": "सामान्य"
@@ -369,5 +352,22 @@
   },
   "settingsTabReplacements": {
     "message": "प्रतिस्थापन"
+  },
+  "themeLabel": {
+    "message": "थीम"
+  },
+  "themeLabelHint": {
+    "message": "लाइट, डार्क या ऑपरेटिंग सिस्टम के समान।"
+  },
+  "notSupportedSiteAlert": {
+    "message": "इस सुविधा का उपयोग करने के लिए कोई समर्थित AI चैट टैब खोलें।",
+    "description": "Notice shown when the active tab is not a supported AI chat site."
+  },
+  "qwenDarkThemeLabel": {
+    "message": "साइट की डार्क थीम",
+    "description": "Label for the Qwen site dark theme toggle."
+  },
+  "qwenDarkThemeHint": {
+    "message": "Qwen वेबसाइट को उसकी अंतर्निहित थीम से डार्क रंगों में बदलता है।"
   }
 }

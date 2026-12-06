@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "3.0",
+  "version": "3.1",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "author": "Petr Bogutskii",
@@ -12,7 +12,18 @@
   ],
   "host_permissions": [
     "*://chatgpt.com/*",
-    "*://chat.deepseek.com/*"
+    "*://chat.deepseek.com/*",
+    "*://kimi.com/*",
+    "*://www.kimi.com/*",
+    "*://kimi.moonshot.cn/*",
+    "*://chat.qwen.ai/*",
+    "*://grok.com/*",
+    "*://www.grok.com/*",
+    "*://z.ai/*",
+    "*://www.z.ai/*",
+    "*://chat.z.ai/*",
+    "*://perplexity.ai/*",
+    "*://www.perplexity.ai/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -28,7 +39,18 @@
     {
       "matches": [
         "*://chatgpt.com/*",
-        "*://chat.deepseek.com/*"
+        "*://chat.deepseek.com/*",
+        "*://kimi.com/*",
+        "*://www.kimi.com/*",
+        "*://kimi.moonshot.cn/*",
+        "*://chat.qwen.ai/*",
+        "*://grok.com/*",
+        "*://www.grok.com/*",
+        "*://z.ai/*",
+        "*://www.z.ai/*",
+        "*://chat.z.ai/*",
+        "*://perplexity.ai/*",
+        "*://www.perplexity.ai/*"
       ],
       "js": [
         "content.js"
@@ -55,11 +77,24 @@
         "widthAdjustment.js",
         "i18n.js",
         "changelog.js",
-        "voiceCommands.js"
+        "voiceCommands.js",
+        "page-bridge.js",
+        "qwenTheme.js"
       ],
       "matches": [
         "*://chatgpt.com/*",
-        "*://chat.deepseek.com/*"
+        "*://chat.deepseek.com/*",
+        "*://kimi.com/*",
+        "*://www.kimi.com/*",
+        "*://kimi.moonshot.cn/*",
+        "*://chat.qwen.ai/*",
+        "*://grok.com/*",
+        "*://www.grok.com/*",
+        "*://z.ai/*",
+        "*://www.z.ai/*",
+        "*://chat.z.ai/*",
+        "*://perplexity.ai/*",
+        "*://www.perplexity.ai/*"
       ]
     }
   ]

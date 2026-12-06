@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Голосове введення для ChatGPT і DeepSeek",
+    "message": "Голосове введення для AI-чатів",
     "description": "Назва розширення в панелі Chrome та Web Store."
   },
   "extensionDescription": {
-    "message": "Говоріть замість того, щоб друкувати — у ChatGPT і DeepSeek. Автовідправка за тишею, режим рації, плаваючий мікрофон.",
+    "message": "Диктуйте в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai та Perplexity. Команди, заміна фраз і автовідправлення.",
     "description": "Короткий опис для Chrome Web Store та сторінки керування розширеннями."
   },
   "settingsTitle": {
@@ -24,12 +24,8 @@
     "description": "Підпис кнопки для центрування панелі налаштувань."
   },
   "reloadPageAlert": {
-    "message": "Будь ласка, перезавантажте сторінку ChatGPT, щоб використати цю функцію.",
+    "message": "Перезавантажте сторінку підтримуваного AI-чату, щоб скористатися цією функцією.",
     "description": "Попередження, якщо content script не завантажено."
-  },
-  "notChatGptAlert": {
-    "message": "Відкрийте вкладку з ChatGPT або DeepSeek, щоб використовувати цю функцію.",
-    "description": "Попередження, якщо активна вкладка — не chatgpt.com."
   },
   "contextMenuCenterMic": {
     "message": "Центрувати мікрофон",
@@ -66,10 +62,6 @@
   "autoSendOnSilence": {
     "message": "Автовідправка за тишею:",
     "description": "Підпис чекбоксу автовідправки."
-  },
-  "autoSendWarning": {
-    "message": "При затримці 20–30 секунд автовідправку може перервати режим сну, призупинення вкладки або перезавантаження сторінки.",
-    "description": "Попередження про тривалу затримку автовідправки."
   },
   "autoSendBeta": {
     "message": "Бета-функція: ми збираємо відгуки про роботу та обмеження.",
@@ -234,7 +226,7 @@
     "description": "Button in the extension popup that opens the settings modal."
   },
   "switchToSiteTabHint": {
-    "message": "Щоб змінити ці налаштування, відкрийте вкладку $site$.",
+    "message": "Натисніть, щоб відкрити $site$ у новій вкладці.",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -320,25 +312,16 @@
     "message": "Зупинка мікрофона"
   },
   "voiceCmdHint_stop": {
-    "message": "Вимикає мікрофон. Вбудовано: «стоп», «stop», «stop listening»."
+    "message": "Вимикає мікрофон. Працюють лише явні фрази: «вимкни мікрофон», «стоп мікрофон», \"stop listening\". Просте «стоп» керує таймером."
   },
   "voiceCmd_switchLanguage": {
     "message": "Зміна мови"
   },
   "voiceCmdHint_switchLanguage": {
-    "message": "Перемикає мову розпізнавання. Вбудовано: «змінити мову», «switch language»."
+    "message": "Перемикає на наступну мову з обраного й після останньої повертається до першої. Порядок відповідає списку обраного. Вбудовано: «змінити мову», \"switch language\"."
   },
   "voiceCmdCustomPlaceholder": {
     "message": "Свої фрази через кому"
-  },
-  "voiceCmdTargetLabel": {
-    "message": "Мова для команди зміни"
-  },
-  "voiceCmdTargetHint": {
-    "message": "На яку мову перемикає команда «змінити мову». «По колу» — перебір улюблених мов."
-  },
-  "voiceCmdTargetCycle": {
-    "message": "По колу (улюблені)"
   },
   "voiceCmd_send": {
     "message": "Надсилання повідомлення"
@@ -350,13 +333,13 @@
     "message": "Встановлення таймера"
   },
   "voiceCmdHint_setTimer": {
-    "message": "Вмикає таймер автонадсилання. Скажіть число одразу після команди: «встанови таймер 15». Значення понад 30 притискаються до 30. Вбудовано: «встанови таймер», «set timer»."
+    "message": "Вмикає таймер автонадсилання за тишею. Скажіть ціле число секунд після команди, наприклад: «встанови таймер 8». Діапазон — 2–10 секунд; значення понад 10 обмежуються 10. Без числа встановлюється типове значення — 10 секунд. Вбудовано: «встанови таймер», «set timer»."
   },
   "voiceCmd_removeTimer": {
     "message": "Прибрати таймер"
   },
   "voiceCmdHint_removeTimer": {
-    "message": "Вимикає таймер автонадсилання. Вбудовано: «прибери таймер», «remove timer»."
+    "message": "Вимикає таймер автонадсилання. Вбудовано: «стоп», «стоп таймер», «прибери таймер», \"stop\", \"stop timer\". Мікрофон продовжує працювати."
   },
   "settingsTabGeneral": {
     "message": "Основні"
@@ -369,5 +352,22 @@
   },
   "settingsTabReplacements": {
     "message": "Заміни"
+  },
+  "themeLabel": {
+    "message": "Тема оформлення"
+  },
+  "themeLabelHint": {
+    "message": "Світла, темна або як в операційній системі."
+  },
+  "notSupportedSiteAlert": {
+    "message": "Відкрийте підтримуваний AI-чат, щоб скористатися цією функцією.",
+    "description": "Notice shown when the active tab is not a supported AI chat site."
+  },
+  "qwenDarkThemeLabel": {
+    "message": "Темна тема сайту",
+    "description": "Label for the Qwen site dark theme toggle."
+  },
+  "qwenDarkThemeHint": {
+    "message": "Перемикає сам сайт Qwen на темне оформлення — використовується вбудована тема сайту."
   }
 }

@@ -169,40 +169,35 @@ export const clearCommandsByLanguage = {
 
 export const stopCommandsByLanguage = {
   ru: [
-    "стоп",
     "стоп микрофон",
-    "стоп таймер",
-    "останови",
-    "остановить",
-    "останови запись",
     "выключи микрофон",
     "отключи микрофон",
+    "останови микрофон",
+    "останови запись",
+    "выключи запись",
   ],
   en: [
-    "stop",
     "stop listening",
     "stop microphone",
-    "stop timer",
     "stop recording",
     "mic off",
     "microphone off",
+    "turn off microphone",
   ],
   uk: [
-    "стоп",
     "стоп мікрофон",
-    "зупини",
-    "зупинити",
-    "зупини запис",
     "вимкни мікрофон",
+    "зупини мікрофон",
+    "зупини запис",
   ],
-  es: ["para", "detener", "parar", "detener grabación", "apagar micrófono"],
-  fr: ["stop", "arrêter", "arrête", "arrêter l'enregistrement", "couper le micro"],
-  de: ["stopp", "halt", "aufhören", "mikrofon aus", "aufnahme stoppen"],
-  it: ["stop", "ferma", "fermare", "spegni microfono"],
-  pt: ["parar", "pare", "parar gravação", "desligar microfone"],
-  zh: ["停止", "停止录音", "关闭麦克风"],
-  ja: ["ストップ", "停止", "マイクを止めて"],
-  ko: ["정지", "멈춰", "녹음 중지", "마이크 끄기"],
+  es: ["detener micrófono", "apagar micrófono", "detener grabación", "parar micrófono"],
+  fr: ["couper le micro", "arrêter le micro", "arrêter l'enregistrement", "éteindre le micro"],
+  de: ["mikrofon aus", "mikrofon stoppen", "aufnahme stoppen", "mikrofon ausschalten"],
+  it: ["spegni microfono", "ferma microfono", "disattiva microfono"],
+  pt: ["desligar microfone", "parar microfone", "parar gravação"],
+  zh: ["关闭麦克风", "停止录音", "关掉麦克风"],
+  ja: ["マイクを止めて", "マイクをオフ", "録音を停止"],
+  ko: ["마이크 끄기", "마이크 중지", "녹음 중지"],
 };
 
 export const switchLanguageCommandsByLanguage = {
@@ -238,7 +233,7 @@ export const switchLanguageCommandsByLanguage = {
 };
 
 export const universalClearCommands = ["очисти поле", "clear all"];
-export const universalStopCommands = ["стоп", "stop"];
+export const universalStopCommands = ["выключи микрофон", "stop listening"];
 export const universalSwitchLanguageCommands = ["сменить язык", "switch language"];
 
 export const sendCommandsByLanguage = {
@@ -272,9 +267,9 @@ export const setTimerCommandsByLanguage = {
 };
 
 export const removeTimerCommandsByLanguage = {
-  en: ["remove timer", "remove the timer", "disable timer", "timer off", "turn off timer", "stop timer"],
-  ru: ["убери таймер", "убрать таймер", "отключи таймер", "выключи таймер", "удали таймер", "отключить таймер"],
-  uk: ["прибери таймер", "вимкни таймер", "видали таймер", "вимкнути таймер"],
+  en: ["remove timer", "remove the timer", "disable timer", "timer off", "turn off timer", "stop timer", "stop the timer", "stop"],
+  ru: ["убери таймер", "убрать таймер", "отключи таймер", "выключи таймер", "удали таймер", "отключить таймер", "стоп", "стоп таймер", "останови таймер", "останови", "остановить"],
+  uk: ["прибери таймер", "вимкни таймер", "видали таймер", "вимкнути таймер", "стоп", "стоп таймер", "зупини таймер"],
   es: ["quitar temporizador", "desactivar temporizador", "eliminar temporizador"],
   fr: ["enlever le minuteur", "désactiver le minuteur", "supprimer le minuteur"],
   de: ["timer entfernen", "timer deaktivieren", "timer ausschalten"],
@@ -286,7 +281,7 @@ export const removeTimerCommandsByLanguage = {
 };
 
 export const universalSetTimerCommands = ["set timer", "установи таймер"];
-export const universalRemoveTimerCommands = ["remove timer", "убери таймер"];
+export const universalRemoveTimerCommands = ["remove timer", "убери таймер", "стоп", "stop", "стоп таймер", "stop timer"];
 
 // Default phrase lists per action for a given base language — used to
 // pre-fill the settings inputs so users see (and can edit) what the

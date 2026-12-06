@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "ChatGPT 및 DeepSeek용 음성 입력",
+    "message": "AI 채팅 음성 입력",
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "ChatGPT와 DeepSeek에서 타이핑 대신 말하세요. 침묵 시 자동 전송, 푸시 투 토크, 플로팅 마이크 패널 등.",
+    "message": "ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity에 받아쓰세요. 음성 명령, 문구 대체, 무음 자동 전송.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -24,12 +24,8 @@
     "description": "Button label to center the settings panel."
   },
   "reloadPageAlert": {
-    "message": "이 기능을 사용하려면 ChatGPT 페이지를 새로고침하세요.",
+    "message": "이 기능을 사용하려면 지원되는 AI 채팅 페이지를 새로고침하세요.",
     "description": "Alert shown when the content script is not loaded."
-  },
-  "notChatGptAlert": {
-    "message": "이 기능을 사용하려면 ChatGPT 또는 DeepSeek 탭을 여세요.",
-    "description": "Alert shown when the active tab is not chatgpt.com."
   },
   "contextMenuCenterMic": {
     "message": "마이크 중앙 정렬",
@@ -66,10 +62,6 @@
   "autoSendOnSilence": {
     "message": "침묵 시 자동 전송:",
     "description": "Label for the auto-send checkbox."
-  },
-  "autoSendWarning": {
-    "message": "20-30초 시, 자동 전송은 절전 모드, 탭 일시 중단 또는 페이지 새로고침으로 중단될 수 있습니다.",
-    "description": "Warning about long auto-send delays."
   },
   "autoSendBeta": {
     "message": "베타 기능: 성능 및 제한에 대한 피드백을 수집 중입니다.",
@@ -234,7 +226,7 @@
     "description": "Button in the extension popup that opens the settings modal."
   },
   "switchToSiteTabHint": {
-    "message": "이 설정을 변경하려면 $site$ 탭을 여세요.",
+    "message": "클릭하여 $site$을(를) 새 탭에서 엽니다.",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -320,25 +312,16 @@
     "message": "마이크 중지"
   },
   "voiceCmdHint_stop": {
-    "message": "마이크를 끕니다. 기본: «stop», «stop listening»."
+    "message": "마이크를 끕니다. 명시적인 문구만 동작합니다: «마이크 끄기», \"stop listening\", \"stop microphone\". 단순 \"stop\"은 타이머를 제어합니다."
   },
   "voiceCmd_switchLanguage": {
     "message": "언어 전환"
   },
   "voiceCmdHint_switchLanguage": {
-    "message": "인식 언어를 전환합니다. 기본: «switch language»."
+    "message": "즐겨찾기의 다음 언어로 전환하고 마지막 언어 다음에는 처음으로 돌아갑니다. 순서는 즐겨찾기 목록을 따릅니다. 기본 명령: «switch language»."
   },
   "voiceCmdCustomPlaceholder": {
     "message": "나만의 문구, 쉼표로 구분"
-  },
-  "voiceCmdTargetLabel": {
-    "message": "전환 대상 언어"
-  },
-  "voiceCmdTargetHint": {
-    "message": "명령이 전환할 언어입니다. «즐겨찾기 순환»은 즐겨찾는 언어를 순서대로 돌립니다."
-  },
-  "voiceCmdTargetCycle": {
-    "message": "즐겨찾기 순환"
   },
   "voiceCmd_send": {
     "message": "메시지 보내기"
@@ -350,13 +333,13 @@
     "message": "타이머 설정"
   },
   "voiceCmdHint_setTimer": {
-    "message": "무음 자동 전송 타이머를 켭니다. 명령 뒤에 숫자를 말하면 초가 설정됩니다: «타이머 설정 15». 30을 넘으면 30으로 맞춰집니다. 기본: «타이머 설정», «set timer»."
+    "message": "무음 자동 전송 타이머를 켭니다. 명령 뒤에 초 단위 정수를 말하세요(예: «타이머 설정 8»). 범위는 2–10초이며 10을 넘으면 10으로 제한됩니다. 숫자가 없으면 기본값인 10초가 설정됩니다."
   },
   "voiceCmd_removeTimer": {
     "message": "타이머 제거"
   },
   "voiceCmdHint_removeTimer": {
-    "message": "무음 자동 전송 타이머를 끕니다. 기본: «타이머 제거», «remove timer»."
+    "message": "무음 자동 전송 타이머를 끕니다. 기본: \"stop\", \"stop timer\", «타이머 제거». 마이크는 계속 켜져 있습니다."
   },
   "settingsTabGeneral": {
     "message": "일반"
@@ -369,5 +352,22 @@
   },
   "settingsTabReplacements": {
     "message": "치환"
+  },
+  "themeLabel": {
+    "message": "테마"
+  },
+  "themeLabelHint": {
+    "message": "라이트, 다크 또는 운영체제 설정을 따릅니다."
+  },
+  "notSupportedSiteAlert": {
+    "message": "이 기능을 사용하려면 지원되는 AI 채팅 탭을 여세요.",
+    "description": "Notice shown when the active tab is not a supported AI chat site."
+  },
+  "qwenDarkThemeLabel": {
+    "message": "사이트 다크 테마",
+    "description": "Label for the Qwen site dark theme toggle."
+  },
+  "qwenDarkThemeHint": {
+    "message": "Qwen 웹사이트 자체를 내장 테마를 사용해 어두운 색상으로 전환합니다."
   }
 }

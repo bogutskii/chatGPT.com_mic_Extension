@@ -1,6 +1,7 @@
 import {getState, setState} from './state.js';
 import {t, UI_LANGUAGES, getStoreReviewUrl} from './i18n.js';
 import {CURRENT_VERSION} from './changelog.js';
+import {syncQwenDarkTheme} from './qwenTheme.js';
 
 const loadCSS = (url) => {
   const existingLink = document.querySelector(`link[href="${url}"]`);
@@ -42,11 +43,31 @@ export const createModalOverlay = () => {
 export const setupModal = async (modal, favoriteLanguages, updateLanguageSelector, container, updateFloatingButtonPosition, floatingButtonContainer) => {
   const state = getState();
 
-  // Site-aware settings: the extension runs on ChatGPT and DeepSeek.
-  // Options tied to a specific site's layout (e.g. content width, which
-  // manipulates ChatGPT's --thread-content-max-width variables) are only
-  // shown on the site they apply to.
-  const SITE_ID = location.hostname === 'chat.deepseek.com' ? 'deepseek' : 'chatgpt';
+  // Site-specific settings (such as content width) are only shown where they
+  // apply; voice controls are shared across all supported chat sites.
+  const hostname = location.hostname.toLowerCase();
+  const SITE_DOMAINS = [
+    {id: 'chatgpt', domains: ['chatgpt.com']},
+    {id: 'deepseek', domains: ['chat.deepseek.com']},
+    {id: 'kimi', domains: ['kimi.com', 'kimi.moonshot.cn']},
+    {id: 'qwen', domains: ['chat.qwen.ai']},
+    {id: 'grok', domains: ['grok.com']},
+    {id: 'zai', domains: ['z.ai']},
+    {id: 'perplexity', domains: ['perplexity.ai']},
+  ];
+  const SITE_ID = SITE_DOMAINS.find(({domains}) =>
+    domains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`))
+  )?.id || 'chatgpt';
+
+  const SITE_URLS = {
+    chatgpt: 'https://chatgpt.com/',
+    deepseek: 'https://chat.deepseek.com/',
+    kimi: 'https://www.kimi.com/',
+    qwen: 'https://chat.qwen.ai/',
+    grok: 'https://grok.com/',
+    zai: 'https://chat.z.ai/',
+    perplexity: 'https://www.perplexity.ai/',
+  };
 
   // Small ⓘ icon that reveals a hint on hover or click — keeps the settings
   // compact instead of stacking permanent hint blocks under every option.
@@ -249,7 +270,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   settingsPanels.general.appendChild(uiLangContainer);
 
   // Content width is a ChatGPT-only feature — it scales ChatGPT's
-  // --thread-content-max-width variables and has no effect on DeepSeek.
+  // --thread-content-max-width variables and has no effect on other sites.
   if (SITE_ID === 'chatgpt') {
   const widthSliderContainer = document.createElement('div');
   widthSliderContainer.classList.add('width-slider-container', 'settings-card');
@@ -327,33 +348,30 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   autoSendOnSilenceDelaySlider.type = 'range';
   autoSendOnSilenceDelaySlider.id = 'autoSendOnSilenceDelaySlider';
   autoSendOnSilenceDelaySlider.min = '2';
-  autoSendOnSilenceDelaySlider.max = '30';
+  autoSendOnSilenceDelaySlider.max = '10';
   autoSendOnSilenceDelaySlider.step = '1';
   autoSendOnSilenceDelaySlider.value = String(Number(state.autoSendSilenceDelaySec) || 10);
 
   const autoSendOnSilenceDelayValue = document.createElement('span');
   autoSendOnSilenceDelayValue.classList.add('silence-delay-value');
 
-  const autoSendOnSilenceWarning = document.createElement('div');
-  autoSendOnSilenceWarning.classList.add('silence-delay-warning', 'setting-hint', 'warning');
-  autoSendOnSilenceWarning.textContent = t('autoSendWarning');
-
   const getNormalizedDelay = (rawDelay) => {
     const parsedDelay = Number(rawDelay);
     if (!Number.isFinite(parsedDelay)) {
       return 10;
     }
-    return Math.min(30, Math.max(2, Math.round(parsedDelay)));
+    return Math.min(10, Math.max(2, Math.round(parsedDelay)));
   };
 
   const renderAutoSendOnSilenceDelay = () => {
     const delaySec = getNormalizedDelay(autoSendOnSilenceDelaySlider.value);
     autoSendOnSilenceDelaySlider.value = String(delaySec);
     autoSendOnSilenceDelayValue.textContent = `${delaySec}s`;
-    const showWarning = autoSendOnSilenceCheckbox.checked && delaySec >= 20;
-    autoSendOnSilenceWarning.classList.toggle('show', showWarning);
     autoSendOnSilenceDelaySlider.disabled = !autoSendOnSilenceCheckbox.checked;
     autoSendOnSilenceDelayValue.classList.toggle('disabled', !autoSendOnSilenceCheckbox.checked);
+    if (Number(getState().autoSendSilenceDelaySec) !== delaySec) {
+      setState({autoSendSilenceDelaySec: delaySec});
+    }
   };
 
   // Dependent options (keep-mic, sounds, countdown) only make sense when the
@@ -387,7 +405,6 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   autoSendOnSilenceRow.appendChild(autoSendControl);
   autoSendOnSilenceRow.appendChild(autoSendOnSilenceDelayControl);
   autoSendOnSilenceContainer.appendChild(autoSendOnSilenceRow);
-  autoSendOnSilenceContainer.appendChild(autoSendOnSilenceWarning);
 
   // Keep microphone on after auto-send — allows continuous dictation.
   const keepMicOnRow = document.createElement('div');
@@ -688,42 +705,6 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
     voiceCommandsDetails.appendChild(actionRow);
   });
 
-  // Fixed target language for the switch-language command: empty selection
-  // keeps the default behavior of cycling through favorite languages.
-  const targetRow = document.createElement('div');
-  targetRow.classList.add('voice-command-row');
-
-  const targetLabel = document.createElement('label');
-  targetLabel.classList.add('voice-command-label');
-  targetLabel.htmlFor = 'voiceCommandTargetSelect';
-  targetLabel.appendChild(makeLabelText(t('voiceCmdTargetLabel'), t('voiceCmdTargetHint')));
-
-  const targetSelect = document.createElement('select');
-  targetSelect.id = 'voiceCommandTargetSelect';
-  targetSelect.classList.add('voice-command-target-select');
-
-  const cycleOption = document.createElement('option');
-  cycleOption.value = '';
-  cycleOption.textContent = t('voiceCmdTargetCycle');
-  targetSelect.appendChild(cycleOption);
-
-  const {languages: allLanguages} = await import(chrome.runtime.getURL('languages.js'));
-  (state.favoriteLanguages || []).forEach((langCode) => {
-    const languageData = allLanguages.find((lang) => lang.code === langCode);
-    const option = document.createElement('option');
-    option.value = langCode;
-    option.textContent = languageData ? languageData.name : langCode;
-    targetSelect.appendChild(option);
-  });
-  targetSelect.value = state.voiceSwitchLanguageTarget || '';
-  targetSelect.addEventListener('change', () => {
-    setState({voiceSwitchLanguageTarget: targetSelect.value});
-  });
-
-  targetRow.appendChild(targetLabel);
-  targetRow.appendChild(targetSelect);
-  voiceCommandsDetails.appendChild(targetRow);
-
   voiceCommandsContainer.appendChild(voiceCommandsDetails);
 
   // Word replacements dictionary
@@ -942,14 +923,18 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   const headerActions = document.createElement('div');
   headerActions.classList.add('modal-header-actions');
 
-  // Both site badges are always shown. The current site's badge is active;
-  // the other one is dimmed with a hint to switch to that site's tab —
-  // site-specific options are only editable while on the site itself.
+  // The current site's badge is active; inactive badges explain that settings
+  // are configured from a tab on that site.
   const siteBadges = document.createElement('div');
   siteBadges.classList.add('site-badges');
   [
     {id: 'chatgpt', label: 'ChatGPT'},
     {id: 'deepseek', label: 'DeepSeek'},
+    {id: 'kimi', label: 'Kimi'},
+    {id: 'qwen', label: 'Qwen'},
+    {id: 'grok', label: 'Grok'},
+    {id: 'zai', label: 'Z.ai'},
+    {id: 'perplexity', label: 'Perplexity'},
   ].forEach(({id, label}) => {
     const badge = document.createElement('span');
     const isCurrent = id === SITE_ID;
@@ -957,6 +942,28 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
     badge.textContent = label;
     if (!isCurrent) {
       badge.setAttribute('tabindex', '0');
+      badge.setAttribute('role', 'button');
+      const openSite = () => {
+        const url = SITE_URLS[id];
+        // The background worker owns chrome.tabs; window.open is the fallback
+        // if the message channel is unavailable.
+        try {
+          chrome.runtime.sendMessage({action: 'open-site-tab', url}, () => {
+            if (chrome.runtime.lastError) {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        } catch {
+          window.open(url, '_blank', 'noopener');
+        }
+      };
+      badge.addEventListener('click', openSite);
+      badge.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSite();
+        }
+      });
       const tip = document.createElement('span');
       tip.classList.add('site-badge-tooltip');
       tip.textContent = t('switchToSiteTabHint', label);
@@ -975,6 +982,16 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   closeButton.addEventListener('click', closeModal);
 
   // Theme selector — light / dark / system
+  const themeContainer = document.createElement('div');
+  themeContainer.classList.add('silence-autosend-container', 'settings-card');
+
+  const themeRow = document.createElement('div');
+  themeRow.classList.add('theme-card-row');
+
+  const themeLabel = document.createElement('div');
+  themeLabel.classList.add('autogeneration-info');
+  themeLabel.appendChild(makeLabelText(t('themeLabel'), t('themeLabelHint')));
+
   const themeSelector = document.createElement('div');
   themeSelector.classList.add('theme-selector');
 
@@ -1022,7 +1039,50 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
     themeSelector.appendChild(btn);
   });
 
-  headerActions.appendChild(themeSelector);
+  themeRow.appendChild(themeLabel);
+  themeRow.appendChild(themeSelector);
+  themeContainer.appendChild(themeRow);
+  // Place the theme card right after the width slider — appearance options
+  // group together at the top of the General tab. The width card only exists
+  // on ChatGPT (and is block-scoped), so locate it via the DOM and fall back
+  // to the language card.
+  const widthCard = settingsPanels.general.querySelector('.width-slider-container');
+  const themeAnchor = widthCard || settingsPanels.general.querySelector('.ui-language-container');
+  settingsPanels.general.insertBefore(themeContainer, themeAnchor ? themeAnchor.nextSibling : null);
+
+  // Qwen-only: the site ships a full dark theme in its CSS but never enables
+  // it, so the extension can turn it on through the .dark class on <html>.
+  if (SITE_ID === 'qwen') {
+    const qwenThemeContainer = document.createElement('div');
+    qwenThemeContainer.classList.add('silence-autosend-container', 'settings-card');
+
+    const qwenThemeRow = document.createElement('div');
+    qwenThemeRow.classList.add('silence-autosend-row');
+
+    const qwenThemeLabel = document.createElement('label');
+    qwenThemeLabel.classList.add('autogeneration-info');
+    qwenThemeLabel.htmlFor = 'qwenDarkThemeCheckbox';
+    qwenThemeLabel.appendChild(makeLabelText(t('qwenDarkThemeLabel'), t('qwenDarkThemeHint')));
+
+    const qwenThemeCheckbox = document.createElement('input');
+    qwenThemeCheckbox.type = 'checkbox';
+    qwenThemeCheckbox.id = 'qwenDarkThemeCheckbox';
+    qwenThemeCheckbox.checked = Boolean(getState().qwenDarkTheme);
+    const qwenThemeControl = document.createElement('span');
+    qwenThemeControl.classList.add('control-group');
+    qwenThemeControl.appendChild(qwenThemeCheckbox);
+
+    qwenThemeCheckbox.addEventListener('change', () => {
+      setState({qwenDarkTheme: qwenThemeCheckbox.checked});
+      syncQwenDarkTheme();
+    });
+
+    qwenThemeRow.appendChild(qwenThemeLabel);
+    qwenThemeRow.appendChild(qwenThemeControl);
+    qwenThemeContainer.appendChild(qwenThemeRow);
+    settingsPanels.general.insertBefore(qwenThemeContainer, themeContainer.nextSibling);
+  }
+
   headerActions.appendChild(closeButton);
 
   modalHeader.appendChild(modalTitle);

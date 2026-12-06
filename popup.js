@@ -19,18 +19,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tab = tabs[0];
       if (!tab) return;
-      // The content script only runs on supported chat sites — don't
-      // message unrelated tabs (they would fail with "receiving end does
-      // not exist").
-      const SUPPORTED_HOSTS = new Set(['chatgpt.com', 'chat.deepseek.com']);
+      // The content script only runs on supported chat sites — don't message
+      // unrelated tabs (they would fail with "receiving end does not exist").
+      const SUPPORTED_DOMAINS = [
+        'chatgpt.com',
+        'chat.deepseek.com',
+        'kimi.com',
+        'kimi.moonshot.cn',
+        'chat.qwen.ai',
+        'grok.com',
+        'z.ai',
+        'perplexity.ai',
+      ];
       let isSupportedTab = false;
       try {
-        isSupportedTab = SUPPORTED_HOSTS.has(new URL(tab.url || '').hostname);
+        const hostname = new URL(tab.url || '').hostname.toLowerCase();
+        isSupportedTab = SUPPORTED_DOMAINS.some((domain) =>
+          hostname === domain || hostname.endsWith(`.${domain}`)
+        );
       } catch {
         // Unparseable URL — treated as unsupported below.
       }
       if (!isSupportedTab) {
-        alert(t('notChatGptAlert'));
+        alert(t('notSupportedSiteAlert'));
         return;
       }
       chrome.tabs.sendMessage(tab.id, { action: action }, () => {

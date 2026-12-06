@@ -80,7 +80,21 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message?.action === 'voice-stop-other-tabs') {
     const currentTabId = Number(message.currentTabId);
-    chrome.tabs.query({ url: ['*://chatgpt.com/*', '*://chat.deepseek.com/*'] }, (tabs) => {
+    chrome.tabs.query({ url: [
+      '*://chatgpt.com/*',
+      '*://chat.deepseek.com/*',
+      '*://kimi.com/*',
+      '*://www.kimi.com/*',
+      '*://kimi.moonshot.cn/*',
+      '*://chat.qwen.ai/*',
+      '*://grok.com/*',
+      '*://www.grok.com/*',
+      '*://z.ai/*',
+      '*://www.z.ai/*',
+      '*://chat.z.ai/*',
+      '*://perplexity.ai/*',
+      '*://www.perplexity.ai/*',
+    ] }, (tabs) => {
       // Respond only after every other tab acknowledged the stop — the caller
       // delays its own recognition.start() until the audio session is free.
       const stops = tabs.map((tab) => new Promise((resolve) => {
@@ -98,6 +112,25 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message?.action === 'open-site-tab') {
+    const allowed = [
+      'https://chatgpt.com/',
+      'https://chat.deepseek.com/',
+      'https://www.kimi.com/',
+      'https://chat.qwen.ai/',
+      'https://grok.com/',
+      'https://chat.z.ai/',
+      'https://www.perplexity.ai/',
+    ];
+    if (allowed.includes(message.url)) {
+      chrome.tabs.create({ url: message.url });
+    }
+    // Must respond synchronously: without it the port closes, the sender's
+    // callback sees runtime.lastError and fires its window.open fallback —
+    // which is what opened a second tab.
+    sendResponse({ success: allowed.includes(message.url) });
+    return false;
+  }
+
   return false;
 });
-

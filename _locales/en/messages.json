@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Voice to Text for ChatGPT & DeepSeek",
+    "message": "Voice input for AI chats",
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "Speak instead of typing on ChatGPT and DeepSeek. Auto-send on silence, push-to-talk, floating mic panel, and more.",
+    "message": "Dictate in ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai and Perplexity. Voice commands, phrase replacement and silence auto-send.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -24,12 +24,8 @@
     "description": "Button label to center the settings panel."
   },
   "reloadPageAlert": {
-    "message": "Please reload the ChatGPT page to use this feature.",
+    "message": "Please reload this supported AI chat page to use this feature.",
     "description": "Alert shown when the content script is not loaded."
-  },
-  "notChatGptAlert": {
-    "message": "Open a ChatGPT or DeepSeek tab to use this feature.",
-    "description": "Alert shown when the active tab is not chatgpt.com."
   },
   "contextMenuCenterMic": {
     "message": "Center Microphone",
@@ -66,10 +62,6 @@
   "autoSendOnSilence": {
     "message": "Auto-send on silence:",
     "description": "Label for the auto-send checkbox."
-  },
-  "autoSendWarning": {
-    "message": "At 20–30s, auto-send can be interrupted by sleep mode, tab suspension, or page reload.",
-    "description": "Warning about long auto-send delays."
   },
   "autoSendBeta": {
     "message": "Beta feature: we are collecting feedback on performance and limitations.",
@@ -234,7 +226,7 @@
     "description": "Button in the extension popup that opens the settings modal."
   },
   "switchToSiteTabHint": {
-    "message": "To change these settings, open a $site$ tab.",
+    "message": "Click to open $site$ in a new tab.",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -320,25 +312,16 @@
     "message": "Stop microphone"
   },
   "voiceCmdHint_stop": {
-    "message": "Turns the microphone off. Built-in: \"stop\", \"stop listening\", \"стоп\", \"стоп таймер\"."
+    "message": "Turns the microphone off. Only explicit phrases work, so normal speech never kills the mic accidentally: \"stop listening\", \"stop microphone\", \"mic off\", «выключи микрофон». Plain \"stop\" controls the timer instead."
   },
   "voiceCmd_switchLanguage": {
     "message": "Switch language"
   },
   "voiceCmdHint_switchLanguage": {
-    "message": "Switches the recognition language. Built-in: \"switch language\", \"сменить язык\"."
+    "message": "Switches to the next language in your favorites and wraps back to the first after the last. The order follows your favorites list. Built-in: \"switch language\", \"сменить язык\"."
   },
   "voiceCmdCustomPlaceholder": {
     "message": "Your phrases, comma-separated"
-  },
-  "voiceCmdTargetLabel": {
-    "message": "Switch language target"
-  },
-  "voiceCmdTargetHint": {
-    "message": "Which language the \"switch language\" command jumps to. \"Cycle favorites\" rotates through your favorite languages."
-  },
-  "voiceCmdTargetCycle": {
-    "message": "Cycle favorites"
   },
   "voiceCmd_send": {
     "message": "Send message"
@@ -350,13 +333,13 @@
     "message": "Set / enable timer"
   },
   "voiceCmdHint_setTimer": {
-    "message": "Enables the silence auto-send timer. Say a number right after the command to set the seconds: \"set timer 15\". Values above 30 clamp to 30. Built-in: \"set timer\", \"установи таймер\"."
+    "message": "Enables the silence auto-send timer. Say a whole number of seconds after the command, e.g. “set timer 8”. Range: 2–10 seconds; values above 10 are capped at 10. Without a number, it uses the default 10 seconds. Built-in: “set timer”, “установи таймер”."
   },
   "voiceCmd_removeTimer": {
     "message": "Remove timer"
   },
   "voiceCmdHint_removeTimer": {
-    "message": "Disables the silence auto-send timer. Built-in: \"remove timer\", \"убери таймер\"."
+    "message": "Disables the silence auto-send timer. Built-in: \"stop\", \"stop timer\", \"remove timer\", «стоп», «стоп таймер», «убери таймер». The mic keeps listening — this never turns it off."
   },
   "settingsTabGeneral": {
     "message": "General"
@@ -369,5 +352,22 @@
   },
   "settingsTabReplacements": {
     "message": "Replacements"
+  },
+  "themeLabel": {
+    "message": "Theme"
+  },
+  "themeLabelHint": {
+    "message": "Light, dark, or follow your operating system theme."
+  },
+  "notSupportedSiteAlert": {
+    "message": "Open a supported AI chat tab to use this feature.",
+    "description": "Notice shown when the active tab is not a supported AI chat site."
+  },
+  "qwenDarkThemeLabel": {
+    "message": "Dark site theme",
+    "description": "Label for the Qwen site dark theme toggle."
+  },
+  "qwenDarkThemeHint": {
+    "message": "Switches the Qwen website itself to dark colors using the site’s own built-in theme."
   }
 }

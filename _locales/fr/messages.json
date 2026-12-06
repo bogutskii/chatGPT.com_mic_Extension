@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Dictée vocale pour ChatGPT et DeepSeek",
+    "message": "Dictée vocale pour les chats IA",
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "Parlez au lieu de taper sur ChatGPT et DeepSeek. Envoi automatique en silence, talkie-walkie, micro flottant.",
+    "message": "Dictez dans ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai et Perplexity. Commandes vocales, remplacements et envoi auto.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
@@ -24,12 +24,8 @@
     "description": "Button label to center the settings panel."
   },
   "reloadPageAlert": {
-    "message": "Veuillez recharger la page ChatGPT pour utiliser cette fonctionnalité.",
+    "message": "Rechargez cette page de chat IA compatible pour utiliser cette fonctionnalité.",
     "description": "Alert shown when the content script is not loaded."
-  },
-  "notChatGptAlert": {
-    "message": "Ouvrez un onglet ChatGPT ou DeepSeek pour utiliser cette fonctionnalité.",
-    "description": "Alerte affichée quand l'onglet actif n'est pas chatgpt.com."
   },
   "contextMenuCenterMic": {
     "message": "Centrer le micro",
@@ -66,10 +62,6 @@
   "autoSendOnSilence": {
     "message": "Envoi automatique en cas de silence :",
     "description": "Label for the auto-send checkbox."
-  },
-  "autoSendWarning": {
-    "message": "À 20-30s, l'envoi automatique peut être interrompu par le mode veille, la suspension de l'onglet ou le rechargement de la page.",
-    "description": "Warning about long auto-send delays."
   },
   "autoSendBeta": {
     "message": "Fonctionnalité bêta : nous recueillons des commentaires sur les performances et les limitations.",
@@ -234,7 +226,7 @@
     "description": "Button in the extension popup that opens the settings modal."
   },
   "switchToSiteTabHint": {
-    "message": "Pour modifier ces paramètres, ouvrez un onglet $site$.",
+    "message": "Cliquez pour ouvrir $site$ dans un nouvel onglet.",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -320,25 +312,16 @@
     "message": "Arrêter le micro"
   },
   "voiceCmdHint_stop": {
-    "message": "Éteint le microphone. Intégré : « stop », « stop listening »."
+    "message": "Éteint le microphone. Seules les phrases explicites fonctionnent : « couper le micro », « arrêter le micro », « stop listening ». Le simple « stop » contrôle le minuteur."
   },
   "voiceCmd_switchLanguage": {
     "message": "Changer de langue"
   },
   "voiceCmdHint_switchLanguage": {
-    "message": "Change la langue de reconnaissance. Intégré : « changer de langue », « switch language »."
+    "message": "Passe à la langue favorite suivante et revient à la première après la dernière. L’ordre suit votre liste de favoris. Intégré : « changer de langue », \"switch language\"."
   },
   "voiceCmdCustomPlaceholder": {
     "message": "Vos phrases, séparées par des virgules"
-  },
-  "voiceCmdTargetLabel": {
-    "message": "Langue cible"
-  },
-  "voiceCmdTargetHint": {
-    "message": "Langue vers laquelle la commande bascule. « Favoris en boucle » parcourt vos langues favorites."
-  },
-  "voiceCmdTargetCycle": {
-    "message": "Favoris en boucle"
   },
   "voiceCmd_send": {
     "message": "Envoyer le message"
@@ -350,13 +333,13 @@
     "message": "Régler le minuteur"
   },
   "voiceCmdHint_setTimer": {
-    "message": "Active le minuteur d'envoi automatique. Dites un nombre juste après la commande : « régler le minuteur 15 ». Les valeurs au-dessus de 30 sont plafonnées à 30. Intégré : « mettre le minuteur », « set timer »."
+    "message": "Active le minuteur d’envoi automatique après silence. Dites un nombre entier de secondes après la commande, par exemple : « régler le minuteur 8 ». Plage : 2–10 secondes ; les valeurs supérieures à 10 sont limitées à 10. Sans nombre, la valeur par défaut de 10 secondes est utilisée."
   },
   "voiceCmd_removeTimer": {
     "message": "Enlever le minuteur"
   },
   "voiceCmdHint_removeTimer": {
-    "message": "Désactive le minuteur d'envoi automatique. Intégré : « enlever le minuteur », « remove timer »."
+    "message": "Désactive le minuteur d'envoi automatique. Intégré : « stop », « stop timer », « enlever le minuteur ». Le micro continue d'écouter."
   },
   "settingsTabGeneral": {
     "message": "Général"
@@ -369,5 +352,22 @@
   },
   "settingsTabReplacements": {
     "message": "Remplacements"
+  },
+  "themeLabel": {
+    "message": "Thème"
+  },
+  "themeLabelHint": {
+    "message": "Clair, sombre ou celui du système d'exploitation."
+  },
+  "notSupportedSiteAlert": {
+    "message": "Ouvrez un onglet de chat IA compatible pour utiliser cette fonctionnalité.",
+    "description": "Notice shown when the active tab is not a supported AI chat site."
+  },
+  "qwenDarkThemeLabel": {
+    "message": "Thème sombre du site",
+    "description": "Label for the Qwen site dark theme toggle."
+  },
+  "qwenDarkThemeHint": {
+    "message": "Fait passer le site Qwen lui-même en couleurs sombres via son thème intégré."
   }
 }

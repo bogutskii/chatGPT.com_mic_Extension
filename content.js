@@ -10,6 +10,16 @@ let finalChunks = [];
 // A flush timer commits them as plain text if no continuation arrives.
 let pendingCommandTail = '';
 let pendingTailFlushTimer = null;
+const INTERIM_COMMIT_PAUSE_MS = 1100;
+let interimCommitTimer = null;
+let pendingInterimResults = [];
+const committedInterimByResultIndex = new Map();
+// Set whenever a recognition session auto-restarts (network cycle, language
+// switch). The dying session can finalize audio that the new session also
+// hears — duplicated fragments arrive within ~2s of the restart.
+let lastAutoRestartAt = 0;
+let lastRecognitionStartAt = 0;
+let lastChunkCommitAt = 0;
 let lastFinalResultIndex = -1;
 // Set when transcript state is reset while the session keeps running
 // (send with "keep mic on"): the next onresult must skip every final result
@@ -22,6 +32,62 @@ let pendingLanguageChange = null;
 let networkRetryCount = 0;
 let networkRetryTimer = null;
 let currentTabId = null;
+
+// After a brief silence, the browser may later revise the same interim result.
+// Keep the committed text and only accept a suffix that clearly follows it.
+const getTextAfterCommittedInterim = (committedText, currentText, requireWordBoundary = true) => {
+  const committed = (committedText || '').trim();
+  const current = (currentText || '').trim();
+  if (!committed) {
+    return current;
+  }
+
+  const committedChars = [...committed]
+    .filter((char) => /[\p{L}\p{N}]/u.test(char))
+    .map((char) => char.toLocaleLowerCase());
+  if (!committedChars.length) {
+    return '';
+  }
+
+  let matched = 0;
+  let suffixStart = -1;
+  for (let index = 0; index < current.length; index++) {
+    const char = current[index];
+    if (!/[\p{L}\p{N}]/u.test(char)) {
+      continue;
+    }
+    if (char.toLocaleLowerCase() !== committedChars[matched]) {
+      return '';
+    }
+    matched += 1;
+    if (matched === committedChars.length) {
+      suffixStart = index + 1;
+      break;
+    }
+  }
+
+  if (suffixStart < 0) {
+    return '';
+  }
+
+  let suffix = current.slice(suffixStart);
+  if (requireWordBoundary && /^[\p{L}\p{N}]/u.test(suffix)) {
+    // The recognizer is extending/revising the word at the committed boundary.
+    // Preserve that word as it was at the pause, then accept later words.
+    const nextBoundary = suffix.search(/[^\p{L}\p{N}]/u);
+    if (nextBoundary < 0) {
+      return '';
+    }
+    suffix = suffix.slice(nextBoundary);
+  }
+  return suffix.trim();
+};
+
+const cancelPendingInterimCommit = () => {
+  clearTimeout(interimCommitTimer);
+  interimCommitTimer = null;
+  pendingInterimResults = [];
+};
 
 // Check if extension context is valid, reload page if not
 const isExtensionContextValid = () => {
@@ -51,19 +117,146 @@ const MIC_IMG_OFF_URL = `url(${micButtonImgOff})`;
 const MIC_IMG_ON_URL = `url(${getExtensionUrl('/img/mic_ON.png')})`;
 const MIC_IMG_ERR_URL = `url(${getExtensionUrl('/img/mic_ERR.png')})`;
 
-// ChatGPT: #prompt-textarea / ProseMirror composer / mobile textarea.
-// DeepSeek: a scroll-area textarea — id="chat-input" in older builds, but the
-// current one is textarea[name="search"]/textarea.ds-scroll-area (visible
-// text is rendered by a sibling mirror div, the textarea is the real input).
-const INPUT_SELECTOR = '#prompt-textarea, [data-composer-markdown], #mobile-composer-prompt, #chat-input, textarea[name="prompt"], textarea[name="search"], textarea.ds-scroll-area, textarea[placeholder*="DeepSeek" i], form [contenteditable="true"]';
-// ChatGPT: data-testid send button. DeepSeek: a div.ds-icon-button whose
-// hashed class changes between releases — aria-label / aria-disabled are
-// the stable markers (there is also a position fallback in getSendButton).
-const SEND_BUTTON_SELECTOR = '[data-testid="send-button"], [data-composer-submit], div[role="button"][aria-label="Send"], button[aria-label="Send"], div.ds-icon-button[role="button"][aria-disabled]';
+const SITE_PROFILES = [
+  {
+    id: 'chatgpt',
+    label: 'ChatGPT',
+    domains: ['chatgpt.com'],
+    inputs: ['#prompt-textarea', '[data-composer-markdown]', '#mobile-composer-prompt'],
+    sends: ['[data-testid="send-button"]', '[data-composer-submit]', 'div[role="button"][aria-label="Send"]'],
+  },
+  {
+    id: 'deepseek',
+    label: 'DeepSeek',
+    domains: ['chat.deepseek.com'],
+    inputs: ['#chat-input', 'textarea[name="search"]', 'textarea.ds-scroll-area', 'textarea[placeholder*="DeepSeek" i]'],
+    sends: ['div.ds-icon-button[role="button"][aria-disabled]'],
+  },
+  {
+    id: 'kimi',
+    label: 'Kimi',
+    domains: ['kimi.com', 'kimi.moonshot.cn'],
+    inputs: [
+      'div.chat-input-editor[role="textbox"][contenteditable="true"]',
+      'div.chat-input-editor[contenteditable="true"]',
+      'div[role="textbox"][contenteditable="true"]',
+    ],
+    sends: [
+      'div.send-button-container:not(.disabled):not(.stop) .send-button',
+      'div.send-button-container:not(.disabled) .send-button',
+      'div.send-button-container:not(.disabled):not(.stop)',
+      'button[aria-label="Send"]',
+    ],
+  },
+  {
+    id: 'qwen',
+    label: 'Qwen',
+    domains: ['chat.qwen.ai'],
+    inputs: ['textarea.message-input-textarea', 'textarea#chat-input', 'textarea.chat-input'],
+    sends: [
+      'button.send-button',
+      '.message-input-right-button-send button',
+      '.chat-prompt-send-button button',
+      'div.message-input-right-button-send:not([aria-disabled="true"])',
+    ],
+  },
+  {
+    id: 'grok',
+    label: 'Grok',
+    domains: ['grok.com'],
+    inputs: [
+      'div[aria-label="Ask Grok anything"][contenteditable="true"]',
+      'div.tiptap.ProseMirror[contenteditable="true"]',
+      'textarea[data-testid="grok-compose-input"]',
+    ],
+    sends: [
+      'button[data-testid="chat-submit"]',
+      'button[aria-label="Submit"]',
+      'button[aria-label="Send message"]',
+    ],
+  },
+  {
+    id: 'zai',
+    label: 'Z.ai',
+    domains: ['z.ai'],
+    inputs: ['textarea#chat-input', 'div#chat-input[contenteditable="true"]', '#chat-input textarea'],
+    sends: [
+      '#send-message-button',
+      'button[aria-label*="send" i]',
+      'button[data-testid*="send" i]',
+      'button[type="submit"]',
+    ],
+  },
+  {
+    id: 'perplexity',
+    label: 'Perplexity',
+    domains: ['perplexity.ai'],
+    inputs: [
+      'div#ask-input[contenteditable="true"][data-lexical-editor="true"]',
+      'div#ask-input[contenteditable="true"]',
+      'div[contenteditable="true"][data-lexical-editor="true"][role="textbox"]',
+      'div[contenteditable="true"][aria-label*="Ask" i]',
+    ],
+    sends: [
+      'button[aria-label="Submit"]',
+      'button[type="submit"]',
+      'button[data-testid*="submit" i]',
+    ],
+  },
+];
+
+const matchesSiteDomain = (hostname, domain) => hostname === domain || hostname.endsWith(`.${domain}`);
+const ACTIVE_SITE_PROFILE = SITE_PROFILES.find(({domains}) =>
+  domains.some((domain) => matchesSiteDomain(location.hostname.toLowerCase(), domain))
+) || SITE_PROFILES[0];
+const SITE_ID = ACTIVE_SITE_PROFILE.id;
+const COMMON_INPUT_SELECTORS = [
+  'textarea[name="prompt"]',
+  'textarea[name="search"]',
+  'textarea.ds-scroll-area',
+  'textarea[placeholder*="DeepSeek" i]',
+  'form [contenteditable="true"]',
+  '[role="textbox"][contenteditable="true"]',
+  'textarea',
+];
+const COMMON_SEND_SELECTORS = [
+  '[data-composer-submit]',
+  'button[aria-label="Send"]',
+  'button[aria-label*="Send" i]',
+  'button[aria-label*="send" i]',
+  'button[data-testid*="send" i]',
+  'div.ds-icon-button[role="button"][aria-disabled]',
+];
+// Kimi only offers English and Chinese, and falls back to Chinese for any
+// non-Chinese browser locale. Default it to English unless the user already
+// picked a language in the site's own switcher (it writes KIMI_LOCALE) or
+// their browser is Chinese. The key persists, so the reload happens once.
+if (SITE_ID === 'kimi'
+    && !localStorage.getItem('KIMI_LOCALE')
+    && !navigator.language.toLowerCase().startsWith('zh')) {
+  localStorage.setItem('KIMI_LOCALE', 'en-US');
+  document.cookie = 'lang=en-US; path=/; max-age=31536000';
+  location.reload();
+}
+
+// Editor expando properties (__lexicalEditor, .editor) live in the page's
+// main world and are invisible to this isolated content-script world, so
+// Lexical/Tiptap writes are delegated to the injected page bridge.
+const injectPageBridge = () => {
+  if (document.getElementById('vtt-page-bridge')) {
+    return;
+  }
+  const script = document.createElement('script');
+  script.id = 'vtt-page-bridge';
+  script.src = getExtensionUrl('/page-bridge.js');
+  (document.head || document.documentElement).appendChild(script);
+};
+injectPageBridge();
+
 const INPUT_BOUND_ATTR = 'data-voice-input-bound';
 const SEND_BOUND_ATTR = 'data-voice-send-bound';
 const AUTO_SEND_SILENCE_MIN_SEC = 2;
-const AUTO_SEND_SILENCE_MAX_SEC = 30;
+const AUTO_SEND_SILENCE_MAX_SEC = 10;
 const AUTO_SEND_SILENCE_DEFAULT_SEC = 10;
 
 // 'network' errors are usually transient (Chrome streams audio to a
@@ -72,28 +265,50 @@ const NETWORK_RETRY_BASE_DELAY_MS = 1000;
 const NETWORK_RETRY_MAX_DELAY_MS = 15000;
 const NETWORK_RETRY_MAX_ATTEMPTS = 5;
 
-// Cached input field — querySelector is expensive in hot paths (onresult fires
-// several times per second). Invalidated when ChatGPT re-renders the textarea.
+// Cached composer — querySelector is expensive in hot paths (onresult fires
+// several times per second). Invalidated when the site re-renders its input.
 let cachedInputField = null;
 let cachedInputFieldValid = false;
 
 // Prefer the first visible match — ChatGPT can render several composer
 // candidates (e.g. hidden responsive variants); writing into a hidden
 // duplicate would look like "dictation inserts nothing".
-const pickVisible = (nodeList) => {
-  for (const el of nodeList) {
-    if (el.getClientRects().length > 0) {
-      return el;
+const isUsableInput = (element) => {
+  if (!element || element.getClientRects().length === 0
+      || element.closest('[aria-hidden="true"], [inert]')) {
+    return false;
+  }
+  if (element instanceof HTMLTextAreaElement || element instanceof HTMLInputElement) {
+    return !element.disabled && !element.readOnly && element.getAttribute('aria-disabled') !== 'true';
+  }
+  return element.isContentEditable
+    || element.getAttribute('contenteditable') === 'true'
+    || element.getAttribute('contenteditable') === 'plaintext-only';
+};
+
+const findVisibleMatch = (selectors, predicate) => {
+  for (const selector of selectors) {
+    try {
+      const match = [...document.querySelectorAll(selector)].find(predicate);
+      if (match) {
+        return match;
+      }
+    } catch {
+      // Ignore invalid selectors so one site-specific fallback cannot disable
+      // the remaining selectors.
     }
   }
-  return nodeList[0] || null;
+  return null;
 };
 
 const getInputField = () => {
   if (cachedInputFieldValid && cachedInputField && document.contains(cachedInputField)) {
     return cachedInputField;
   }
-  cachedInputField = pickVisible(document.querySelectorAll(INPUT_SELECTOR));
+  cachedInputField = findVisibleMatch(
+    [...ACTIVE_SITE_PROFILE.inputs, ...COMMON_INPUT_SELECTORS],
+    isUsableInput
+  );
   cachedInputFieldValid = true;
   return cachedInputField;
 };
@@ -123,12 +338,9 @@ const readInputValue = () => {
   return input.textContent || '';
 };
 
-// ChatGPT's composer is a React-controlled field. React wraps the element's
-// own `value` property to track changes, so `input.value = x` updates the
-// tracker too and the following input event is treated as "no change" —
-// the text shows but React state stays empty and may revert it. Calling the
-// prototype setter bypasses the tracker, so the event registers as a real
-// change and the send button enables.
+// React-controlled text fields wrap their own `value` property. Calling the
+// prototype setter bypasses that tracker so the following input event is
+// registered as a real change and the site's send button can enable.
 const setNativeValue = (input, value) => {
   const proto = input instanceof HTMLTextAreaElement
     ? HTMLTextAreaElement.prototype
@@ -143,6 +355,19 @@ const setNativeValue = (input, value) => {
   }
 };
 
+// The bridge performs Lexical/Tiptap writes in the main world and reports
+// the outcome synchronously through a shared DOM attribute: '1' means an
+// editor accepted the write, '0' means no editor API was found and the
+// caller should fall back to execCommand.
+const writeViaPageBridge = (input, value) => {
+  input.removeAttribute('data-vtt-write-result');
+  input.dispatchEvent(new CustomEvent('vtt-write', {
+    bubbles: true,
+    detail: { text: value },
+  }));
+  return input.getAttribute('data-vtt-write-result') === '1';
+};
+
 const writeInputValue = (value) => {
   const input = getInputField();
   if (!input) {
@@ -154,6 +379,9 @@ const writeInputValue = (value) => {
     const event = new Event('input', {bubbles: true});
     input.dispatchEvent(event);
   } else if (input.isContentEditable) {
+    if (writeViaPageBridge(input, value)) {
+      return;
+    }
     input.focus();
     const selection = window.getSelection();
     const range = document.createRange();
@@ -161,7 +389,20 @@ const writeInputValue = (value) => {
     selection.removeAllRanges();
     selection.addRange(range);
     if (value) {
-      document.execCommand('insertText', false, value);
+      // A "\n" inside insertText produces inputType "insertParagraph" —
+      // ChatGPT's composer treats that as Enter and SENDS the message.
+      // Inserting each line separately and joining them with insertLineBreak
+      // produces "insertLineBreak" instead — the Shift+Enter soft break,
+      // which starts a new line without sending.
+      const lines = value.split('\n');
+      lines.forEach((line, index) => {
+        if (line) {
+          document.execCommand('insertText', false, line);
+        }
+        if (index < lines.length - 1) {
+          document.execCommand('insertLineBreak', false);
+        }
+      });
     } else {
       // Empty string via insertText may not fire beforeinput — delete fires
       // a real deleteContentBackward that ProseMirror applies to its state.
@@ -200,6 +441,7 @@ const applyTranscriptsToInput = () => {
 };
 
 const clearRecognizedText = () => {
+  cancelPendingInterimCommit();
   baseTranscript = '';
   finalTranscript = '';
   finalChunks = [];
@@ -213,6 +455,7 @@ const clearRecognizedText = () => {
 };
 
 const resetTranscriptState = () => {
+  cancelPendingInterimCommit();
   baseTranscript = '';
   finalTranscript = '';
   finalChunks = [];
@@ -260,6 +503,7 @@ const resolveCurrentTabId = async () => {
   let initializeSpeechRecognition;
   let createModal, createModalOverlay, setupModal, stylesReady;
   let setupWidthAdjustment;
+  let initQwenDarkTheme;
   let undoCommandsByLanguage;
   let paragraphCommandsByLanguage;
   let universalUndoCommands;
@@ -283,6 +527,7 @@ const resolveCurrentTabId = async () => {
       widthModule,
       changelogModule,
       voiceCommandsModule,
+      qwenThemeModule,
     ] = await Promise.all([
       import(chrome.runtime.getURL('i18n.js')),
       import(chrome.runtime.getURL('languages.js')),
@@ -293,6 +538,7 @@ const resolveCurrentTabId = async () => {
       import(chrome.runtime.getURL('widthAdjustment.js')),
       import(chrome.runtime.getURL('changelog.js')),
       import(chrome.runtime.getURL('voiceCommands.js')),
+      import(chrome.runtime.getURL('qwenTheme.js')),
     ]);
 
     ({t, loadLocaleOverride, getEffectiveUILanguage, getStoreReviewUrl} = i18nModule);
@@ -302,6 +548,7 @@ const resolveCurrentTabId = async () => {
     ({initializeSpeechRecognition} = speechModule);
     ({createModal, createModalOverlay, setupModal, stylesReady} = modalModule);
     ({setupWidthAdjustment} = widthModule);
+    ({initQwenDarkTheme} = qwenThemeModule);
     ({CURRENT_VERSION} = changelogModule);
     ({
       undoCommandsByLanguage,
@@ -331,10 +578,11 @@ const resolveCurrentTabId = async () => {
   await loadLocaleOverride(getState().uiLanguage);
   await resolveCurrentTabId();
 
-  // Which supported site this script is running on — lets settings and any
-  // future per-site CSS distinguish ChatGPT from DeepSeek.
-  const SITE_ID = location.hostname === 'chat.deepseek.com' ? 'deepseek' : 'chatgpt';
+  // The site profile also drives settings and site-specific styles.
   document.documentElement.setAttribute('data-vtt-site', SITE_ID);
+  if (SITE_ID === 'qwen') {
+    initQwenDarkTheme();
+  }
   let state = getState();
   let silenceCountdownIntervalId = null;
   let silenceDeadlineTimestamp = null;
@@ -408,15 +656,23 @@ const resolveCurrentTabId = async () => {
   };
 
   // Cached send button reference — avoids querySelector on every second tick.
-  // Invalidated when ChatGPT re-renders the form (detected via scheduleRebind).
+  // Invalidated when a site re-renders its composer (detected via scheduleRebind).
   let cachedSendButton = null;
+
+  const isUsableSendButton = (button) => button.getClientRects().length > 0
+    && !button.disabled
+    && button.getAttribute('aria-disabled') !== 'true'
+    && !button.closest('.mainMenu-container, .floating-button-container, .modal, .modal-overlay, .onboarding-tooltip, .silence-send-timer');
 
   const getSendButton = () => {
     if (cachedSendButton && document.contains(cachedSendButton)) {
       return cachedSendButton;
     }
-    cachedSendButton = pickVisible(document.querySelectorAll(SEND_BUTTON_SELECTOR));
-    if (!cachedSendButton) {
+    cachedSendButton = findVisibleMatch(
+      [...ACTIVE_SITE_PROFILE.sends, ...COMMON_SEND_SELECTORS],
+      isUsableSendButton
+    );
+    if (!cachedSendButton && SITE_ID === 'deepseek') {
       // DeepSeek: the send button is a div.ds-icon-button whose hashed class
       // and aria attributes change between releases. Find button-like
       // controls near the composer — send sits at its bottom-right corner —
@@ -433,11 +689,7 @@ const resolveCurrentTabId = async () => {
       }
       const candidates = [
         ...(scope || document).querySelectorAll('.ds-icon-button, [role="button"], button'),
-      ].filter(b => b.getClientRects().length > 0 &&
-        // Never pick our own controls — the floating trash/mic/settings
-        // buttons sit near the composer and a "send" click on them would
-        // clear the field or toggle the mic instead of sending.
-        !b.closest('.mainMenu-container, .floating-button-container, .modal, .modal-overlay, .onboarding-tooltip, .silence-send-timer'));
+      ].filter(isUsableSendButton);
       if (input && candidates.length) {
         const rect = input.getBoundingClientRect();
         let best = null;
@@ -520,6 +772,7 @@ const resolveCurrentTabId = async () => {
     if (!recognition) {
       return;
     }
+    cancelPendingInterimCommit();
     shouldAutoRestart = false;
     networkRetryCount = 0;
     if (networkRetryTimer) {
@@ -1261,7 +1514,7 @@ const resolveCurrentTabId = async () => {
     rebindScheduled = true;
     requestAnimationFrame(() => {
       rebindScheduled = false;
-      // Invalidate cached elements — ChatGPT may have replaced the textarea/form.
+      // Invalidate cached elements — the site may have replaced the composer/form.
       invalidateInputFieldCache();
       invalidateSendButtonCache();
       bindSendButtonClearIfNeeded();
@@ -1270,13 +1523,13 @@ const resolveCurrentTabId = async () => {
   };
 
   // Observe the main content area (not the entire body) for re-renders of the
-  // textarea and send button. ChatGPT streams responses and mutates body
+  // textarea and send button. Chat sites stream responses and mutate body
   // constantly — observing only <main> avoids firing on unrelated DOM changes
   // (modals, overlays, streaming tokens, etc.).
   const mutationObserver = new MutationObserver(scheduleRebind);
   const observeTarget = document.querySelector('main') || document.body;
   mutationObserver.observe(observeTarget, {childList: true, subtree: true});
-  // If ChatGPT ever replaces <main> entirely (SPA remount) the subtree
+  // If the site ever replaces <main> entirely (SPA remount) the subtree
   // observer above would go dead on a detached node — watching body's direct
   // children is cheap (rare mutations) and catches the swap.
   if (observeTarget !== document.body) {
@@ -1531,8 +1784,8 @@ const resolveCurrentTabId = async () => {
   recognition.continuous = true;
   recognition.interimResults = true;
 
-  // Any mic activation mutes dictation on every other supported tab
-  // (chatgpt.com + chat.deepseek.com) — only one mic at a time.
+  // Any mic activation mutes dictation in every other supported chat tab —
+  // only one microphone session can be active at a time.
   // SpeechRecognition is a single shared audio session per browser profile:
   // start() must wait until other tabs acknowledged their stop, plus a small
   // delay so their onend can fire and release the audio — otherwise start()
@@ -1966,9 +2219,9 @@ const resolveCurrentTabId = async () => {
         .map(({type, command}) => {
           let inner = escapeRegExp(command).replace(/\s+/g, '\\s+');
           if (type === 'setTimer') {
-            // "set timer 15 seconds" — capture the digits, optionally eat a
+            // "set timer 15 seconds" — capture the integer, optionally eat a
             // trailing unit word so it doesn't leak into the dictated text.
-            inner += '(?:\\s+(\\d{1,3})(?:\\s+[\\p{L}]{2,10})?)?';
+            inner += '(?:\\s+(\\d+)(?:\\s+[\\p{L}]{2,10})?)?';
           }
           return {
             type,
@@ -2023,30 +2276,131 @@ const resolveCurrentTabId = async () => {
     finalTranscript = finalChunks.reduce((acc, chunk) => joinTranscriptParts(acc, chunk), '');
   };
 
-  const pushTextChunk = (chunkText) => {
+  // Detect a partial-word overlap between the last committed chunk and a new
+  // result ("Пос" + "Посчитай"). The remainder must be joined directly to the
+  // existing chunk, not appended as a separate space-delimited chunk.
+  const findMidWordOverlap = (existing, incoming) => {
+    if (!existing || !incoming) {
+      return 0;
+    }
+    const maxOverlap = Math.min(existing.length, incoming.length);
+    for (let k = maxOverlap; k >= 2; k--) {
+      if (existing.slice(-k).toLowerCase() !== incoming.slice(0, k).toLowerCase()) {
+        continue;
+      }
+      const lastInOverlap = incoming[k - 1];
+      const rightAfter = incoming[k] || '';
+      if (/\p{L}/u.test(lastInOverlap) && /\p{L}/u.test(rightAfter)) {
+        return k;
+      }
+    }
+    return 0;
+  };
+
+  // A previous session can leave a short interim prefix in the input (for
+  // example "Пос") before the next session returns the complete first word
+  // ("Посчитай ..."). Treat that prefix as stale interim text, not user text.
+  const removeStaleBaseWordPrefix = (incoming) => {
+    if (!baseTranscript || finalChunks.length || Date.now() - lastRecognitionStartAt > 10000) {
+      return;
+    }
+    const candidateBase = baseTranscript.replace(/[ \t]*[,.:;!?]+[ \t]*$/, '').replace(/[ \t]+$/, '');
+    const overlap = findMidWordOverlap(candidateBase, incoming);
+    if (overlap < 2 || overlap > 6) {
+      return;
+    }
+    baseTranscript = candidateBase.slice(0, -overlap).replace(/[ \t]+$/, '');
+  };
+
+  // Strip whole-word overlap only immediately after a session restart. This
+  // preserves legitimate repetitions such as "да, да" during normal dictation.
+  const stripChunkOverlap = (existing, incoming) => {
+    if (!existing || !incoming) {
+      return incoming;
+    }
+    const withinRestartWindow = Date.now() - lastAutoRestartAt < 3000;
+    const maxOverlap = Math.min(existing.length, incoming.length);
+    for (let k = maxOverlap; k >= 2; k--) {
+      if (existing.slice(-k).toLowerCase() !== incoming.slice(0, k).toLowerCase()) {
+        continue;
+      }
+      const lastInOverlap = incoming[k - 1];
+      const rightAfter = incoming[k] || '';
+      const midWord = /[\p{L}\p{N}]/u.test(lastInOverlap) && /[\p{L}\p{N}]/u.test(rightAfter);
+      if (midWord) {
+        // Partial-word overlaps are handled by findMidWordOverlap so they can
+        // be merged without inserting a space.
+        return incoming;
+      }
+      if (withinRestartWindow) {
+        // Leading spaces would double up with the space joinTranscriptParts
+        // inserts between chunks.
+        return incoming.slice(k).replace(/^[ \t]+/, '');
+      }
+      return incoming;
+    }
+    return incoming;
+  };
+
+  const pushTextChunk = (chunkText, {continuesWord = false} = {}) => {
     if (!chunkText) {
       return;
     }
-    finalChunks.push(chunkText);
+    const now = Date.now();
+    const commitGapMs = now - lastChunkCommitAt;
+    lastChunkCommitAt = now;
+    removeStaleBaseWordPrefix(chunkText);
+    const previousChunk = finalChunks[finalChunks.length - 1] || '';
+    const partialOverlap = findMidWordOverlap(previousChunk, chunkText);
+    if (partialOverlap) {
+      const remainder = chunkText.slice(partialOverlap).replace(/^[ \t]+/, '');
+      if (remainder) {
+        finalChunks[finalChunks.length - 1] = previousChunk + remainder;
+        rebuildFinalTranscript();
+      }
+      return;
+    }
+    const existing = finalTranscript || baseTranscript || '';
+    const stripped = stripChunkOverlap(existing, chunkText);
+    if (!stripped.trim() && stripped !== '\n') {
+      return;
+    }
+    // Rejoin a word split across a session restart: merge only when several
+    // independent signals agree, so normal fast speech never glues together.
+    if (continuesWord && finalChunks.length > 0) {
+      const prevChunk = finalChunks[finalChunks.length - 1];
+      const tailChar = prevChunk.slice(-1);
+      const headChar = stripped[0] || '';
+      const withinRestartWindow = now - lastAutoRestartAt < 4000;
+      if (withinRestartWindow && commitGapMs < 800
+          && /[\p{L}]/u.test(tailChar)
+          && /[\p{L}]/u.test(headChar) && headChar === headChar.toLowerCase()) {
+        vttDebug('MERGE', JSON.stringify(prevChunk), '+', JSON.stringify(stripped));
+        finalChunks[finalChunks.length - 1] = prevChunk + stripped;
+        rebuildFinalTranscript();
+        return;
+      }
+      vttDebug('NO-MERGE', {
+        withinRestartWindow, commitGapMs, tailChar, headChar,
+        prevTail: JSON.stringify(prevChunk.slice(-8)),
+        incoming: JSON.stringify(stripped.slice(0, 12)),
+      });
+    }
+    finalChunks.push(stripped);
     rebuildFinalTranscript();
   };
 
-  // Cycle to the next favorite recognition language — mirrors what the
-  // language selector does, including the mid-session restart dance.
+  // "Switch language" always advances through favorite languages and wraps
+  // around to the first favorite after the last one.
   const switchToNextFavoriteLanguage = () => {
     const favorites = getState().favoriteLanguages || [];
     const current = getState().recognitionLanguage;
-    // A fixed target picked in settings wins over cycling — the command then
-    // always jumps to that concrete language.
-    const configuredTarget = getState().voiceSwitchLanguageTarget;
-    let nextLanguage = null;
-    if (configuredTarget && configuredTarget !== current) {
-      nextLanguage = configuredTarget;
-    } else if (!configuredTarget && favorites.length >= 2) {
-      const currentIndex = favorites.indexOf(current);
-      nextLanguage = favorites[(currentIndex + 1) % favorites.length];
+    if (favorites.length === 0) {
+      return;
     }
-    if (!nextLanguage || nextLanguage === current) {
+    const currentIndex = favorites.indexOf(current);
+    const nextLanguage = favorites[(currentIndex + 1) % favorites.length];
+    if (nextLanguage === current) {
       return;
     }
     setState({recognitionLanguage: nextLanguage});
@@ -2097,7 +2451,7 @@ const resolveCurrentTabId = async () => {
     return null;
   };
 
-  const applyVoiceCommandOperations = (rawFragment) => {
+  const applyVoiceCommandOperations = (rawFragment, {continuesWord = false} = {}) => {
     const lang = (getState().recognitionLanguage || 'en-US').split('-')[0];
     const useBoundary = !NO_WORD_BOUNDARY_LANGS.has(lang);
     const entries = getCommandEntries(lang, useBoundary);
@@ -2131,9 +2485,11 @@ const resolveCurrentTabId = async () => {
       }
     }
 
+    let isFirstAppend = true;
     operations.forEach((operation) => {
       if (operation.type === 'append') {
-        pushTextChunk(processTranscript(operation.text));
+        pushTextChunk(processTranscript(operation.text), {continuesWord: continuesWord && isFirstAppend});
+        isFirstAppend = false;
       } else if (operation.type === 'undo') {
         if (finalChunks.length > 0) {
           finalChunks.pop();
@@ -2149,9 +2505,13 @@ const resolveCurrentTabId = async () => {
       } else if (operation.type === 'switchLanguage') {
         switchToNextFavoriteLanguage();
       } else if (operation.type === 'setTimer') {
-        // Voice: "set timer 15" — clamps into the 2..30s range the settings
-        // slider uses; without a number it just re-enables the auto-send.
-        const patch = {isAutoSendOnSilenceEnabled: true};
+        // Voice: "set timer 8" sets the delay; without a number, reset it to
+        // the default. Both paths enable auto-send and use the same bounds as
+        // the settings slider.
+        const patch = {
+          isAutoSendOnSilenceEnabled: true,
+          autoSendSilenceDelaySec: AUTO_SEND_SILENCE_DEFAULT_SEC,
+        };
         if (operation.number) {
           const parsed = parseInt(operation.number, 10);
           if (Number.isFinite(parsed)) {
@@ -2213,18 +2573,88 @@ const resolveCurrentTabId = async () => {
     return result;
   };
 
+  const commitPendingInterimResults = () => {
+    interimCommitTimer = null;
+    if (!isRecognitionRunning || isPushToTalkActive || !pendingInterimResults.length) {
+      pendingInterimResults = [];
+      return;
+    }
+
+    const pending = pendingInterimResults;
+    pendingInterimResults = [];
+    const commandsEnabled = Boolean(getState().isVoiceCommandsEnabled);
+    pending.forEach(({index, transcript, text}) => {
+      // Remember the exact snapshot before applying it. If SpeechRecognition
+      // later revises this same result slot, only a clearly appended suffix is
+      // accepted; the paused portion remains fixed in the dictated text.
+      committedInterimByResultIndex.set(index, transcript);
+      if (commandsEnabled) {
+        applyVoiceCommandOperations(text);
+      } else {
+        pushTextChunk(processTranscript(text));
+      }
+    });
+
+    interimTranscript = '';
+    applyTranscriptsToInput();
+  };
+
+  const scheduleInterimCommit = () => {
+    clearTimeout(interimCommitTimer);
+    interimCommitTimer = null;
+    if (!isRecognitionRunning || isPushToTalkActive || !pendingInterimResults.length) {
+      return;
+    }
+    interimCommitTimer = setTimeout(commitPendingInterimResults, INTERIM_COMMIT_PAUSE_MS);
+  };
+
   recognition.onresult = (event) => {
     // Pick up manual edits made between speech results
     const currentValue = readInputValue();
     const expectedValue = [baseTranscript, finalTranscript, interimTranscript]
       .filter(Boolean)
       .reduce(joinTranscriptParts, '');
+    // applyTranscriptsToInput capitalizes the first letter while the base is
+    // empty. Compare against that rendered form, otherwise the expected
+    // lowercase interim ("давай") differs from the visible "Давай" and gets
+    // incorrectly rebased as user-entered text.
+    const renderedExpectedValue = !baseTranscript.trim() && expectedValue
+      ? expectedValue.replace(/\p{L}/u, (letter) => letter.toLocaleUpperCase())
+      : expectedValue;
+    const firstUnfinalizedResultIndex = lastFinalResultIndex + 1;
+    const currentTrimmed = currentValue.trim().toLocaleLowerCase();
+    let matchesPendingFinalPrefix = false;
+    if (currentTrimmed && currentTrimmed.length <= 24
+        && !/[\p{P}\p{S}]/u.test(currentTrimmed)
+        && currentTrimmed.split(/\s+/).length <= 3) {
+      for (let i = firstUnfinalizedResultIndex; i < event.results.length; i++) {
+        if (!event.results[i].isFinal) {
+          continue;
+        }
+        const pendingFinal = event.results[i][0].transcript.trim().toLocaleLowerCase();
+        if (pendingFinal.length > currentTrimmed.length && pendingFinal.startsWith(currentTrimmed)) {
+          matchesPendingFinalPrefix = true;
+          break;
+        }
+      }
+    }
     // ProseMirror may normalize a trailing line break (trailingBreak <br>);
     // tolerate that difference — a false-positive rebase would fold the
     // in-flight interim text into baseTranscript and then append it again.
-    const differs = currentValue.replace(/\n+$/, '') !== expectedValue.replace(/\n+$/, '');
-    if (differs && isRecognitionRunning) {
+    const differs = currentValue.replace(/\n+$/, '') !== renderedExpectedValue.replace(/\n+$/, '');
+    if (differs && isRecognitionRunning && !matchesPendingFinalPrefix) {
+      vttDebug('REBASE', {
+        current: JSON.stringify(currentValue),
+        expected: JSON.stringify(expectedValue),
+        base: JSON.stringify(baseTranscript),
+        interim: JSON.stringify(interimTranscript),
+      });
       rebaseTranscriptsFromCurrentInput();
+    } else if (differs && isRecognitionRunning && matchesPendingFinalPrefix) {
+      vttDebug('IGNORE_INTERIM_PREFIX', {
+        current: JSON.stringify(currentValue),
+        expected: JSON.stringify(expectedValue),
+      });
     }
 
     // The recognizer's result list is cumulative and may still contain finals
@@ -2241,23 +2671,57 @@ const resolveCurrentTabId = async () => {
     }
 
     let newInterimTranscript = '';
+    const newPendingInterimResults = [];
     const voiceCommandsEnabled = Boolean(getState().isVoiceCommandsEnabled);
-    const startIndex = Math.max(event.resultIndex, lastFinalResultIndex + 1);
+    const lang = (getState().recognitionLanguage || 'en-US').split('-')[0];
+    const requireWordBoundary = !NO_WORD_BOUNDARY_LANGS.has(lang);
+    // resultIndex marks the first slot changed in this event; earlier slots
+    // after the last final may still be non-final and must remain in the
+    // preview. Rebuild the whole unfinalized tail, not just the changed slot,
+    // or a short pause followed by more speech drops the earlier interim.
+    const startIndex = lastFinalResultIndex + 1;
     for (let i = startIndex; i < event.results.length; ++i) {
-      const rawTranscript = event.results[i][0].transcript.trim();
+      const rawResultText = event.results[i][0].transcript;
+      const rawTranscript = rawResultText.trim();
+      const continuesWord = Boolean(finalTranscript) && !/^\s/.test(rawResultText);
       if (event.results[i].isFinal) {
-        if (voiceCommandsEnabled) {
-          applyVoiceCommandOperations(rawTranscript);
-        } else {
-          pushTextChunk(processTranscript(rawTranscript));
+        const committedInterim = committedInterimByResultIndex.get(i);
+        const finalText = committedInterim === undefined
+          ? rawTranscript
+          : getTextAfterCommittedInterim(committedInterim, rawTranscript, requireWordBoundary);
+        vttDebug('FINAL', JSON.stringify(rawResultText), {
+          continuesWord,
+          sinceRestartMs: Date.now() - lastAutoRestartAt,
+          sinceCommitMs: Date.now() - lastChunkCommitAt,
+          base: JSON.stringify(baseTranscript),
+          committed: JSON.stringify((finalTranscript || '').slice(-20)),
+        });
+        if (committedInterim !== undefined) {
+          committedInterimByResultIndex.delete(i);
+        }
+        if (finalText) {
+          if (voiceCommandsEnabled) {
+            applyVoiceCommandOperations(finalText, {continuesWord});
+          } else {
+            pushTextChunk(processTranscript(finalText), {continuesWord});
+          }
         }
         lastFinalResultIndex = Math.max(lastFinalResultIndex, i);
       } else {
-        newInterimTranscript = joinTranscriptParts(newInterimTranscript, processTranscript(rawTranscript));
+        const committedInterim = committedInterimByResultIndex.get(i);
+        const interimText = committedInterim === undefined
+          ? rawTranscript
+          : getTextAfterCommittedInterim(committedInterim, rawTranscript, requireWordBoundary);
+        if (interimText) {
+          newInterimTranscript = joinTranscriptParts(newInterimTranscript, processTranscript(interimText));
+          newPendingInterimResults.push({index: i, transcript: rawTranscript, text: interimText});
+        }
       }
     }
     interimTranscript = newInterimTranscript;
+    pendingInterimResults = newPendingInterimResults;
     applyTranscriptsToInput();
+    scheduleInterimCommit();
     startSilenceCountdown();
   };
 
@@ -2310,8 +2774,12 @@ const resolveCurrentTabId = async () => {
   };
 
   recognition.onend = () => {
+    vttDebug('SESSION END', {shouldAutoRestart, networkRetryCount});
     isRecognitionRunning = false;
     stopSilenceCountdown();
+    if (shouldAutoRestart) {
+      lastAutoRestartAt = Date.now();
+    }
     if (!shouldAutoRestart) {
       floatingMicButton.style.backgroundImage = MIC_IMG_OFF_URL;
       setState({isListening: false});
@@ -2382,7 +2850,12 @@ const resolveCurrentTabId = async () => {
     }
   });
 
+  const vttDebug = (...args) => console.log('[vtt]', ...args);
+
   recognition.onstart = () => {
+    cancelPendingInterimCommit();
+    committedInterimByResultIndex.clear();
+    lastRecognitionStartAt = Date.now();
     // Do NOT set shouldAutoRestart here — the flag is owned by whoever called
     // start(). A late onstart arriving after a manual stop would otherwise
     // re-arm auto-restart and the mic would resurrect itself.
@@ -2393,8 +2866,12 @@ const resolveCurrentTabId = async () => {
     baseTranscript = inputField ? readInputValue() : '';
     finalTranscript = '';
     finalChunks = [];
-      interimTranscript = '';
+    interimTranscript = '';
     lastFinalResultIndex = -1;
+    vttDebug('SESSION START', {
+      at: new Date().toISOString().slice(11, 23),
+      base: JSON.stringify(baseTranscript),
+    });
     startSilenceCountdown();
     if (pendingLanguageChange) {
       recognition.lang = pendingLanguageChange;
