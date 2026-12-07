@@ -15,7 +15,7 @@ Voice input for AI chats
 Speak instead of typing in ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai and Perplexity. Auto-send on silence, voice commands, phrase replacements, push-to-talk.
 
 **Full description**  
-Voice typing for ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai and Perplexity — speech-to-text dictation right in the chat input field.
+Voice typing for popular AI chats — speech-to-text dictation right in the chat input field.
 
 Turn your voice into text in your favorite AI chats. This speech recognition extension adds a floating microphone panel to the chat interface, so you can talk instead of type — no extra apps, accounts or cloud services, everything runs in your browser.
 
@@ -44,7 +44,7 @@ Your voice data never leaves your device. All processing happens inside the brow
 **What’s New**
 
 **Version 3.1**
-- Added support for Kimi, Qwen, Grok, Z.ai and Perplexity: dictation, voice commands, phrase replacements, language switching and silence auto-send now use site-specific composer adapters.
+- Added support for five new AI chats: dictation, voice commands, phrase replacements, language switching and silence auto-send now use site-specific composer adapters.
 - Added direct Lexical and Tiptap editor integration so multiline text is inserted, replaced and cleared reliably in modern chat composers.
 - Site badges in settings now open the matching chat in a new tab.
 - Kimi defaults to its English interface for non-Chinese browsers; new Qwen-only setting enables the site’s own dark theme.
@@ -69,7 +69,7 @@ Your voice data never leaves your device. All processing happens inside the brow
 Говорите вместо печати в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai и Perplexity. Автоотправка по тишине, голосовые команды, замены фраз, режим рации.
 
 **Full description**  
-Голосовой ввод для ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai и Perplexity — распознавание речи прямо в поле ввода чата.
+Голосовой ввод для популярных AI-чатов — распознавание речи прямо в поле ввода чата.
 
 Превращайте голос в текст в любимых AI-чатах. Расширение добавляет плавающую панель микрофона в интерфейс чата: вы говорите вместо того, чтобы печатать — без лишних приложений, аккаунтов и облачных сервисов, всё работает в браузере.
 
@@ -99,7 +99,7 @@ Your voice data never leaves your device. All processing happens inside the brow
 **Что нового**
 
 **Версия 3.1**
-- Добавлена поддержка Kimi, Qwen, Grok, Z.ai и Perplexity: диктовка, голосовые команды, замены фраз, переключение языка и автоотправка теперь работают через адаптеры конкретных сайтов.
+- Добавлена поддержка пяти новых AI-чатов: диктовка, голосовые команды, замены фраз, переключение языка и автоотправка теперь работают через адаптеры конкретных сайтов.
 - Добавлена прямая интеграция с редакторами Lexical и Tiptap: многострочный текст надёжно вставляется, заменяется и очищается в современных полях ввода.
 - Бейджи сайтов в настройках теперь открывают нужный чат в новой вкладке.
 - Kimi по умолчанию открывается с английским интерфейсом для некитайских браузеров; новая настройка только для Qwen включает тёмную тему самого сайта.
@@ -124,7 +124,7 @@ Dictado por voz para chats IA
 Habla en vez de escribir en ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai y Perplexity. Envío automático tras silencio, comandos de voz, reemplazos de frases, modo walkie-talkie.
 
 **Full description**  
-Escritura por voz para ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai y Perplexity — dictado de voz a texto directamente en el campo del chat.
+Escritura por voz para los chats de IA más populares — dictado de voz a texto directamente en el campo del chat.
 
 Convierte tu voz en texto en tus chats de IA favoritos. Esta extensión de reconocimiento de voz añade un panel flotante de micrófono a la interfaz del chat: habla en lugar de escribir — sin aplicaciones extra, cuentas ni servicios en la nube, todo funciona en tu navegador.
 
@@ -153,7 +153,7 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 **Novedades**
 
 **Versión 3.1**
-- Añadido soporte para Kimi, Qwen, Grok, Z.ai y Perplexity: el dictado, los comandos de voz, los reemplazos, el cambio de idioma y el envío automático usan adaptadores específicos de cada sitio.
+- Añadido soporte para cinco nuevos chats de IA: el dictado, los comandos de voz, los reemplazos, el cambio de idioma y el envío automático usan adaptadores específicos de cada sitio.
 - Añadida integración directa con los editores Lexical y Tiptap para insertar, reemplazar y borrar texto multilínea de forma fiable.
 - Las insignias de sitios en ajustes ahora abren el chat correspondiente en una pestaña nueva.
 - Kimi usa por defecto su interfaz en inglés en navegadores no chinos; nuevo ajuste solo para Qwen activa el tema oscuro del propio sitio.
@@ -178,7 +178,7 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 Говоріть замість друкування в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai та Perplexity. Автовідправка за тишею, голосові команди, заміни фраз, режим рації.
 
 **Full description**  
-Голосове введення для ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai та Perplexity — розпізнавання мовлення прямо в полі вводу чату.
+Голосове введення для популярних AI-чатів — розпізнавання мовлення прямо в полі вводу чату.
 
 Перетворюйте голос на текст у улюблених AI-чатах. Розширення додає плаваючу панель мікрофона в інтерфейс чату: ви говорите замість того, щоб друкувати — без зайвих застосунків, акаунтів та хмарних сервісів, усе працює в браузері.
 
@@ -207,7 +207,7 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 **Що нового**
 
 **Версія 3.1**
-- Додано підтримку Kimi, Qwen, Grok, Z.ai і Perplexity: диктування, голосові команди, заміни фраз, перемикання мови й автовідправка працюють через адаптери конкретних сайтів.
+- Додано підтримку п'яти нових AI-чатів: диктування, голосові команди, заміни фраз, перемикання мови й автовідправка працюють через адаптери конкретних сайтів.
 - Додано пряму інтеграцію з редакторами Lexical і Tiptap: багаторядковий текст надійно вставляється, замінюється й очищається в сучасних полях введення.
 - Бейджі сайтів у налаштуваннях тепер відкривають потрібний чат у новій вкладці.
 - Kimi за замовчуванням відкривається з англійським інтерфейсом для некитайських браузерів; нова настройка лише для Qwen вмикає темну тему самого сайту.
@@ -232,7 +232,7 @@ AI 聊天语音输入
 在 ChatGPT、DeepSeek、Kimi、Qwen、Grok、Z.ai 和 Perplexity 中说话代替打字。静音自动发送、语音命令、短语替换、一键通模式。
 
 **Full description**  
-适用于 ChatGPT、DeepSeek、Kimi、Qwen、Grok、Z.ai 和 Perplexity 的语音输入——在聊天输入框中直接语音转文字。
+适用于主流 AI 聊天的语音输入——在聊天输入框中直接语音转文字。
 
 在您喜爱的 AI 聊天中将语音转换为文字。这款语音识别扩展在聊天界面中添加浮动麦克风面板，让您说话代替打字——无需额外应用、账号或云服务，一切都在浏览器中运行。
 
@@ -261,7 +261,7 @@ AI 聊天语音输入
 **更新内容**
 
 **版本 3.1**
-- 新增对 Kimi、Qwen、Grok、Z.ai 和 Perplexity 的支持：听写、语音命令、短语替换、语言切换和静音自动发送现在都使用站点专用输入适配器。
+- 新增对五个新 AI 聊天服务的支持：听写、语音命令、短语替换、语言切换和静音自动发送现在都使用站点专用输入适配器。
 - 新增 Lexical 和 Tiptap 编辑器直接集成，可在现代聊天输入框中可靠插入、替换和清除多行文本。
 - 设置中的网站徽章现在会在新标签页中打开对应的聊天。
 - Kimi 在非中文浏览器中默认使用英文界面；新增 Qwen 专用设置，可启用网站自身的深色主题。
@@ -286,7 +286,7 @@ AI 채팅 음성 입력
 ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity에서 타이핑 대신 말하세요. 침묵 시 자동 전송, 음성 명령, 구문 대체, 무전기 모드.
 
 **Full description**  
-ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity용 음성 입력 — 채팅 입력란에서 바로 음성을 텍스트로 변환합니다.
+인기 AI 채팅용 음성 입력 — 채팅 입력란에서 바로 음성을 텍스트로 변환합니다.
 
 좋아하는 AI 채팅에서 음성을 텍스트로 변환하세요. 이 음성 인식 확장 프로그램은 채팅 인터페이스에 플로팅 마이크 패널을 추가하여 타이핑 대신 말할 수 있게 해줍니다. 추가 앱, 계정, 클라우드 서비스 없이 모든 것이 브라우저에서 실행됩니다.
 
@@ -315,7 +315,7 @@ ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity용 음성 입력 — 채�
 **업데이트 내용**
 
 **버전 3.1**
-- Kimi, Qwen, Grok, Z.ai, Perplexity 지원을 추가했습니다. 받아쓰기, 음성 명령, 문구 대체, 언어 전환, 무음 자동 전송이 사이트별 작성기 어댑터를 사용합니다.
+- 5개의 새로운 AI 채팅 지원을 추가했습니다. 받아쓰기, 음성 명령, 문구 대체, 언어 전환, 무음 자동 전송이 사이트별 작성기 어댑터를 사용합니다.
 - Lexical 및 Tiptap 편집기 직접 통합을 추가해 여러 줄 텍스트를 안정적으로 삽입, 교체, 삭제할 수 있습니다.
 - 설정의 사이트 배지를 클릭하면 해당 채팅이 새 탭에서 열립니다.
 - Kimi가 중국어가 아닌 브라우저에서는 영어 인터페이스로 기본 설정됩니다. Qwen 전용 새 설정으로 사이트 자체의 다크 테마를 켤 수 있습니다.
@@ -340,7 +340,7 @@ Dictée vocale pour les chats IA
 Parlez au lieu de taper dans ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai et Perplexity. Envoi automatique en cas de silence, commandes vocales, remplacements de phrases, mode talkie-walkie.
 
 **Full description**  
-Saisie vocale pour ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai et Perplexity — dictée vocale directement dans le champ de saisie du chat.
+Saisie vocale pour les chats IA populaires — dictée vocale directement dans le champ de saisie du chat.
 
 Transformez votre voix en texte dans vos chats IA préférés. Cette extension de reconnaissance vocale ajoute un panneau micro flottant à l’interface du chat : parlez au lieu de taper — sans application, compte ni service cloud supplémentaire, tout fonctionne dans votre navigateur.
 
@@ -369,7 +369,7 @@ Vos données vocales ne quittent jamais votre appareil. Tout le traitement s'eff
 **Nouveautés**
 
 **Version 3.1**
-- Ajout de la prise en charge de Kimi, Qwen, Grok, Z.ai et Perplexity : dictée, commandes vocales, remplacements, changement de langue et envoi automatique utilisent des adaptateurs propres à chaque site.
+- Ajout de la prise en charge de cinq nouveaux chats IA : dictée, commandes vocales, remplacements, changement de langue et envoi automatique utilisent des adaptateurs propres à chaque site.
 - Ajout d’une intégration directe aux éditeurs Lexical et Tiptap pour insérer, remplacer et effacer le texte multiligne de façon fiable.
 - Les badges de sites dans les réglages ouvrent désormais le chat correspondant dans un nouvel onglet.
 - Kimi utilise par défaut son interface anglaise pour les navigateurs non chinois ; nouveau réglage réservé à Qwen activant le thème sombre du site lui-même.
@@ -394,7 +394,7 @@ Ditado por voz para chats de IA
 Fale em vez de digitar no ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai e Perplexity. Envio automático em silêncio, comandos de voz, substituições de frases, modo rádio.
 
 **Full description**  
-Digitação por voz para ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai e Perplexity — reconhecimento de fala direto no campo de entrada do chat.
+Digitação por voz para os chats de IA populares — reconhecimento de fala direto no campo de entrada do chat.
 
 Transforme sua voz em texto nos seus chats de IA favoritos. Esta extensão de reconhecimento de fala adiciona um painel flutuante de microfone à interface do chat: fale em vez de digitar — sem aplicativos extras, contas ou serviços de nuvem, tudo funciona no seu navegador.
 
@@ -423,7 +423,7 @@ Seus dados de voz nunca saem do seu dispositivo. Todo o processamento ocorre den
 **Novidades**
 
 **Versão 3.1**
-- Adicionado suporte para Kimi, Qwen, Grok, Z.ai e Perplexity: ditado, comandos de voz, substituições, troca de idioma e envio automático usam adaptadores específicos de cada site.
+- Adicionado suporte para cinco novos chats de IA: ditado, comandos de voz, substituições, troca de idioma e envio automático usam adaptadores específicos de cada site.
 - Adicionada integração direta com os editores Lexical e Tiptap para inserir, substituir e limpar texto multilinha de forma confiável.
 - Os selos de sites nas configurações agora abrem o chat correspondente em uma nova guia.
 - Kimi usa por padrão sua interface em inglês em navegadores não chineses; nova configuração exclusiva do Qwen ativa o tema escuro do próprio site.
@@ -448,7 +448,7 @@ AI चैट के लिए वॉइस इनपुट
 ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai और Perplexity में टाइपिंग के बजाय बोलें। शांति पर ऑटो-सेंड, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, वॉकी-टॉकी मोड।
 
 **Full description**  
-ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai और Perplexity के लिए वॉइस टाइपिंग — चैट इनपुट में सीधे स्पीच-टू-टेक्स्ट डिक्टेशन।
+लोकप्रिय AI चैट के लिए वॉइस टाइपिंग — चैट इनपुट में सीधे स्पीच-टू-टेक्स्ट डिक्टेशन।
 
 अपने पसंदीदा AI चैट में अपनी आवाज़ को टेक्स्ट में बदलें। यह स्पीच रिकग्निशन एक्सटेंशन चैट इंटरफ़ेस में फ्लोटिंग माइक पैनल जोड़ता है: टाइप करने के बजाय बोलें — कोई अतिरिक्त ऐप, अकाउंट या क्लाउड सेवा नहीं, सब कुछ आपके ब्राउज़र में चलता है।
 
@@ -477,7 +477,7 @@ ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai और Perplexity के लिए व
 **नया क्या है**
 
 **संस्करण 3.1**
-- Kimi, Qwen, Grok, Z.ai और Perplexity के लिए समर्थन जोड़ा गया: डिक्टेशन, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, भाषा स्विचिंग और ऑटो-सेंड अब साइट-विशिष्ट कंपोज़र एडाप्टर इस्तेमाल करते हैं।
+- पांच नई AI चैट के लिए समर्थन जोड़ा गया: डिक्टेशन, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, भाषा स्विचिंग और ऑटो-सेंड अब साइट-विशिष्ट कंपोज़र एडाप्टर इस्तेमाल करते हैं।
 - Lexical और Tiptap एडिटर के लिए सीधा एकीकरण जोड़ा गया, जिससे मल्टीलाइन टेक्स्ट भरना, बदलना और साफ़ करना भरोसेमंद है।
 - सेटिंग्स में साइट बैज अब संबंधित चैट को नए टैब में खोलते हैं।
 - Kimi अब गैर-चीनी ब्राउज़र के लिए अंग्रेज़ी इंटरफ़ेस में खुलता है; केवल Qwen के लिए नई सेटिंग साइट की अपनी डार्क थीम चालू करती है।
