@@ -119,6 +119,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       'https://chatgpt.com/',
       'https://chat.deepseek.com/',
       'https://www.kimi.com/',
+      'https://www.kimi.ai/',
       'https://chat.qwen.ai/',
       'https://grok.com/',
       'https://chat.z.ai/',

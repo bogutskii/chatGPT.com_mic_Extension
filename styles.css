@@ -2191,3 +2191,17 @@ a.onboarding-button {
 [data-vtt-theme="dark"] .voice-commands-guide-beta a {
     color: #fbbf24;
 }
+
+/* Countdown fallback position (no send button detected) — amber tint as a
+   subtle hint that auto-send may not fire. */
+.silence-send-timer.no-send-button .silence-send-timer-progress {
+    background: conic-gradient(
+        from -90deg,
+        #f59e0b calc(var(--silence-progress, 1) * 1turn),
+        rgba(245, 158, 11, 0.22) 0
+    );
+}
+
+.silence-send-timer.no-send-button .silence-send-timer-value {
+    color: #b45309;
+}

@@ -33,7 +33,7 @@ const LISTING = {
       'Support for multiple recognition languages',
     ],
     intro: 'Voice typing for popular AI chats — speech-to-text dictation right in the chat input field.',
-    body: 'Turn your voice into text in your favorite AI chats. This speech recognition extension adds a floating microphone panel to the chat interface, so you can talk instead of type — no extra apps, accounts or cloud services, everything runs in your browser.\n\nDictation is up to three times faster than typing. It is perfect for writing long prompts hands-free — while walking, cooking or resting your hands — and for accessibility: dyslexia, RSI, arthritis or motor difficulties.\n\nVoice commands control everything without touching the mouse: say "send", "clear", "undo" or "new paragraph", switch the recognition language, or set the silence auto-send timer — the message is sent automatically when you stop speaking. Custom phrase replacements fix the words the recognizer gets wrong, automatically and in any language.\n\nSupports about 30 dictation languages — English, Russian, Spanish, French, German, Portuguese, Hindi, Korean, Chinese, Ukrainian and more — with instant switching between favorite languages mid-dictation.',
+    body: 'Turn your voice into text in your favorite AI chats. This speech recognition extension adds a floating microphone panel to the chat interface, so you can talk instead of type — no extra apps, accounts or cloud services, everything runs in your browser.\n\nDictation is up to three times faster than typing. It is perfect for writing long prompts hands-free — while walking, cooking or resting your hands — and for accessibility: dyslexia, RSI, arthritis or motor difficulties.\n\nVoice commands control everything without touching the mouse: say "send", "clear", "undo" or "new paragraph", switch the recognition language, or set the silence auto-send timer — the message is sent automatically when you stop speaking. Custom phrase replacements fix the words the recognizer gets wrong, automatically and in any language.\n\nSupports about 30 dictation languages with instant switching between favorite languages mid-dictation.',
     privacy: 'Your voice data never leaves your device. All processing happens inside the browser using the built-in Web Speech API.',
     whatsNew: 'What’s New',
     versionLabel: (v) => `Version ${v}`,
@@ -59,7 +59,7 @@ const LISTING = {
       'Popup в тулбаре: центрирование элементов, открытие настроек',
     ],
     intro: 'Голосовой ввод для популярных AI-чатов — распознавание речи прямо в поле ввода чата.',
-    body: 'Превращайте голос в текст в любимых AI-чатах. Расширение добавляет плавающую панель микрофона в интерфейс чата: вы говорите вместо того, чтобы печатать — без лишних приложений, аккаунтов и облачных сервисов, всё работает в браузере.\n\nНабор голосом до трёх раз быстрее печати. Диктовка удобна для длинных запросов без рук — на прогулке, на кухне или когда хочется разгрузить кисти, — а также для доступности: дислексия, туннельный синдром, артрит или ограничения подвижности.\n\nГолосовые команды управляют всем без кликов мыши: скажите «отправить», «очистить», «отменить» или «новый абзац», переключите язык распознавания или установите таймер автоотправки — сообщение отправится само, когда вы замолчите. Автозамены фраз исправляют слова, которые распознаватель пишет с ошибками, — автоматически и на любом языке.\n\nОколо 30 языков диктовки — русский, английский, испанский, французский, немецкий, португальский, хинди, корейский, китайский, украинский и другие — с мгновенным переключением между избранными прямо во время диктовки.',
+    body: 'Превращайте голос в текст в любимых AI-чатах. Расширение добавляет плавающую панель микрофона в интерфейс чата: вы говорите вместо того, чтобы печатать — без лишних приложений, аккаунтов и облачных сервисов, всё работает в браузере.\n\nНабор голосом до трёх раз быстрее печати. Диктовка удобна для длинных запросов без рук — на прогулке, на кухне или когда хочется разгрузить кисти, — а также для доступности: дислексия, туннельный синдром, артрит или ограничения подвижности.\n\nГолосовые команды управляют всем без кликов мыши: скажите «отправить», «очистить», «отменить» или «новый абзац», переключите язык распознавания или установите таймер автоотправки — сообщение отправится само, когда вы замолчите. Автозамены фраз исправляют слова, которые распознаватель пишет с ошибками, — автоматически и на любом языке.\n\nОколо 30 языков диктовки с мгновенным переключением между избранными прямо во время диктовки.',
     privacy: 'Ваши голосовые данные не покидают устройство. Вся обработка происходит в браузере через встроенный Web Speech API.',
     whatsNew: 'Что нового',
     versionLabel: (v) => `Версия ${v}`,
@@ -84,7 +84,7 @@ const LISTING = {
       'Soporte para múltiples idiomas de reconocimiento',
     ],
     intro: 'Escritura por voz para los chats de IA más populares — dictado de voz a texto directamente en el campo del chat.',
-    body: 'Convierte tu voz en texto en tus chats de IA favoritos. Esta extensión de reconocimiento de voz añade un panel flotante de micrófono a la interfaz del chat: habla en lugar de escribir — sin aplicaciones extra, cuentas ni servicios en la nube, todo funciona en tu navegador.\n\nDictar es hasta tres veces más rápido que escribir. Perfecto para redactar prompts largos con manos libres — caminando, cocinando o descansando las manos — y para accesibilidad: dislexia, túnel carpiano, artritis o dificultades motoras.\n\nLos comandos de voz lo controlan todo sin tocar el ratón: di «enviar», «borrar», «deshacer» o «nuevo párrafo», cambia el idioma de reconocimiento o ajusta el temporizador de envío automático — el mensaje se envía solo cuando dejas de hablar. Los reemplazos de frases corrigen automáticamente las palabras que el reconocedor escribe mal, en cualquier idioma.\n\nUnos 30 idiomas de dictado — español, inglés, ruso, francés, alemán, portugués, hindi, coreano, chino, ucraniano y más — con cambio instantáneo entre idiomas favoritos durante el dictado.',
+    body: 'Convierte tu voz en texto en tus chats de IA favoritos. Esta extensión de reconocimiento de voz añade un panel flotante de micrófono a la interfaz del chat: habla en lugar de escribir — sin aplicaciones extra, cuentas ni servicios en la nube, todo funciona en tu navegador.\n\nDictar es hasta tres veces más rápido que escribir. Perfecto para redactar prompts largos con manos libres — caminando, cocinando o descansando las manos — y para accesibilidad: dislexia, túnel carpiano, artritis o dificultades motoras.\n\nLos comandos de voz lo controlan todo sin tocar el ratón: di «enviar», «borrar», «deshacer» o «nuevo párrafo», cambia el idioma de reconocimiento o ajusta el temporizador de envío automático — el mensaje se envía solo cuando dejas de hablar. Los reemplazos de frases corrigen automáticamente las palabras que el reconocedor escribe mal, en cualquier idioma.\n\nUnos 30 idiomas de dictado con cambio instantáneo entre idiomas favoritos durante el dictado.',
     privacy: 'Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza dentro del navegador mediante la API Web Speech integrada.',
     whatsNew: 'Novedades',
     versionLabel: (v) => `Versión ${v}`,
@@ -109,7 +109,7 @@ const LISTING = {
       'Підтримка багатьох мов розпізнавання',
     ],
     intro: 'Голосове введення для популярних AI-чатів — розпізнавання мовлення прямо в полі вводу чату.',
-    body: 'Перетворюйте голос на текст у улюблених AI-чатах. Розширення додає плаваючу панель мікрофона в інтерфейс чату: ви говорите замість того, щоб друкувати — без зайвих застосунків, акаунтів та хмарних сервісів, усе працює в браузері.\n\nДиктування до трьох разів швидше за друкування. Зручно для довгих запитів без рук — на прогулянці, на кухні або щоб розвантажити кисті, — а також для доступності: дислексія, тунельний синдром, артрит чи обмеження рухливості.\n\nГолосові команди керують усім без кліків миші: скажіть «надіслати», «очистити», «скасувати» або «новий абзац», перемкніть мову розпізнавання або встановіть таймер автонадсилання — повідомлення надійде саме, коли ви замовкнете. Автозаміни фраз виправляють слова, які розпізнавач пише з помилками, — автоматично та будь-якою мовою.\n\nБлизько 30 мов диктування — українська, англійська, російська, іспанська, французька, німецька, португальська, гінді, корейська, китайська та інші — з миттєвим перемиканням між обраними під час диктування.',
+    body: 'Перетворюйте голос на текст у улюблених AI-чатах. Розширення додає плаваючу панель мікрофона в інтерфейс чату: ви говорите замість того, щоб друкувати — без зайвих застосунків, акаунтів та хмарних сервісів, усе працює в браузері.\n\nДиктування до трьох разів швидше за друкування. Зручно для довгих запитів без рук — на прогулянці, на кухні або щоб розвантажити кисті, — а також для доступності: дислексія, тунельний синдром, артрит чи обмеження рухливості.\n\nГолосові команди керують усім без кліків миші: скажіть «надіслати», «очистити», «скасувати» або «новий абзац», перемкніть мову розпізнавання або встановіть таймер автонадсилання — повідомлення надійде саме, коли ви замовкнете. Автозаміни фраз виправляють слова, які розпізнавач пише з помилками, — автоматично та будь-якою мовою.\n\nБлизько 30 мов диктування з миттєвим перемиканням між обраними під час диктування.',
     privacy: 'Ваші голосові дані не залишають пристрій. Уся обробка відбувається в браузері через вбудований Web Speech API.',
     whatsNew: 'Що нового',
     versionLabel: (v) => `Версія ${v}`,
@@ -184,7 +184,7 @@ const LISTING = {
       'Prise en charge de plusieurs langues de reconnaissance',
     ],
     intro: 'Saisie vocale pour les chats IA populaires — dictée vocale directement dans le champ de saisie du chat.',
-    body: 'Transformez votre voix en texte dans vos chats IA préférés. Cette extension de reconnaissance vocale ajoute un panneau micro flottant à l’interface du chat : parlez au lieu de taper — sans application, compte ni service cloud supplémentaire, tout fonctionne dans votre navigateur.\n\nLa dictée est jusqu’à trois fois plus rapide que la frappe. Idéale pour rédiger de longs prompts mains libres — en marchant, en cuisinant ou en reposant vos mains — et pour l’accessibilité : dyslexie, canal carpien, arthrite ou difficultés motrices.\n\nLes commandes vocales contrôlent tout sans toucher la souris : dites « envoyer », « effacer », « annuler » ou « nouveau paragraphe », changez la langue de reconnaissance ou réglez le minuteur d’envoi automatique — le message part tout seul quand vous vous taisez. Les remplacements de phrases corrigent automatiquement les mots mal reconnus, dans n’importe quelle langue.\n\nEnviron 30 langues de dictée — français, anglais, russe, espagnol, allemand, portugais, hindi, coréen, chinois, ukrainien et plus — avec bascule instantanée entre langues favorites pendant la dictée.',
+    body: 'Transformez votre voix en texte dans vos chats IA préférés. Cette extension de reconnaissance vocale ajoute un panneau micro flottant à l’interface du chat : parlez au lieu de taper — sans application, compte ni service cloud supplémentaire, tout fonctionne dans votre navigateur.\n\nLa dictée est jusqu’à trois fois plus rapide que la frappe. Idéale pour rédiger de longs prompts mains libres — en marchant, en cuisinant ou en reposant vos mains — et pour l’accessibilité : dyslexie, canal carpien, arthrite ou difficultés motrices.\n\nLes commandes vocales contrôlent tout sans toucher la souris : dites « envoyer », « effacer », « annuler » ou « nouveau paragraphe », changez la langue de reconnaissance ou réglez le minuteur d’envoi automatique — le message part tout seul quand vous vous taisez. Les remplacements de phrases corrigent automatiquement les mots mal reconnus, dans n’importe quelle langue.\n\nEnviron 30 langues de dictée avec bascule instantanée entre langues favorites pendant la dictée.',
     privacy: "Vos données vocales ne quittent jamais votre appareil. Tout le traitement s'effectue dans le navigateur via l'API Web Speech intégrée.",
     whatsNew: 'Nouveautés',
     versionLabel: (v) => `Version ${v}`,
@@ -234,7 +234,7 @@ const LISTING = {
       'कई रिकग्निशन भाषाओं का समर्थन',
     ],
     intro: 'लोकप्रिय AI चैट के लिए वॉइस टाइपिंग — चैट इनपुट में सीधे स्पीच-टू-टेक्स्ट डिक्टेशन।',
-    body: 'अपने पसंदीदा AI चैट में अपनी आवाज़ को टेक्स्ट में बदलें। यह स्पीच रिकग्निशन एक्सटेंशन चैट इंटरफ़ेस में फ्लोटिंग माइक पैनल जोड़ता है: टाइप करने के बजाय बोलें — कोई अतिरिक्त ऐप, अकाउंट या क्लाउड सेवा नहीं, सब कुछ आपके ब्राउज़र में चलता है।\n\nडिक्टेशन टाइपिंग से तीन गुना तक तेज़ है। लंबे प्रॉम्प्ट हाथ खाली रखकर लिखने के लिए बेहतरीन — चलते हुए, खाना बनाते हुए या हाथों को आराम देते हुए — और एक्सेसिबिलिटी के लिए भी: डिस्लेक्सिया, RSI, गठिया या मोटर कठिनाइयाँ।\n\nवॉइस कमांड से माउस छुए बिना सब कुछ नियंत्रित करें: “भेजें”, “साफ़ करें”, “पूर्ववत करें” या “नया पैराग्राफ” कहें, रिकग्निशन भाषा बदलें या ऑटो-सेंड टाइमर सेट करें — बोलना बंद करते ही संदेश अपने आप भेजा जाता है। कस्टम फ्रेज़ रिप्लेसमेंट उन शब्दों को अपने आप ठीक करती हैं जो रिकग्नाइज़र से गलत लिखे जाते हैं — किसी भी भाषा में।\n\nलगभग 30 डिक्टेशन भाषाएँ — हिंदी, अंग्रेज़ी, रूसी, स्पेनिश, फ्रेंच, जर्मन, पुर्तगाली, कोरियाई, चीनी, यूक्रेनी और अधिक — डिक्टेशन के बीच में पसंदीदा भाषाओं के तुरंत स्विचिंग के साथ।',
+    body: 'अपने पसंदीदा AI चैट में अपनी आवाज़ को टेक्स्ट में बदलें। यह स्पीच रिकग्निशन एक्सटेंशन चैट इंटरफ़ेस में फ्लोटिंग माइक पैनल जोड़ता है: टाइप करने के बजाय बोलें — कोई अतिरिक्त ऐप, अकाउंट या क्लाउड सेवा नहीं, सब कुछ आपके ब्राउज़र में चलता है।\n\nडिक्टेशन टाइपिंग से तीन गुना तक तेज़ है। लंबे प्रॉम्प्ट हाथ खाली रखकर लिखने के लिए बेहतरीन — चलते हुए, खाना बनाते हुए या हाथों को आराम देते हुए — और एक्सेसिबिलिटी के लिए भी: डिस्लेक्सिया, RSI, गठिया या मोटर कठिनाइयाँ।\n\nवॉइस कमांड से माउस छुए बिना सब कुछ नियंत्रित करें: “भेजें”, “साफ़ करें”, “पूर्ववत करें” या “नया पैराग्राफ” कहें, रिकग्निशन भाषा बदलें या ऑटो-सेंड टाइमर सेट करें — बोलना बंद करते ही संदेश अपने आप भेजा जाता है। कस्टम फ्रेज़ रिप्लेसमेंट उन शब्दों को अपने आप ठीक करती हैं जो रिकग्नाइज़र से गलत लिखे जाते हैं — किसी भी भाषा में।\n\nलगभग 30 डिक्टेशन भाषाएँ, जिनमें डिक्टेशन के दौरान पसंदीदा भाषाओं पर तुरंत स्विच किया जा सकता है।',
     privacy: 'आपकी आवाज़ का डेटा कभी भी आपके डिवाइस को नहीं छोड़ता। सारी प्रोसेसिंग बिल्ट-इन Web Speech API के माध्यम से ब्राउज़र के अंदर होती है।',
     whatsNew: 'नया क्या है',
     versionLabel: (v) => `संस्करण ${v}`,
@@ -249,11 +249,14 @@ const out = [
   'Paste these into the Chrome Web Store Dashboard under the **Store listing** tab for each locale.',
 ];
 
-for (const [locale, l] of Object.entries(LISTING)) {
+// The store console uses 7 languages — pt and zh stay in the extension
+// itself but are not part of the web store listing.
+const LISTING_LOCALES = Object.keys(LISTING).filter((l) => !["pt", "zh"].includes(l));
+
+for (const locale of LISTING_LOCALES) {
+  const l = LISTING[locale];
   out.push('', '---', '', `## ${l.name} (${locale})`, '');
-  out.push('**Title**  ', l.title, '');
-  out.push('**Short description**  ', l.short, '');
-  out.push('**Full description**  ');
+  out.push(l.title, '');
   out.push(l.intro, '', l.body, '');
   out.push(l.featuresHeader);
   l.features.forEach((f) => out.push(`- ${f}`));
@@ -283,4 +286,4 @@ out.push(
 );
 
 writeFileSync(join(ROOT, 'STORE_LISTING.md'), out.join('\n'));
-console.log(`STORE_LISTING.md generated for ${Object.keys(LISTING).length} locales, versions: ${VERSIONS.join(', ')}`);
+console.log(`STORE_LISTING.md generated for ${LISTING_LOCALES.length} locales, versions: ${VERSIONS.join(', ')}`);

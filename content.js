@@ -123,7 +123,7 @@ const SITE_PROFILES = [
     label: 'ChatGPT',
     domains: ['chatgpt.com'],
     inputs: ['#prompt-textarea', '[data-composer-markdown]', '#mobile-composer-prompt'],
-    sends: ['[data-testid="send-button"]', '[data-composer-submit]', 'div[role="button"][aria-label="Send"]'],
+    sends: ['button[type="submit"]', '[data-testid="send-button"]', '[data-composer-submit]', 'div[role="button"][aria-label="Send"]'],
   },
   {
     id: 'deepseek',
@@ -145,6 +145,7 @@ const SITE_PROFILES = [
       'div.send-button-container:not(.disabled):not(.stop) .send-button',
       'div.send-button-container:not(.disabled) .send-button',
       'div.send-button-container:not(.disabled):not(.stop)',
+      'button[type="submit"]',
       'button[aria-label="Send"]',
     ],
   },
@@ -171,6 +172,7 @@ const SITE_PROFILES = [
     ],
     sends: [
       'button[data-testid="chat-submit"]',
+      'button[type="submit"]',
       'button[aria-label="Submit"]',
       'button[aria-label="Send message"]',
     ],
@@ -472,6 +474,11 @@ const resetTranscriptState = () => {
 };
 
 const rebaseTranscriptsFromCurrentInput = () => {
+  // The captured base already includes the interim preview text — a pending
+  // commit firing after the rebase would append those words a second time.
+  // Committed-slot snapshots stay: they correctly gate future revisions of
+  // the same recognition results, and their text is part of the new base.
+  cancelPendingInterimCommit();
   baseTranscript = readInputValue();
   finalTranscript = '';
   finalChunks = [];
@@ -668,6 +675,51 @@ const resolveCurrentTabId = async () => {
     && button.getAttribute('aria-disabled') !== 'true'
     && !button.closest('.mainMenu-container, .floating-button-container, .modal, .modal-overlay, .onboarding-tooltip, .silence-send-timer');
 
+  // Locale-independent fallback: aria-label based selectors miss whenever the
+  // site UI is not English, so as a last resort we look inside the composer's
+  // own form/container for a submit button or the rightmost icon button.
+  const SEND_WORD_RE = /send|submit|отправ|enviar|envoyer|senden|invia|보내|전송|发送|發送|送信|भेज/i;
+
+  const findComposerSendButton = () => {
+    const input = getInputField();
+    if (!input) {
+      return null;
+    }
+    const scope = input.closest('form')
+      || input.parentElement?.parentElement?.parentElement
+      || null;
+    if (!scope) {
+      return null;
+    }
+    const buttons = [...scope.querySelectorAll('button, [role="button"]')]
+      .filter(isUsableSendButton)
+      .filter((b) => !b.closest('.mainMenu-container, .floating-button-container'));
+    if (!buttons.length) {
+      return null;
+    }
+    const submit = buttons.find((b) => (b.type || '').toLowerCase() === 'submit');
+    if (submit) {
+      return submit;
+    }
+    const labeled = buttons.find((b) =>
+      SEND_WORD_RE.test(b.getAttribute('aria-label') || '') || SEND_WORD_RE.test(b.title || ''));
+    if (labeled) {
+      return labeled;
+    }
+    // Rightmost button roughly level with the input — chat composers place
+    // the send control at the trailing edge of the input row.
+    const inputRect = input.getBoundingClientRect();
+    const row = buttons.filter((b) => {
+      const r = b.getBoundingClientRect();
+      return r.top < inputRect.bottom + 40 && r.bottom > inputRect.top - 40;
+    });
+    if (!row.length) {
+      return null;
+    }
+    row.sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right);
+    return row[0];
+  };
+
   const getSendButton = () => {
     if (cachedSendButton && document.contains(cachedSendButton)) {
       return cachedSendButton;
@@ -675,7 +727,7 @@ const resolveCurrentTabId = async () => {
     cachedSendButton = findVisibleMatch(
       [...ACTIVE_SITE_PROFILE.sends, ...COMMON_SEND_SELECTORS],
       isUsableSendButton
-    );
+    ) || findComposerSendButton();
     if (!cachedSendButton && SITE_ID === 'deepseek') {
       // DeepSeek: the send button is a div.ds-icon-button whose hashed class
       // and aria attributes change between releases. Find button-like
@@ -722,21 +774,32 @@ const resolveCurrentTabId = async () => {
       return;
     }
 
-    const sendButton = getSendButton();
-    if (!sendButton) {
-      removeSilenceTimerIndicator();
+    // Nothing to send — never show the countdown over an empty composer,
+    // active or paused. Covers the moments right after a successful send,
+    // before the 1s interval tick would get around to cleaning up.
+    if (!readInputValue().trim()) {
+      hideSilenceTimerIndicator();
       return;
     }
 
+    // The countdown must stay visible even when the send button is not
+    // detected — otherwise the user hears the warning beeps but sees
+    // nothing. Fall back to anchoring next to the floating mic button.
+    const sendButton = getSendButton();
     ensureSilenceTimerIndicator();
 
-    // Position the timer next to the send button. We use a single
-    // getBoundingClientRect call and apply via transform (GPU-friendly) so
-    // the countdown does not trigger layout reflow every second.
-    const rect = sendButton.getBoundingClientRect();
-    const targetX = Math.round(rect.left - 78);
-    const targetY = Math.round(rect.top + (rect.height - 30) / 2);
+    // Position the timer next to the send button (or the mic button as a
+    // fallback). We use a single getBoundingClientRect call and apply via
+    // transform (GPU-friendly) so the countdown does not trigger layout
+    // reflow every second.
+    const anchor = sendButton || floatingMicButton;
+    const rect = anchor.getBoundingClientRect();
+    // Clamp into the viewport: rect.left - 78 goes negative when the anchor
+    // sits near the left edge (user-dragged mic, narrow layouts).
+    const targetX = Math.max(4, Math.min(Math.round(rect.left - 78), window.innerWidth - 34));
+    const targetY = Math.max(4, Math.min(Math.round(rect.top + (rect.height - 30) / 2), window.innerHeight - 34));
     silenceTimerIndicator.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+    silenceTimerIndicator.classList.toggle('no-send-button', !sendButton);
 
     if (isTimerPaused) {
       silenceTimerIndicator.classList.add('paused');
@@ -768,6 +831,7 @@ const resolveCurrentTabId = async () => {
     }
     silenceDeadlineTimestamp = null;
     isTimerPaused = false;
+    pausedRemainingMs = null;
     lastCountdownBeepSec = null;
     hideSilenceTimerIndicator();
   };
@@ -803,8 +867,13 @@ const resolveCurrentTabId = async () => {
     setState({isListening: false});
   };
 
+  let pausedRemainingMs = null;
+
   const pauseSilenceCountdown = () => {
     isTimerPaused = true;
+    pausedRemainingMs = silenceDeadlineTimestamp
+      ? Math.max(0, silenceDeadlineTimestamp - Date.now())
+      : null;
     silenceDeadlineTimestamp = null;
     renderSilenceTimer();
   };
@@ -813,13 +882,23 @@ const resolveCurrentTabId = async () => {
     if (!isRecognitionRunning || !isAutoSendOnSilenceEnabled()) {
       return;
     }
+    if (!readInputValue().trim()) {
+      // Nothing left to send — stay paused silently instead of counting
+      // down to an empty send.
+      stopSilenceCountdown();
+      return;
+    }
     isTimerPaused = false;
     const delaySec = getNormalizedAutoSendSilenceDelaySec();
-    silenceDeadlineTimestamp = Date.now() + delaySec * 1000;
+    const remaining = pausedRemainingMs ?? delaySec * 1000;
+    pausedRemainingMs = null;
+    silenceDeadlineTimestamp = Date.now() + Math.min(remaining, delaySec * 1000);
     renderSilenceTimer();
   };
 
   let isAutoSending = false;
+  let sendDisabledRetryCount = 0;
+  let autoSendFailCount = 0;
   let autoSendAudioCtx = null;
 
   // Reuse one AudioContext — creating it per send leaks contexts and can
@@ -885,17 +964,26 @@ const resolveCurrentTabId = async () => {
     }
 
     const sendButton = getSendButton();
-    if (!sendButton) {
-      stopSilenceCountdown();
-      return;
+    if (sendButton) {
+      const isSendDisabled = sendButton.disabled || sendButton.getAttribute('aria-disabled') === 'true';
+      if (isSendDisabled) {
+        // Sites sometimes enable the button a beat after the text lands —
+        // retry briefly instead of dropping the user's countdown. Give up
+        // only after ~2s of a consistently disabled button.
+        sendDisabledRetryCount = (sendDisabledRetryCount || 0) + 1;
+        if (sendDisabledRetryCount <= 4) {
+          silenceDeadlineTimestamp = Date.now() + 500;
+          return;
+        }
+        sendDisabledRetryCount = 0;
+        stopSilenceCountdown();
+        return;
+      }
     }
+    sendDisabledRetryCount = 0;
 
-    const isSendDisabled = sendButton.disabled || sendButton.getAttribute('aria-disabled') === 'true';
-    if (isSendDisabled) {
-      stopSilenceCountdown();
-      return;
-    }
-
+    // Even with no detected button every supported composer submits on
+    // Enter — executeSend falls back to it when there is nothing to click.
     executeSend(input, sendButton);
   };
 
@@ -913,26 +1001,50 @@ const resolveCurrentTabId = async () => {
       playAutoSendBeep();
     }
 
-    triggerSendClick(sendButton);
+    // Snapshot the text being sent — BEFORE the click: a composer that
+    // clears synchronously would otherwise leave an empty snapshot, killing
+    // the Enter fallback and corrupting the sent/unsent verdict. The
+    // verification below runs 100-400ms later — with continuous dictation
+    // the user is often already speaking the NEXT message by then, and naive
+    // checks can't tell leftover-unsent text apart from fresh speech: Enter
+    // would fire the half-dictated next message prematurely, and
+    // clearRecognizedText would wipe it entirely.
+    const sentSnapshot = readInputValue().trim();
+
+    if (sendButton) {
+      triggerSendClick(sendButton);
+    }
 
     // Some composers (DeepSeek) bind sending to pointer events or Enter —
     // if the click didn't clear the field, press Enter as a fallback, then
     // only wipe transcripts when the site actually consumed the text.
+    // Clicked buttons clear the composer asynchronously — give the site a
+    // bit longer before judging, otherwise Enter fires into an already-sent
+    // composer and can send a duplicate. The Enter-primary path (no button)
+    // needs no such wait.
+    const enterFallbackDelay = sendButton ? 260 : 120;
     setTimeout(() => {
-      if (readInputValue().trim()) {
-        dispatchEnterToInput(input);
+      // Enter fallback only when the field is completely unchanged — same
+      // text, nothing consumed, nothing new. Fresh speech means the user is
+      // already mid-next-message: Enter here would send it half-finished.
+      if (readInputValue().trim() && readInputValue().trim() === sentSnapshot) {
+        dispatchEnterToInput(getInputField() || input);
       }
       setTimeout(() => {
-        const sent = !readInputValue().trim();
-        if (sent) {
-          clearRecognizedText();
-        } else {
-          // Nothing was sent — keep the user's text and continue dictating
-          // from it instead of silently erasing their message.
-          rebaseTranscriptsFromCurrentInput();
-        }
+        // The send consumed the text when the field no longer holds the
+        // snapshot. Fresh post-send speech never starts with it (the site
+        // cleared the composer), while a failed send keeps it as a prefix.
+        const nowText = readInputValue().trim();
+        const unsent = Boolean(nowText) && Boolean(sentSnapshot) && nowText.startsWith(sentSnapshot);
+        // In both outcomes rebase is the correct end state: whatever the
+        // composer holds now — leftover text or fresh post-send speech —
+        // becomes the new base, while accumulated transcript chunks reset.
+        // clearRecognizedText would destroy speech that arrived after the
+        // send; rebase preserves it.
+        rebaseTranscriptsFromCurrentInput();
         // When the send went through the button click, the click listener
         // already manages the mic; an Enter-only send needs an explicit stop.
+        const sent = !unsent;
         const sessionActive = isRecognitionRunning || shouldAutoRestart;
         const keepMicOn = sessionActive && Boolean(getState().keepMicOnAfterAutoSend);
         if (sent && sessionActive && !keepMicOn) {
@@ -940,11 +1052,19 @@ const resolveCurrentTabId = async () => {
           floatingMicButton.style.backgroundImage = MIC_IMG_OFF_URL;
         }
         isAutoSending = false;
-        if (isRecognitionRunning && keepMicOn) {
+        // Cap consecutive failures: without it a broken composer would be
+        // retried every delay cycle forever — endless beeps and Enter
+        // dispatches while the user is away. Fresh speech resets the count
+        // (see pushTextChunk), as does any successful send.
+        autoSendFailCount = sent ? 0 : autoSendFailCount + 1;
+        if (isRecognitionRunning && autoSendFailCount < 3 && (keepMicOn || readInputValue().trim())) {
+          // keepMicOn: countdown for the next message. Unsent text: the send
+          // failed but dictation continues — the countdown must not die with
+          // text still sitting in the composer.
           startSilenceCountdown();
         }
       }, 120);
-    }, 120);
+    }, enterFallbackDelay);
   };
 
   let lastSilenceCountdownRender = 0;
@@ -1469,6 +1589,10 @@ const resolveCurrentTabId = async () => {
 
     sendButton.setAttribute(SEND_BOUND_ATTR, 'true');
     sendButton.addEventListener('click', () => {
+      // Our own programmatic click during auto-send: executeSend's
+      // completion block owns transcripts and the mic lifecycle — acting
+      // here too would stop the mic even when the send ends up failing.
+      if (isAutoSending) return;
       // Keep microphone on after auto-send if the option is enabled.
       // shouldAutoRestart also counts as "on": between onend and the deferred
       // restart isRecognitionRunning is false while a restart timer is armed —
@@ -2350,6 +2474,9 @@ const resolveCurrentTabId = async () => {
     if (!chunkText) {
       return;
     }
+    // Fresh speech means the user is actively dictating — reset the
+    // auto-send failure cap so retries resume for the new content.
+    autoSendFailCount = 0;
     const now = Date.now();
     const commitGapMs = now - lastChunkCommitAt;
     lastChunkCommitAt = now;
@@ -2544,10 +2671,11 @@ const resolveCurrentTabId = async () => {
           interimTranscript = '';
           applyTranscriptsToInput();
           const sendButton = getSendButton();
-          const sendDisabled = !sendButton || sendButton.disabled
-            || sendButton.getAttribute('aria-disabled') === 'true';
+          const sendDisabled = sendButton && (sendButton.disabled
+            || sendButton.getAttribute('aria-disabled') === 'true');
           // Only send when there is something to send — an accidental trigger
-          // on an empty field must not disturb the dictation.
+          // on an empty field must not disturb the dictation. A missing button
+          // is not a blocker: executeSend falls back to Enter.
           if (readInputValue().trim() && !sendDisabled) {
             executeSend(input, sendButton);
           }
@@ -2875,7 +3003,6 @@ const resolveCurrentTabId = async () => {
     // re-arm auto-restart and the mic would resurrect itself.
     // A successful start proves the service is reachable — clear backoff state.
     networkRetryCount = 0;
-    isTimerPaused = false;
     const inputField = getInputField();
     baseTranscript = inputField ? readInputValue() : '';
     finalTranscript = '';

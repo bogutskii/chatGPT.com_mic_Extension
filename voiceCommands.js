@@ -267,9 +267,9 @@ export const setTimerCommandsByLanguage = {
 };
 
 export const removeTimerCommandsByLanguage = {
-  en: ["remove timer", "remove the timer", "disable timer", "timer off", "turn off timer", "stop timer", "stop the timer", "stop"],
-  ru: ["убери таймер", "убрать таймер", "отключи таймер", "выключи таймер", "удали таймер", "отключить таймер", "стоп", "стоп таймер", "останови таймер", "останови", "остановить"],
-  uk: ["прибери таймер", "вимкни таймер", "видали таймер", "вимкнути таймер", "стоп", "стоп таймер", "зупини таймер"],
+  en: ["remove timer", "remove the timer", "disable timer", "timer off", "turn off timer", "stop timer", "stop the timer"],
+  ru: ["убери таймер", "убрать таймер", "отключи таймер", "выключи таймер", "удали таймер", "отключить таймер", "стоп таймер", "останови таймер", "остановить таймер"],
+  uk: ["прибери таймер", "вимкни таймер", "видали таймер", "вимкнути таймер", "стоп таймер", "зупини таймер"],
   es: ["quitar temporizador", "desactivar temporizador", "eliminar temporizador"],
   fr: ["enlever le minuteur", "désactiver le minuteur", "supprimer le minuteur"],
   de: ["timer entfernen", "timer deaktivieren", "timer ausschalten"],
@@ -281,7 +281,7 @@ export const removeTimerCommandsByLanguage = {
 };
 
 export const universalSetTimerCommands = ["set timer", "установи таймер"];
-export const universalRemoveTimerCommands = ["remove timer", "убери таймер", "стоп", "stop", "стоп таймер", "stop timer"];
+export const universalRemoveTimerCommands = ["remove timer", "убери таймер", "стоп таймер", "stop timer"];
 
 // Default phrase lists per action for a given base language — used to
 // pre-fill the settings inputs so users see (and can edit) what the

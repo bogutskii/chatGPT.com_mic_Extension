@@ -8,13 +8,8 @@ Paste these into the Chrome Web Store Dashboard under the **Store listing** tab 
 
 ## English (en)
 
-**Title**  
 Voice input for AI chats
 
-**Short description**  
-Speak instead of typing in popular AI chats. Auto-send on silence, voice commands, phrase replacements, push-to-talk.
-
-**Full description**  
 Voice typing for popular AI chats — speech-to-text dictation right in the chat input field.
 
 Turn your voice into text in your favorite AI chats. This speech recognition extension adds a floating microphone panel to the chat interface, so you can talk instead of type — no extra apps, accounts or cloud services, everything runs in your browser.
@@ -23,7 +18,7 @@ Dictation is up to three times faster than typing. It is perfect for writing lon
 
 Voice commands control everything without touching the mouse: say "send", "clear", "undo" or "new paragraph", switch the recognition language, or set the silence auto-send timer — the message is sent automatically when you stop speaking. Custom phrase replacements fix the words the recognizer gets wrong, automatically and in any language.
 
-Supports about 30 dictation languages — English, Russian, Spanish, French, German, Portuguese, Hindi, Korean, Chinese, Ukrainian and more — with instant switching between favorite languages mid-dictation.
+Supports about 30 dictation languages with instant switching between favorite languages mid-dictation.
 
 Key features:
 - Real-time speech-to-text in supported AI chat input fields
@@ -62,13 +57,8 @@ Your voice data never leaves your device. All processing happens inside the brow
 
 ## Russian (ru)
 
-**Title**  
 Голосовой ввод для AI-чатов
 
-**Short description**  
-Говорите вместо печати в популярных AI-чатах. Автоотправка по тишине, голосовые команды, замены фраз, режим рации.
-
-**Full description**  
 Голосовой ввод для популярных AI-чатов — распознавание речи прямо в поле ввода чата.
 
 Превращайте голос в текст в любимых AI-чатах. Расширение добавляет плавающую панель микрофона в интерфейс чата: вы говорите вместо того, чтобы печатать — без лишних приложений, аккаунтов и облачных сервисов, всё работает в браузере.
@@ -77,7 +67,7 @@ Your voice data never leaves your device. All processing happens inside the brow
 
 Голосовые команды управляют всем без кликов мыши: скажите «отправить», «очистить», «отменить» или «новый абзац», переключите язык распознавания или установите таймер автоотправки — сообщение отправится само, когда вы замолчите. Автозамены фраз исправляют слова, которые распознаватель пишет с ошибками, — автоматически и на любом языке.
 
-Около 30 языков диктовки — русский, английский, испанский, французский, немецкий, португальский, хинди, корейский, китайский, украинский и другие — с мгновенным переключением между избранными прямо во время диктовки.
+Около 30 языков диктовки с мгновенным переключением между избранными прямо во время диктовки.
 
 Основные возможности:
 - Превращайте голос в текст прямо в полях ввода поддерживаемых AI-чатов
@@ -117,13 +107,8 @@ Your voice data never leaves your device. All processing happens inside the brow
 
 ## Spanish (es)
 
-**Title**  
 Dictado por voz para chats IA
 
-**Short description**  
-Habla en vez de escribir en chats de IA populares. Envío automático tras silencio, comandos de voz, reemplazos, walkie-talkie.
-
-**Full description**  
 Escritura por voz para los chats de IA más populares — dictado de voz a texto directamente en el campo del chat.
 
 Convierte tu voz en texto en tus chats de IA favoritos. Esta extensión de reconocimiento de voz añade un panel flotante de micrófono a la interfaz del chat: habla en lugar de escribir — sin aplicaciones extra, cuentas ni servicios en la nube, todo funciona en tu navegador.
@@ -132,7 +117,7 @@ Dictar es hasta tres veces más rápido que escribir. Perfecto para redactar pro
 
 Los comandos de voz lo controlan todo sin tocar el ratón: di «enviar», «borrar», «deshacer» o «nuevo párrafo», cambia el idioma de reconocimiento o ajusta el temporizador de envío automático — el mensaje se envía solo cuando dejas de hablar. Los reemplazos de frases corrigen automáticamente las palabras que el reconocedor escribe mal, en cualquier idioma.
 
-Unos 30 idiomas de dictado — español, inglés, ruso, francés, alemán, portugués, hindi, coreano, chino, ucraniano y más — con cambio instantáneo entre idiomas favoritos durante el dictado.
+Unos 30 idiomas de dictado con cambio instantáneo entre idiomas favoritos durante el dictado.
 
 Características principales:
 - Conversión de voz a texto en tiempo real en campos de entrada de chats de IA compatibles
@@ -171,13 +156,8 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 
 ## Ukrainian (uk)
 
-**Title**  
 Голосове введення для AI-чатів
 
-**Short description**  
-Говоріть замість друкування в популярних AI-чатах. Автовідправка за тишею, голосові команди, заміни фраз, режим рації.
-
-**Full description**  
 Голосове введення для популярних AI-чатів — розпізнавання мовлення прямо в полі вводу чату.
 
 Перетворюйте голос на текст у улюблених AI-чатах. Розширення додає плаваючу панель мікрофона в інтерфейс чату: ви говорите замість того, щоб друкувати — без зайвих застосунків, акаунтів та хмарних сервісів, усе працює в браузері.
@@ -186,7 +166,7 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 
 Голосові команди керують усім без кліків миші: скажіть «надіслати», «очистити», «скасувати» або «новий абзац», перемкніть мову розпізнавання або встановіть таймер автонадсилання — повідомлення надійде саме, коли ви замовкнете. Автозаміни фраз виправляють слова, які розпізнавач пише з помилками, — автоматично та будь-якою мовою.
 
-Близько 30 мов диктування — українська, англійська, російська, іспанська, французька, німецька, португальська, гінді, корейська, китайська та інші — з миттєвим перемиканням між обраними під час диктування.
+Близько 30 мов диктування з миттєвим перемиканням між обраними під час диктування.
 
 Основні можливості:
 - Розпізнавання мови в реальному часі в полях введення підтримуваних AI-чатів
@@ -223,69 +203,10 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 
 ---
 
-## Chinese (zh)
-
-**Title**  
-AI 聊天语音输入
-
-**Short description**  
-在主流 AI 聊天中说话代替打字。静音自动发送、语音命令、短语替换、一键通模式。
-
-**Full description**  
-适用于主流 AI 聊天的语音输入——在聊天输入框中直接语音转文字。
-
-在您喜爱的 AI 聊天中将语音转换为文字。这款语音识别扩展在聊天界面中添加浮动麦克风面板，让您说话代替打字——无需额外应用、账号或云服务，一切都在浏览器中运行。
-
-听写比打字快三倍。无论是散步、做饭还是休息双手时免提编写长篇提示词都非常完美；对无障碍需求也很有帮助：阅读障碍、腕管综合征、关节炎或行动不便。
-
-语音命令让您无需触碰鼠标即可控制一切：说“发送”、“清除”、“撤销”或“新段落”，切换识别语言，或设置静音自动发送计时器——当您停止说话时消息会自动发送。自定义短语替换可以自动修正识别器写错的词，支持任何语言。
-
-支持约 30 种听写语言——中文、英语、俄语、西班牙语、法语、德语、葡萄牙语、印地语、韩语、乌克兰语等——并可在听写过程中即时切换常用语言。
-
-主要功能：
-- 支持的 AI 聊天输入框中的实时语音转文字
-- 可配置的静音后自动发送 — 可点击暂停的倒计时
-- 一键通（对讲机）模式 — 按住按键，说话，松开停止
-- 可折叠的浮动面板和麦克风按钮 — 随意拖动，位置自动保存
-- 调整 ChatGPT 内容宽度（最高300%）
-- 主题选择器：浅色 / 深色 / 系统
-- 听写语言中的语音标点命令（约30种语言）
-- 任意语言的单词替换，不区分大小写
-- 收藏语言并支持即时搜索
-- 自动发送时的声音提示
-- 工具栏弹窗：居中控件、打开设置
-- 支持多种识别语言
-
-您的语音数据永远不会离开您的设备。所有处理都在浏览器内通过内置的 Web Speech API 完成。
-
-**更新内容**
-
-**版本 3.1**
-- 新增对五个新 AI 聊天服务的支持：听写、语音命令、短语替换、语言切换和静音自动发送现在都使用站点专用输入适配器。
-- 新增 Lexical 和 Tiptap 编辑器直接集成，可在现代聊天输入框中可靠插入、替换和清除多行文本。
-- 设置中的网站徽章现在会在新标签页中打开对应的聊天。
-- Kimi 在非中文浏览器中默认使用英文界面；新增 Qwen 专用设置，可启用网站自身的深色主题。
-- 修复了“发送”语音命令会将命令词带入已发送消息的问题。
-
-**版本 3.0**
-- 语音命令：说"撤销"删除上一段，说"大写"让下一个词首字母大写，说"段落"换行，说"缩进"插入制表符。支持数十种语言，可在设置中开启。
-
-**版本 2.9**
-- 修复了 ChatGPT 和 DeepSeek 上的自动发送：计时器现在会真正发送消息（指针事件 + Enter 回退），而不是只清空输入框，并且不会再误点扩展自身的浮动按钮而不是网站的发送按钮。
-- 此版本包含界面语言选择、麦克风位置记忆、屏幕边缘吸附和评分请求。
-
-
----
-
 ## Korean (ko)
 
-**Title**  
 AI 채팅 음성 입력
 
-**Short description**  
-인기 AI 채팅에서 타이핑 대신 말하세요. 침묵 시 자동 전송, 음성 명령, 구문 대체, 무전기 모드.
-
-**Full description**  
 인기 AI 채팅용 음성 입력 — 채팅 입력란에서 바로 음성을 텍스트로 변환합니다.
 
 좋아하는 AI 채팅에서 음성을 텍스트로 변환하세요. 이 음성 인식 확장 프로그램은 채팅 인터페이스에 플로팅 마이크 패널을 추가하여 타이핑 대신 말할 수 있게 해줍니다. 추가 앱, 계정, 클라우드 서비스 없이 모든 것이 브라우저에서 실행됩니다.
@@ -333,13 +254,8 @@ AI 채팅 음성 입력
 
 ## French (fr)
 
-**Title**  
 Dictée vocale pour les chats IA
 
-**Short description**  
-Parlez au lieu de taper dans les chats IA populaires. Envoi automatique au silence, commandes vocales, remplacements, talkie-walkie.
-
-**Full description**  
 Saisie vocale pour les chats IA populaires — dictée vocale directement dans le champ de saisie du chat.
 
 Transformez votre voix en texte dans vos chats IA préférés. Cette extension de reconnaissance vocale ajoute un panneau micro flottant à l’interface du chat : parlez au lieu de taper — sans application, compte ni service cloud supplémentaire, tout fonctionne dans votre navigateur.
@@ -348,7 +264,7 @@ La dictée est jusqu’à trois fois plus rapide que la frappe. Idéale pour ré
 
 Les commandes vocales contrôlent tout sans toucher la souris : dites « envoyer », « effacer », « annuler » ou « nouveau paragraphe », changez la langue de reconnaissance ou réglez le minuteur d’envoi automatique — le message part tout seul quand vous vous taisez. Les remplacements de phrases corrigent automatiquement les mots mal reconnus, dans n’importe quelle langue.
 
-Environ 30 langues de dictée — français, anglais, russe, espagnol, allemand, portugais, hindi, coréen, chinois, ukrainien et plus — avec bascule instantanée entre langues favorites pendant la dictée.
+Environ 30 langues de dictée avec bascule instantanée entre langues favorites pendant la dictée.
 
 Fonctionnalités principales :
 - Reconnaissance vocale en temps réel dans les champs de chat IA pris en charge
@@ -385,69 +301,10 @@ Vos données vocales ne quittent jamais votre appareil. Tout le traitement s'eff
 
 ---
 
-## Portuguese (pt)
-
-**Title**  
-Ditado por voz para chats de IA
-
-**Short description**  
-Fale em vez de digitar em chats de IA populares. Envio automático no silêncio, comandos de voz, substituições, modo rádio.
-
-**Full description**  
-Digitação por voz para os chats de IA populares — reconhecimento de fala direto no campo de entrada do chat.
-
-Transforme sua voz em texto nos seus chats de IA favoritos. Esta extensão de reconhecimento de fala adiciona um painel flutuante de microfone à interface do chat: fale em vez de digitar — sem aplicativos extras, contas ou serviços de nuvem, tudo funciona no seu navegador.
-
-Ditar é até três vezes mais rápido que digitar. Perfeito para escrever prompts longos com as mãos livres — caminhando, cozinhando ou descansando as mãos — e para acessibilidade: dislexia, LER, artrite ou dificuldades motoras.
-
-Os comandos de voz controlam tudo sem tocar no mouse: diga “enviar”, “limpar”, “desfazer” ou “novo parágrafo”, mude o idioma de reconhecimento ou ajuste o temporizador de envio automático — a mensagem é enviada sozinha quando você para de falar. As substituições de frases corrigem automaticamente as palavras que o reconhecedor erra, em qualquer idioma.
-
-Cerca de 30 idiomas de ditado — português, inglês, russo, espanhol, francês, alemão, hindi, coreano, chinês, ucraniano e mais — com troca instantânea entre idiomas favoritos durante o ditado.
-
-Principais recursos:
-- Reconhecimento de voz em tempo real nos campos de entrada de chats de IA compatíveis
-- Envio automático após uma pausa configurável — temporizador clicável
-- Modo Push-to-Talk (rádio) — segure a tecla, fale, solte para parar
-- Painel flutuante e botão de microfone dobráveis — arraste para onde quiser, posição salva
-- Ajuste da largura do conteúdo do ChatGPT (até 300%)
-- Seletor de tema: claro / escuro / sistema
-- Comandos de pontuação por voz no seu idioma de ditado (~30 idiomas)
-- Substituições de palavras em qualquer idioma, sem distinção de maiúsculas
-- Idiomas favoritos com busca instantânea
-- Notificação sonora ao enviar automaticamente
-- Popup na barra de ferramentas: centralizar controles, abrir configurações
-- Suporte a vários idiomas de reconhecimento
-
-Seus dados de voz nunca saem do seu dispositivo. Todo o processamento ocorre dentro do navegador usando a API Web Speech integrada.
-
-**Novidades**
-
-**Versão 3.1**
-- Adicionado suporte para cinco novos chats de IA: ditado, comandos de voz, substituições, troca de idioma e envio automático usam adaptadores específicos de cada site.
-- Adicionada integração direta com os editores Lexical e Tiptap para inserir, substituir e limpar texto multilinha de forma confiável.
-- Os selos de sites nas configurações agora abrem o chat correspondente em uma nova guia.
-- Kimi usa por padrão sua interface em inglês em navegadores não chineses; nova configuração exclusiva do Qwen ativa o tema escuro do próprio site.
-- Corrigido: o comando de voz “enviar” não insere mais a palavra do comando na mensagem enviada.
-
-**Versão 3.0**
-- Comandos de voz: diga "desfazer" para remover a última frase, "maiúscula" para escrever a próxima palavra com maiúscula, "parágrafo" para uma quebra de linha e "recuo" para uma tabulação. Funcionam em dezenas de idiomas e podem ser ativados nas configurações.
-
-**Versão 2.9**
-- Corrigido o envio automático no ChatGPT e DeepSeek: o temporizador agora envia de verdade (eventos de ponteiro + Enter) em vez de apenas limpar o campo, e não pode mais clicar nos botões flutuantes da extensão no lugar do botão de envio do site.
-- Esta versão inclui seletor de idioma da interface, memória de posição do microfone, encaixe nas bordas e pedido de avaliação.
-
-
----
-
 ## Hindi (hi)
 
-**Title**  
 AI चैट के लिए वॉइस इनपुट
 
-**Short description**  
-लोकप्रिय AI चैट में टाइपिंग के बजाय बोलें। शांति पर ऑटो-सेंड, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, वॉकी-टॉकी मोड।
-
-**Full description**  
 लोकप्रिय AI चैट के लिए वॉइस टाइपिंग — चैट इनपुट में सीधे स्पीच-टू-टेक्स्ट डिक्टेशन।
 
 अपने पसंदीदा AI चैट में अपनी आवाज़ को टेक्स्ट में बदलें। यह स्पीच रिकग्निशन एक्सटेंशन चैट इंटरफ़ेस में फ्लोटिंग माइक पैनल जोड़ता है: टाइप करने के बजाय बोलें — कोई अतिरिक्त ऐप, अकाउंट या क्लाउड सेवा नहीं, सब कुछ आपके ब्राउज़र में चलता है।
@@ -456,7 +313,7 @@ AI चैट के लिए वॉइस इनपुट
 
 वॉइस कमांड से माउस छुए बिना सब कुछ नियंत्रित करें: “भेजें”, “साफ़ करें”, “पूर्ववत करें” या “नया पैराग्राफ” कहें, रिकग्निशन भाषा बदलें या ऑटो-सेंड टाइमर सेट करें — बोलना बंद करते ही संदेश अपने आप भेजा जाता है। कस्टम फ्रेज़ रिप्लेसमेंट उन शब्दों को अपने आप ठीक करती हैं जो रिकग्नाइज़र से गलत लिखे जाते हैं — किसी भी भाषा में।
 
-लगभग 30 डिक्टेशन भाषाएँ — हिंदी, अंग्रेज़ी, रूसी, स्पेनिश, फ्रेंच, जर्मन, पुर्तगाली, कोरियाई, चीनी, यूक्रेनी और अधिक — डिक्टेशन के बीच में पसंदीदा भाषाओं के तुरंत स्विचिंग के साथ।
+लगभग 30 डिक्टेशन भाषाएँ, जिनमें डिक्टेशन के दौरान पसंदीदा भाषाओं पर तुरंत स्विच किया जा सकता है।
 
 मुख्य विशेषताएँ:
 - समर्थित AI चैट इनपुट फ़ील्ड में रीयल-टाइम स्पीच रिकग्निशन
