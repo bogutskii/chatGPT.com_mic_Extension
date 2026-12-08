@@ -242,6 +242,14 @@
     "message": "Сигналить на останніх секундах таймера — оберіть відлік за 3 або 5 секунд.",
     "description": "Hint for the countdown warning sound option."
   },
+  "debugLogging": {
+    "message": "Налагоджувальне логування",
+    "description": "Checkbox label: enable verbose dev-mode console logging."
+  },
+  "debugLoggingHint": {
+    "message": "Режим розробника — пише детальну діагностику [vtt] у консоль браузера. Корисно для звітів про помилки, в інший час тримайте вимкненим.",
+    "description": "Hint for the debug logging option."
+  },
   "reviewPromptTitle": {
     "message": "Подобається голосове введення?",
     "description": "Title of the one-time review prompt shown after first dictation."
@@ -295,6 +303,12 @@
   },
   "voiceCmdHint_undo": {
     "message": "Видаляє останню надиктовану фразу. Вбудовано: «скасувати», «undo» та інші. Свої фрази додавайте через кому."
+  },
+  "voiceCmd_deleteWords": {
+    "message": "Видалення слів"
+  },
+  "voiceCmdHint_deleteWords": {
+    "message": "Видаляє слова по одному: «видали» прибирає одне слово, «видали п'ять» — п'ять. Слово — все між пробілами, включно з розділовими знаками. Свої фрази — через кому."
   },
   "voiceCmd_paragraph": {
     "message": "Новий абзац"

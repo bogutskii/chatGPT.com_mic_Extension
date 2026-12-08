@@ -122,6 +122,28 @@ export const paragraphCommandsByLanguage = {
   ar: ["فقرة", "فقرة جديدة", "سطر جديد", "انتقال لسطر جديد"],
 };
 
+// Spoken number words (1-10) per language for counted undo commands like
+// "отмена три" / "undo three". Digits ("undo 3") are matched separately and
+// work in every language.
+export const undoCountWordsByLanguage = {
+  ru: {"один": 1, "раз": 1, "два": 2, "три": 3, "четыре": 4, "пять": 5, "шесть": 6, "семь": 7, "восемь": 8, "девять": 9, "десять": 10},
+  en: {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10},
+  uk: {"один": 1, "раз": 1, "два": 2, "три": 3, "чотири": 4, "п'ять": 5, "пять": 5, "шість": 6, "сім": 7, "вісім": 8, "дев'ять": 9, "десять": 10},
+  es: {"uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10},
+  fr: {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10},
+  de: {"eins": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "funf": 5, "sechs": 6, "sieben": 7, "acht": 8, "neun": 9, "zehn": 10},
+  it: {"uno": 1, "una": 1, "due": 2, "tre": 3, "quattro": 4, "cinque": 5, "sei": 6, "sette": 7, "otto": 8, "nove": 9, "dieci": 10},
+  pt: {"um": 1, "uma": 1, "dois": 2, "duas": 2, "três": 3, "tres": 3, "quatro": 4, "cinco": 5, "seis": 6, "sete": 7, "oito": 8, "nove": 9, "dez": 10},
+  zh: {"一": 1, "二": 2, "两": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10},
+  ja: {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10},
+  ko: {"하나": 1, "한": 1, "둘": 2, "두": 2, "셋": 3, "세": 3, "넷": 4, "네": 4, "다섯": 5, "여섯": 6, "일곱": 7, "여덟": 8, "여덜": 8, "아홉": 9, "열": 10, "일": 1, "이": 2, "삼": 3, "사": 4, "오": 5, "육": 6, "칠": 7, "팔": 8, "구": 9, "십": 10},
+  hi: {"एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5, "पाँच": 5, "छह": 6, "छः": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10},
+  ar: {"واحد": 1, "واحدة": 1, "اثنان": 2, "اثنين": 2, "ثلاثة": 3, "أربعة": 4, "اربعة": 4, "خمسة": 5, "ستة": 6, "سبعة": 7, "ثمانية": 8, "تسعة": 9, "عشرة": 10},
+  tr: {"bir": 1, "iki": 2, "üç": 3, "uc": 3, "dört": 4, "dort": 4, "beş": 5, "bes": 5, "altı": 6, "alti": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10},
+  nl: {"een": 1, "één": 1, "twee": 2, "drie": 3, "vier": 4, "vijf": 5, "zes": 6, "zeven": 7, "acht": 8, "negen": 9, "tien": 10},
+  pl: {"jeden": 1, "dwa": 2, "trzy": 3, "cztery": 4, "pięć": 5, "piec": 5, "sześć": 6, "szesc": 6, "siedem": 7, "osiem": 8, "dziewięć": 9, "dziewiec": 9, "dziesięć": 10, "dziesiec": 10},
+};
+
 export const universalUndoCommands = ["отмена", "undo", "cancel"];
 export const universalParagraphCommands = [
   "абзац",
@@ -280,6 +302,24 @@ export const removeTimerCommandsByLanguage = {
   ko: ["타이머 제거", "타이머 끄기", "타이머 해제"],
 };
 
+// Word-deletion commands: "удали" deletes one trailing word, "удали пять"
+// deletes five. A word is any whitespace-separated token, punctuation included.
+export const deleteWordsCommandsByLanguage = {
+  ru: ["удали", "удалить", "удали слово", "удалить слово", "убери слово"],
+  en: ["delete", "delete word", "delete words", "erase word", "remove word"],
+  uk: ["видали", "видалити", "видали слово", "прибери слово"],
+  es: ["borra", "eliminar palabra", "borrar palabra", "borra palabra"],
+  fr: ["supprimer", "supprime", "supprimer le mot", "effacer le mot"],
+  de: ["löschen", "lösche", "wort löschen", "lösche wort"],
+  it: ["elimina", "cancella", "elimina parola", "cancella parola"],
+  pt: ["apagar", "apague", "apagar palavra", "excluir palavra", "remover palavra"],
+  zh: ["删除词", "删除词语", "删词"],
+  ja: ["単語を削除", "単語削除", "言葉を消して"],
+  ko: ["단어 삭제", "단어 지워", "단어 지우기"],
+};
+
+export const universalDeleteWordsCommands = ["удали", "delete word"];
+
 export const universalSetTimerCommands = ["set timer", "установи таймер"];
 export const universalRemoveTimerCommands = ["remove timer", "убери таймер", "стоп таймер", "stop timer"];
 
@@ -288,6 +328,7 @@ export const universalRemoveTimerCommands = ["remove timer", "убери тай�
 // built-in commands are.
 const ACTION_COMMAND_SOURCES = {
   undo: () => [universalUndoCommands, undoCommandsByLanguage],
+  deleteWords: () => [universalDeleteWordsCommands, deleteWordsCommandsByLanguage],
   paragraph: () => [universalParagraphCommands, paragraphCommandsByLanguage],
   clear: () => [universalClearCommands, clearCommandsByLanguage],
   stop: () => [universalStopCommands, stopCommandsByLanguage],

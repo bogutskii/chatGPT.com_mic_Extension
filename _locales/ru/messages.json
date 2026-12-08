@@ -242,6 +242,14 @@
     "message": "Пикает на последних секундах таймера — выберите отсчёт за 3 или 5 секунд.",
     "description": "Hint for the countdown warning sound option."
   },
+  "debugLogging": {
+    "message": "Отладочное логирование",
+    "description": "Checkbox label: enable verbose dev-mode console logging."
+  },
+  "debugLoggingHint": {
+    "message": "Режим разработчика — пишет подробную диагностику [vtt] в консоль браузера. Полезно при отчётах об ошибках, в остальное время держите выключенным.",
+    "description": "Hint for the debug logging option."
+  },
   "reviewPromptTitle": {
     "message": "Нравится голосовой ввод?",
     "description": "Title of the one-time review prompt shown after first dictation."
@@ -295,6 +303,12 @@
   },
   "voiceCmdHint_undo": {
     "message": "Удаляет последнюю надиктованную фразу. Встроено: «отмена», «undo» и другие. Свои фразы добавляйте через запятую в поле."
+  },
+  "voiceCmd_deleteWords": {
+    "message": "Удаление слов"
+  },
+  "voiceCmdHint_deleteWords": {
+    "message": "Удаляет слова по одному: «удали» убирает одно слово, «удали пять» — пять. Слово — всё между пробелами, включая знаки препинания. Свои фразы — через запятую в поле."
   },
   "voiceCmd_paragraph": {
     "message": "Новый абзац"

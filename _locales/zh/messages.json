@@ -242,6 +242,14 @@
     "message": "在自动发送前的最后几秒发出提示音——可选3秒或5秒警告。",
     "description": "Hint for the countdown warning sound option."
   },
+  "debugLogging": {
+    "message": "调试日志",
+    "description": "Checkbox label: enable verbose dev-mode console logging."
+  },
+  "debugLoggingHint": {
+    "message": "开发者模式——在浏览器控制台输出详细的 [vtt] 诊断信息。报告问题时有用，平时请保持关闭。",
+    "description": "Hint for the debug logging option."
+  },
   "reviewPromptTitle": {
     "message": "喜欢语音听写吗？",
     "description": "Title of the one-time review prompt shown after first dictation."
@@ -295,6 +303,12 @@
   },
   "voiceCmdHint_undo": {
     "message": "删除最后听写的句子。内置:«undo»«撤销»。可在输入框中用逗号分隔添加自定义短语。"
+  },
+  "voiceCmd_deleteWords": {
+    "message": "删除词语"
+  },
+  "voiceCmdHint_deleteWords": {
+    "message": "逐个删除末尾的词：说“删词”删除一个词，说“删词 五”删除五个词。词是以空格分隔的单元，包含标点。可在输入框中添加自定义短语，以逗号分隔。"
   },
   "voiceCmd_paragraph": {
     "message": "新段落"

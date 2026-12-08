@@ -242,6 +242,14 @@
     "message": "Beeps on each of the last seconds before the auto-send fires — pick a 3s or 5s warning.",
     "description": "Hint for the countdown warning sound option."
   },
+  "debugLogging": {
+    "message": "Debug logging",
+    "description": "Checkbox label: enable verbose dev-mode console logging."
+  },
+  "debugLoggingHint": {
+    "message": "Developer mode — writes verbose [vtt] diagnostics to the browser console. Useful when reporting bugs; keep off otherwise.",
+    "description": "Hint for the debug logging option."
+  },
   "reviewPromptTitle": {
     "message": "Enjoying voice dictation?",
     "description": "Title of the one-time review prompt shown after first dictation."
@@ -295,6 +303,12 @@
   },
   "voiceCmdHint_undo": {
     "message": "Removes the last dictated phrase. Built-in: \"undo\", \"отмена\" and many others. Add your own phrases comma-separated in the field."
+  },
+  "voiceCmd_deleteWords": {
+    "message": "Delete words"
+  },
+  "voiceCmdHint_deleteWords": {
+    "message": "Deletes trailing words one by one: \"удали\" removes one word, \"удали пять\" / \"delete word 5\" removes five. Words are whitespace-separated tokens, punctuation included. Add your own phrases comma-separated."
   },
   "voiceCmd_paragraph": {
     "message": "New paragraph"

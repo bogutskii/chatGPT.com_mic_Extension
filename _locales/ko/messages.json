@@ -242,6 +242,14 @@
     "message": "자동 전송 전 마지막 몇 초에 알림음이 울립니다 — 3초 또는 5초 경고를 선택하세요.",
     "description": "Hint for the countdown warning sound option."
   },
+  "debugLogging": {
+    "message": "디버그 로깅",
+    "description": "Checkbox label: enable verbose dev-mode console logging."
+  },
+  "debugLoggingHint": {
+    "message": "개발자 모드 — 브라우저 콘솔에 상세한 [vtt] 진단을 기록합니다. 버그 신고 시 유용하며, 평소에는 꺼 두세요.",
+    "description": "Hint for the debug logging option."
+  },
   "reviewPromptTitle": {
     "message": "음성 받아쓰기가 마음에 드시나요?",
     "description": "Title of the one-time review prompt shown after first dictation."
@@ -295,6 +303,12 @@
   },
   "voiceCmdHint_undo": {
     "message": "마지막으로 받아쓴 문구를 삭제합니다. 기본: «undo», «취소». 쉼표로 구분해 나만의 문구를 추가하세요."
+  },
+  "voiceCmd_deleteWords": {
+    "message": "단어 삭제"
+  },
+  "voiceCmdHint_deleteWords": {
+    "message": "끝에서부터 단어를 하나씩 삭제합니다: «단어 삭제»는 한 단어, «단어 삭제 다섯»은 다섯 단어를 지웁니다. 단어는 공백으로 구분된 토큰이며 구두점을 포함합니다. 나만의 구문을 쉼표로 추가하세요."
   },
   "voiceCmd_paragraph": {
     "message": "새 단락"

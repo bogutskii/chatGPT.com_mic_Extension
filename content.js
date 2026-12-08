@@ -476,9 +476,15 @@ const resetTranscriptState = () => {
 const rebaseTranscriptsFromCurrentInput = () => {
   // The captured base already includes the interim preview text — a pending
   // commit firing after the rebase would append those words a second time.
-  // Committed-slot snapshots stay: they correctly gate future revisions of
-  // the same recognition results, and their text is part of the new base.
   cancelPendingInterimCommit();
+  // Freeze every unfinalized slot exactly as it is now: its preview text is
+  // part of the new base, so when the slot finalizes later only the genuinely
+  // appended suffix may be pushed. Without these snapshots the final would be
+  // pushed whole and the entire phrase duplicated in the input.
+  for (const {index, transcript} of pendingInterimResults) {
+    committedInterimByResultIndex.set(index, transcript);
+  }
+  pendingInterimResults = [];
   baseTranscript = readInputValue();
   finalTranscript = '';
   finalChunks = [];
@@ -516,8 +522,11 @@ const resolveCurrentTabId = async () => {
   let setupWidthAdjustment;
   let initQwenDarkTheme;
   let undoCommandsByLanguage;
+  let undoCountWordsByLanguage;
+  let deleteWordsCommandsByLanguage;
   let paragraphCommandsByLanguage;
   let universalUndoCommands;
+  let universalDeleteWordsCommands;
   let universalParagraphCommands;
   let clearCommandsByLanguage, stopCommandsByLanguage, switchLanguageCommandsByLanguage;
   let universalClearCommands, universalStopCommands, universalSwitchLanguageCommands;
@@ -563,11 +572,14 @@ const resolveCurrentTabId = async () => {
     ({CURRENT_VERSION} = changelogModule);
     ({
       undoCommandsByLanguage,
+      undoCountWordsByLanguage,
+      deleteWordsCommandsByLanguage,
       paragraphCommandsByLanguage,
       clearCommandsByLanguage,
       stopCommandsByLanguage,
       switchLanguageCommandsByLanguage,
       universalUndoCommands,
+      universalDeleteWordsCommands,
       universalParagraphCommands,
       universalClearCommands,
       universalStopCommands,
@@ -2333,6 +2345,7 @@ const resolveCurrentTabId = async () => {
       const isActionEnabled = (actionType) => commandToggles[actionType] !== false;
       const all = [
         ...localized(universalUndoCommands, undoCommandsByLanguage, 'undo').map((command) => ({type: 'undo', command})),
+        ...localized(universalDeleteWordsCommands, deleteWordsCommandsByLanguage, 'deleteWords').map((command) => ({type: 'deleteWords', command})),
         ...localized(universalParagraphCommands, paragraphCommandsByLanguage, 'paragraph').map((command) => ({type: 'paragraph', command})),
         ...localized(universalClearCommands, clearCommandsByLanguage, 'clear').map((command) => ({type: 'clear', command})),
         ...localized(universalStopCommands, stopCommandsByLanguage, 'stop').map((command) => ({type: 'stop', command})),
@@ -2351,6 +2364,17 @@ const resolveCurrentTabId = async () => {
             // trailing unit word so it doesn't leak into the dictated text.
             inner += '(?:\\s+(\\d+)(?:\\s+[\\p{L}]{2,10})?)?';
           }
+          if (type === 'undo' || type === 'deleteWords') {
+            // Counted undo/delete: "отмена три" / "undo 3" — capture an optional digit
+            // or number word. Non-number trailing words are never eaten, and a
+            // number-word prefix of a longer word ("три" in "тридцать") is
+            // rejected by the trailing boundary lookahead.
+            const countWords = Object.keys(undoCountWordsByLanguage[lang] || {})
+              .sort((a, b) => b.length - a.length)
+              .map(escapeRegExp);
+            const alternation = countWords.length ? `|${countWords.join('|')}` : '';
+            inner += `(?:\\s+(\\d+${alternation}))?`;
+          }
           return {
             type,
             command,
@@ -2364,12 +2388,12 @@ const resolveCurrentTabId = async () => {
 
   const findEarliestCommand = (text, entries) => {
     let earliest = null;
-    for (const {type, re} of entries) {
+    for (const {type, command, re} of entries) {
       re.lastIndex = 0;
       const match = re.exec(text);
       if (match && (!earliest || match.index < earliest.start
         || (match.index === earliest.start && match[0].length > earliest.end - earliest.start))) {
-        earliest = {type, start: match.index, end: match.index + match[0].length, number: match[1] || null};
+        earliest = {type, command, start: match.index, end: match.index + match[0].length, number: match[1] || null};
       }
     }
     return earliest;
@@ -2392,7 +2416,16 @@ const resolveCurrentTabId = async () => {
       }
       const before = remaining.slice(0, match.start).replace(/\s+/g, ' ').trim();
       if (before) {
-        operations.push({type: 'append', text: before});
+        // Stuttered command start ("стоп … стоп таймер", "удали… удали пять"):
+        // words right before the match that are just fragments/repetitions of
+        // the command's own words are part of the command attempt, not text.
+        const commandWords = (match.command || '').toLowerCase().split(/\s+/).filter(Boolean);
+        const beforeWords = before.toLowerCase().split(/\s+/).filter(Boolean);
+        const isStutter = commandWords.length > 0 && beforeWords.length > 0 && beforeWords.length <= 3
+          && beforeWords.every((word) => commandWords.some((cw) => cw.startsWith(word) || word.startsWith(cw)));
+        if (!isStutter) {
+          operations.push({type: 'append', text: before});
+        }
       }
       operations.push({type: match.type, number: match.number});
       remaining = remaining.slice(match.end).trim();
@@ -2582,6 +2615,23 @@ const resolveCurrentTabId = async () => {
     return null;
   };
 
+  // Removes count trailing whitespace-separated word tokens (punctuation
+  // included — it is part of the token) plus their separating whitespace.
+  const removeTrailingWords = (text, count) => {
+    let end = text.length;
+    let remaining = count;
+    while (end > 0 && remaining > 0) {
+      // Skip whitespace after/before the word.
+      while (end > 0 && /\s/.test(text[end - 1])) end--;
+      // Skip the word token itself.
+      while (end > 0 && !/\s/.test(text[end - 1])) end--;
+      // Skip the separator before the word so re-joined text stays clean.
+      while (end > 0 && /\s/.test(text[end - 1])) end--;
+      remaining--;
+    }
+    return text.slice(0, end);
+  };
+
   const applyVoiceCommandOperations = (rawFragment, {continuesWord = false} = {}) => {
     const lang = (getState().recognitionLanguage || 'en-US').split('-')[0];
     const useBoundary = !NO_WORD_BOUNDARY_LANGS.has(lang);
@@ -2621,10 +2671,37 @@ const resolveCurrentTabId = async () => {
       if (operation.type === 'append') {
         pushTextChunk(processTranscript(operation.text), {continuesWord: continuesWord && isFirstAppend});
         isFirstAppend = false;
-      } else if (operation.type === 'undo') {
-        if (finalChunks.length > 0) {
-          finalChunks.pop();
-          rebuildFinalTranscript();
+      } else if (operation.type === 'undo' || operation.type === 'deleteWords') {
+        // Counted undo/delete: "отмена три" / "удали пять" — a bare command
+        // drops a single chunk / a single word.
+        let times = 1;
+        if (operation.number) {
+          if (/^\d+$/.test(operation.number)) {
+            times = parseInt(operation.number, 10);
+          } else {
+            const countTable = undoCountWordsByLanguage[lang] || {};
+            times = countTable[operation.number.toLocaleLowerCase()] || 1;
+          }
+          times = Math.min(Math.max(times, 1), 20);
+        }
+        if (operation.type === 'undo') {
+          let popped = false;
+          while (times > 0 && finalChunks.length > 0) {
+            finalChunks.pop();
+            popped = true;
+            times -= 1;
+          }
+          if (popped) {
+            rebuildFinalTranscript();
+          }
+        } else {
+          const shortened = removeTrailingWords(finalTranscript, times);
+          if (shortened !== finalTranscript) {
+            // Word boundaries ignore chunk boundaries — the remainder becomes
+            // a single chunk; further appends join onto it normally.
+            finalChunks = shortened ? [shortened] : [];
+            rebuildFinalTranscript();
+          }
         }
       } else if (operation.type === 'paragraph') {
         finalChunks.push('\n');
@@ -2722,9 +2799,26 @@ const resolveCurrentTabId = async () => {
       return;
     }
 
-    const pending = pendingInterimResults;
+    let pending = pendingInterimResults;
     pendingInterimResults = [];
     const commandsEnabled = Boolean(getState().isVoiceCommandsEnabled);
+    if (commandsEnabled && pending.length > 0) {
+      // Never commit a trailing fragment that is a strict prefix of a command
+      // word ("уда" of "удали"): baking it in would freeze the partial word as
+      // plain text and the completed command would never parse. Skip the slot
+      // for this commit — the final re-processes the whole word correctly.
+      const commitLang = (getState().recognitionLanguage || 'en-US').split('-')[0];
+      const commitEntries = getCommandEntries(commitLang, !NO_WORD_BOUNDARY_LANGS.has(commitLang));
+      const lastWord = (pending[pending.length - 1].text.trim().toLowerCase().split(/\s+/).pop()) || '';
+      if (lastWord.length >= 2 && !/\d/.test(lastWord) && commitEntries.some(({command}) =>
+        command.toLowerCase().split(/\s+/).some((cw) => cw.startsWith(lastWord) && cw !== lastWord)
+      )) {
+        pending = pending.slice(0, -1);
+        if (!pending.length) {
+          return;
+        }
+      }
+    }
     pending.forEach(({index, transcript, text}) => {
       // Remember the exact snapshot before applying it. If SpeechRecognition
       // later revises this same result slot, only a clearly appended suffix is
@@ -2860,6 +2954,17 @@ const resolveCurrentTabId = async () => {
         }
       }
     }
+    if (voiceCommandsEnabled && newInterimTranscript) {
+      // Strip complete command matches from the live preview only — execution
+      // still happens in the final/commit paths from raw transcripts. Without
+      // this the command words flash in the input while the user is speaking.
+      let preview = newInterimTranscript;
+      for (const {re} of getCommandEntries(lang, requireWordBoundary)) {
+        re.lastIndex = 0;
+        preview = preview.replace(re, ' ');
+      }
+      newInterimTranscript = preview.replace(/\s+/g, ' ').trim();
+    }
     interimTranscript = newInterimTranscript;
     pendingInterimResults = newPendingInterimResults;
     applyTranscriptsToInput();
@@ -2992,7 +3097,13 @@ const resolveCurrentTabId = async () => {
     }
   });
 
-  const vttDebug = (...args) => console.log('[vtt]', ...args);
+  // Verbose dev logging — enabled via the debug toggle in Settings.
+  // Keep production consoles clean; errors/warnings above stay unconditional.
+  const vttDebug = (...args) => {
+    if (getState().isDebugLoggingEnabled) {
+      console.log('[vtt]', ...args);
+    }
+  };
 
   recognition.onstart = () => {
     cancelPendingInterimCommit();

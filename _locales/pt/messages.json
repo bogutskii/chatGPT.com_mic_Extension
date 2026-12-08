@@ -242,6 +242,14 @@
     "message": "Emite um bipe nos últimos segundos antes do envio automático — escolha aviso de 3 s ou 5 s.",
     "description": "Hint for the countdown warning sound option."
   },
+  "debugLogging": {
+    "message": "Registro de depuração",
+    "description": "Checkbox label: enable verbose dev-mode console logging."
+  },
+  "debugLoggingHint": {
+    "message": "Modo desenvolvedor — grava diagnósticos detalhados [vtt] no console do navegador. Útil ao relatar erros; mantenha desativado caso contrário.",
+    "description": "Hint for the debug logging option."
+  },
   "reviewPromptTitle": {
     "message": "Gostando do ditado por voz?",
     "description": "Title of the one-time review prompt shown after first dictation."
@@ -295,6 +303,12 @@
   },
   "voiceCmdHint_undo": {
     "message": "Remove a última frase ditada. Integrado: «desfazer», «undo». Adicione as suas frases separadas por vírgulas."
+  },
+  "voiceCmd_deleteWords": {
+    "message": "Excluir palavras"
+  },
+  "voiceCmdHint_deleteWords": {
+    "message": "Exclui palavras finais uma a uma: «apagar» remove uma, «apagar cinco» remove cinco. Uma palavra é tudo entre espaços, incluindo pontuação. Adicione suas frases separadas por vírgulas."
   },
   "voiceCmd_paragraph": {
     "message": "Novo parágrafo"

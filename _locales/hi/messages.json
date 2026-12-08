@@ -242,6 +242,14 @@
     "message": "ऑटो-सेंड से पहले अंतिम सेकंडों पर बीप करता है — 3s या 5s चेतावनी चुनें।",
     "description": "Hint for the countdown warning sound option."
   },
+  "debugLogging": {
+    "message": "डिबग लॉगिंग",
+    "description": "Checkbox label: enable verbose dev-mode console logging."
+  },
+  "debugLoggingHint": {
+    "message": "डेवलपर मोड — ब्राउज़र कंसोल में विस्तृत [vtt] डायग्नोस्टिक्स लिखता है। बग रिपोर्ट करते समय उपयोगी; अन्यथा बंद रखें।",
+    "description": "Hint for the debug logging option."
+  },
   "reviewPromptTitle": {
     "message": "वॉइस डिक्टेशन पसंद आया?",
     "description": "Title of the one-time review prompt shown after first dictation."
@@ -295,6 +303,12 @@
   },
   "voiceCmdHint_undo": {
     "message": "अंतिम बोला गया वाक्य हटाता है। बिल्ट-इन: «undo», «पूर्ववत»। अपने वाक्यांश कॉमा से अलग करके जोड़ें।"
+  },
+  "voiceCmd_deleteWords": {
+    "message": "शब्द हटाएँ"
+  },
+  "voiceCmdHint_deleteWords": {
+    "message": "अंतिम शब्दों को एक-एक करके हटाता है: «हटाओ» एक शब्द, «हटाओ पांच» पांच शब्द हटाता है। शब्द वह है जो रिक्त स्थान के बीच है, विराम चिह्न सहित। अपने वाक्यांश अल्पविराम से जोड़ें।"
   },
   "voiceCmd_paragraph": {
     "message": "नया पैराग्राफ"

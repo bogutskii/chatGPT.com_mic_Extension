@@ -19,6 +19,7 @@ let state = {
   hasSeenOnboarding: false,
   hasSeenVoiceCommandsNotice: false,
   hasSeenReviewPrompt: false,
+  isDebugLoggingEnabled: false,
   lastSeenVersion: '',
   theme: 'system',
   qwenDarkTheme: false,

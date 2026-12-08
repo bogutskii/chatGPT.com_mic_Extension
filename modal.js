@@ -705,7 +705,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   });
 
   const VOICE_COMMAND_ACTIONS = [
-    'undo', 'paragraph', 'clear', 'stop', 'switchLanguage', 'send',
+    'undo', 'deleteWords', 'paragraph', 'clear', 'stop', 'switchLanguage', 'send',
     'setTimer', 'removeTimer',
   ];
 
@@ -948,6 +948,36 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   centerButtonsRow.appendChild(centerMicButton);
   centerButtonsRow.appendChild(centerPanelButton);
   settingsPanels.general.appendChild(centerButtonsRow);
+
+  // Debug logging toggle (dev mode). Verbose [vtt] console diagnostics are
+  // gated behind this flag — off by default for regular users.
+  const debugContainer = document.createElement('div');
+  debugContainer.classList.add('silence-autosend-container', 'settings-card', 'debug-logging-container');
+
+  const debugRow = document.createElement('div');
+  debugRow.classList.add('silence-autosend-row');
+
+  const debugLabel = document.createElement('label');
+  debugLabel.classList.add('autogeneration-info');
+  debugLabel.htmlFor = 'debugLoggingCheckbox';
+  debugLabel.appendChild(makeLabelText(t('debugLogging'), t('debugLoggingHint')));
+
+  const debugCheckbox = document.createElement('input');
+  debugCheckbox.type = 'checkbox';
+  debugCheckbox.id = 'debugLoggingCheckbox';
+  debugCheckbox.checked = Boolean(state.isDebugLoggingEnabled);
+  const debugControl = document.createElement('span');
+  debugControl.classList.add('control-group');
+  debugControl.appendChild(debugCheckbox);
+
+  debugCheckbox.addEventListener('change', () => {
+    setState({isDebugLoggingEnabled: debugCheckbox.checked});
+  });
+
+  debugRow.appendChild(debugLabel);
+  debugRow.appendChild(debugControl);
+  debugContainer.appendChild(debugRow);
+  settingsPanels.general.appendChild(debugContainer);
 
   // Changelog badge + tooltip
   const changelogBadge = document.createElement('button');
