@@ -2841,6 +2841,30 @@ const resolveCurrentTabId = async () => {
     if (!isRecognitionRunning || isPushToTalkActive || !pendingInterimResults.length) {
       return;
     }
+    // Execute commands the moment they are complete in the speech stream —
+    // no pause timeout, no waiting for the final. Say the number without a
+    // pause ("удали два") so it is captured as part of the same command.
+    if (Boolean(getState().isVoiceCommandsEnabled)) {
+      const cmdLang = (getState().recognitionLanguage || 'en-US').split('-')[0];
+      const cmdEntries = getCommandEntries(cmdLang, !NO_WORD_BOUNDARY_LANGS.has(cmdLang));
+      const pendingText = pendingInterimResults.map(({text}) => text).join(' ');
+      const commandMatch = findEarliestCommand(pendingText, cmdEntries);
+      if (commandMatch) {
+        // Numbered commands ("удали два"): when a bare numbered-capable command
+        // sits at the very end of the stream, grant a short grace window for
+        // the count word — otherwise "удали" would fire before "два" arrives.
+        // Commands already carrying a number, mid-text commands and commands
+        // without counts execute immediately.
+        const numberedCapable = ['undo', 'deleteWords', 'setTimer'].includes(commandMatch.type);
+        const atStreamEnd = commandMatch.end >= pendingText.trimEnd().length;
+        if (!numberedCapable || commandMatch.number || !atStreamEnd) {
+          commitPendingInterimResults();
+          return;
+        }
+        interimCommitTimer = setTimeout(commitPendingInterimResults, 700);
+        return;
+      }
+    }
     interimCommitTimer = setTimeout(commitPendingInterimResults, INTERIM_COMMIT_PAUSE_MS);
   };
 
