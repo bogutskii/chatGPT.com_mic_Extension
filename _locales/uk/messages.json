@@ -416,5 +416,20 @@
   },
   "voiceCommandsGuideBetaReport": {
     "message": "Повідомити про помилку"
+  },
+  "updateAvailableTitle": {
+    "message": "Доступне оновлення"
+  },
+  "updateAvailableText": {
+    "message": "Готова нова версія. Щоб оновити: відкрийте chrome://extensions, увімкніть режим розробника та натисніть «Оновити» — або просто перезапустіть браузер."
+  },
+  "updateCheckButton": {
+    "message": "Перевірити оновлення"
+  },
+  "updateCheckNone": {
+    "message": "У вас остання версія"
+  },
+  "updateCheckError": {
+    "message": "Не вдалося перевірити оновлення — спробуйте пізніше."
   }
 }

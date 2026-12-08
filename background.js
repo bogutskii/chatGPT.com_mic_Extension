@@ -114,6 +114,36 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message?.action === 'check-for-updates') {
+    try {
+      chrome.runtime.requestUpdateCheck((status, details) => {
+        void chrome.runtime.lastError;
+        if (status === 'update_available') {
+          markUpdateAvailable(details?.version || '');
+          sendResponse({status: 'update_available', version: details?.version || ''});
+        } else if (status === 'no_update') {
+          sendResponse({status: 'no_update'});
+        } else {
+          sendResponse({status: 'error'});
+        }
+      });
+    } catch {
+      sendResponse({status: 'error'});
+    }
+    return true;
+  }
+
+  if (message?.action === 'dismiss-update') {
+    // One-shot notification: once dismissed, the badge and the card stay
+    // hidden for this version (a newer release re-arms them via its key).
+    chrome.storage.local.get('pendingUpdateVersion', (result) => {
+      chrome.storage.local.set({dismissedUpdateVersion: result.pendingUpdateVersion ?? ''});
+      chrome.action.setBadgeText({text: ''});
+    });
+    sendResponse({success: true});
+    return false;
+  }
+
   if (message?.action === 'open-site-tab') {
     const allowed = [
       'https://chatgpt.com/',
@@ -136,4 +166,44 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   return false;
+});
+
+// --- Update availability notifier ---
+// Chrome downloads store updates automatically but applies them only on
+// browser restart — users who never restart sit on old versions. Nudge the
+// check every 4 hours; when an update is staged, badge the icon and remember
+// it for the popup card. No auto-reload: the user updates manually.
+const UPDATE_CHECK_ALARM = 'vtt-update-check';
+
+const markUpdateAvailable = async (version) => {
+  await chrome.storage.local.set({pendingUpdateVersion: version || ''});
+  chrome.action.setBadgeText({text: '!'});
+  chrome.action.setBadgeBackgroundColor({color: '#e5484d'});
+};
+
+chrome.runtime.onUpdateAvailable.addListener((details) => {
+  markUpdateAvailable(details?.version || '');
+});
+
+const runUpdateCheck = () => {
+  try {
+    chrome.runtime.requestUpdateCheck((status, details) => {
+      void chrome.runtime.lastError;
+      if (status === 'update_available') {
+        markUpdateAvailable(details?.version || '');
+      }
+    });
+  } catch {}
+};
+
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.alarms.create(UPDATE_CHECK_ALARM, {periodInMinutes: 240});
+  // A freshly updated extension matches the store version — clear stale flags.
+  chrome.storage.local.remove('pendingUpdateVersion');
+  chrome.action.setBadgeText({text: ''});
+  runUpdateCheck();
+});
+chrome.runtime.onStartup.addListener(runUpdateCheck);
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === UPDATE_CHECK_ALARM) runUpdateCheck();
 });

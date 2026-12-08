@@ -416,5 +416,20 @@
   },
   "voiceCommandsGuideBetaReport": {
     "message": "报告错误"
+  },
+  "updateAvailableTitle": {
+    "message": "有可用更新"
+  },
+  "updateAvailableText": {
+    "message": "新版本已就绪。更新方法：打开 chrome://extensions，启用开发者模式并点击「更新」——或者直接重启浏览器。"
+  },
+  "updateCheckButton": {
+    "message": "检查更新"
+  },
+  "updateCheckNone": {
+    "message": "您使用的是最新版本"
+  },
+  "updateCheckError": {
+    "message": "无法检查更新——请稍后重试。"
   }
 }

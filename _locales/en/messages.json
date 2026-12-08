@@ -416,5 +416,20 @@
   },
   "voiceCommandsGuideBetaReport": {
     "message": "Report a bug"
+  },
+  "updateAvailableTitle": {
+    "message": "Update available"
+  },
+  "updateAvailableText": {
+    "message": "A new version is ready. To update: open chrome://extensions, enable Developer mode and click Update — or just restart the browser."
+  },
+  "updateCheckButton": {
+    "message": "Check for updates"
+  },
+  "updateCheckNone": {
+    "message": "You have the latest version"
+  },
+  "updateCheckError": {
+    "message": "Couldn't check for updates — try again later."
   }
 }

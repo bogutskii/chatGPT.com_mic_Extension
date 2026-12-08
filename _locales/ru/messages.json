@@ -416,5 +416,20 @@
   },
   "voiceCommandsGuideBetaReport": {
     "message": "Сообщить об ошибке"
+  },
+  "updateAvailableTitle": {
+    "message": "Доступно обновление"
+  },
+  "updateAvailableText": {
+    "message": "Готова новая версия. Чтобы обновить: откройте chrome://extensions, включите режим разработчика и нажмите «Обновить» — или просто перезапустите браузер."
+  },
+  "updateCheckButton": {
+    "message": "Проверить обновления"
+  },
+  "updateCheckNone": {
+    "message": "У вас последняя версия"
+  },
+  "updateCheckError": {
+    "message": "Не удалось проверить обновления — попробуйте позже."
   }
 }

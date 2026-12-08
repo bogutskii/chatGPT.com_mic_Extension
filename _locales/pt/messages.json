@@ -416,5 +416,20 @@
   },
   "voiceCommandsGuideBetaReport": {
     "message": "Relatar um erro"
+  },
+  "updateAvailableTitle": {
+    "message": "Atualização disponível"
+  },
+  "updateAvailableText": {
+    "message": "Uma nova versão está pronta. Para atualizar: abra chrome://extensions, ative o modo de desenvolvedor e clique em Atualizar — ou simplesmente reinicie o navegador."
+  },
+  "updateCheckButton": {
+    "message": "Verificar atualizações"
+  },
+  "updateCheckNone": {
+    "message": "Você tem a versão mais recente"
+  },
+  "updateCheckError": {
+    "message": "Não foi possível verificar atualizações — tente novamente mais tarde."
   }
 }

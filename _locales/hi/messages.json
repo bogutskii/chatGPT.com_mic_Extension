@@ -416,5 +416,20 @@
   },
   "voiceCommandsGuideBetaReport": {
     "message": "बग रिपोर्ट करें"
+  },
+  "updateAvailableTitle": {
+    "message": "अपडेट उपलब्ध"
+  },
+  "updateAvailableText": {
+    "message": "नया संस्करण तैयार है। अपडेट करने के लिए: chrome://extensions खोलें, डेवलपर मोड चालू करें और अपडेट पर क्लिक करें — या बस ब्राउज़र को पुनः आरंभ करें।"
+  },
+  "updateCheckButton": {
+    "message": "अपडेट जांचें"
+  },
+  "updateCheckNone": {
+    "message": "आपके पास नवीनतम संस्करण है"
+  },
+  "updateCheckError": {
+    "message": "अपडेट जांच नहीं सका — बाद में पुनः प्रयास करें।"
   }
 }

@@ -416,5 +416,20 @@
   },
   "voiceCommandsGuideBetaReport": {
     "message": "Signaler un bug"
+  },
+  "updateAvailableTitle": {
+    "message": "Mise à jour disponible"
+  },
+  "updateAvailableText": {
+    "message": "Une nouvelle version est prête. Pour mettre à jour : ouvrez chrome://extensions, activez le mode développeur et cliquez sur Mettre à jour — ou redémarrez simplement le navigateur."
+  },
+  "updateCheckButton": {
+    "message": "Rechercher des mises à jour"
+  },
+  "updateCheckNone": {
+    "message": "Vous avez la dernière version"
+  },
+  "updateCheckError": {
+    "message": "Impossible de vérifier les mises à jour — réessayez plus tard."
   }
 }
