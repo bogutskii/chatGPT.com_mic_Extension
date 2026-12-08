@@ -4,7 +4,7 @@
     "description": "Nombre de la extensión en la barra de Chrome y la Web Store."
   },
   "extensionDescription": {
-    "message": "Dicta en ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai y Perplexity: comandos de voz, reemplazos y autoenvío.",
+    "message": "Dicta en chats de IA populares — voz a texto con comandos de voz, reemplazos de frases y envío automático.",
     "description": "Descripción corta para la Chrome Web Store y la página de gestión de extensiones."
   },
   "settingsTitle": {

@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "Dictez dans ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai et Perplexity — commandes vocales, remplacements, envoi auto.",
+    "message": "Dictez dans les chats IA populaires — reconnaissance vocale, commandes vocales, remplacements, envoi automatique.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {

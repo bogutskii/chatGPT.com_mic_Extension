@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "在 ChatGPT、DeepSeek、Kimi、Qwen、Grok、Z.ai 和 Perplexity 中语音输入——语音命令、短语替换、自动发送。",
+    "message": "在主流 AI 聊天中语音输入——语音命令、短语替换、静音自动发送。",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {

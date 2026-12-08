@@ -4,7 +4,7 @@
     "description": "Название расширения в панели Chrome и Web Store."
   },
   "extensionDescription": {
-    "message": "Диктовка в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai и Perplexity — команды, замены фраз, автоотправка.",
+    "message": "Диктовка в популярных AI-чатах — распознавание речи, голосовые команды, замены фраз, автоотправка.",
     "description": "Краткое описание для Chrome Web Store и страницы управления расширениями."
   },
   "settingsTitle": {

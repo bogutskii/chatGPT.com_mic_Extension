@@ -16,7 +16,7 @@ const LISTING = {
   en: {
     name: 'English',
     title: 'Voice input for AI chats',
-    short: 'Speak instead of typing in ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai and Perplexity. Auto-send on silence, voice commands, phrase replacements, push-to-talk.',
+    short: 'Speak instead of typing in popular AI chats. Auto-send on silence, voice commands, phrase replacements, push-to-talk.',
     featuresHeader: 'Key features:',
     features: [
       'Real-time speech-to-text in supported AI chat input fields',
@@ -41,7 +41,7 @@ const LISTING = {
   ru: {
     name: 'Russian',
     title: 'Голосовой ввод для AI-чатов',
-    short: 'Говорите вместо печати в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai и Perplexity. Автоотправка по тишине, голосовые команды, замены фраз, режим рации.',
+    short: 'Говорите вместо печати в популярных AI-чатах. Автоотправка по тишине, голосовые команды, замены фраз, режим рации.',
     featuresHeader: 'Основные возможности:',
     features: [
       'Превращайте голос в текст прямо в полях ввода поддерживаемых AI-чатов',
@@ -67,7 +67,7 @@ const LISTING = {
   es: {
     name: 'Spanish',
     title: 'Dictado por voz para chats IA',
-    short: 'Habla en vez de escribir en ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai y Perplexity. Envío automático tras silencio, comandos de voz, reemplazos de frases, modo walkie-talkie.',
+    short: 'Habla en vez de escribir en chats de IA populares. Envío automático tras silencio, comandos de voz, reemplazos, walkie-talkie.',
     featuresHeader: 'Características principales:',
     features: [
       'Conversión de voz a texto en tiempo real en campos de entrada de chats de IA compatibles',
@@ -92,7 +92,7 @@ const LISTING = {
   uk: {
     name: 'Ukrainian',
     title: 'Голосове введення для AI-чатів',
-    short: 'Говоріть замість друкування в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai та Perplexity. Автовідправка за тишею, голосові команди, заміни фраз, режим рації.',
+    short: 'Говоріть замість друкування в популярних AI-чатах. Автовідправка за тишею, голосові команди, заміни фраз, режим рації.',
     featuresHeader: 'Основні можливості:',
     features: [
       'Розпізнавання мови в реальному часі в полях введення підтримуваних AI-чатів',
@@ -117,7 +117,7 @@ const LISTING = {
   zh: {
     name: 'Chinese',
     title: 'AI 聊天语音输入',
-    short: '在 ChatGPT、DeepSeek、Kimi、Qwen、Grok、Z.ai 和 Perplexity 中说话代替打字。静音自动发送、语音命令、短语替换、一键通模式。',
+    short: '在主流 AI 聊天中说话代替打字。静音自动发送、语音命令、短语替换、一键通模式。',
     featuresHeader: '主要功能：',
     features: [
       '支持的 AI 聊天输入框中的实时语音转文字',
@@ -142,7 +142,7 @@ const LISTING = {
   ko: {
     name: 'Korean',
     title: 'AI 채팅 음성 입력',
-    short: 'ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity에서 타이핑 대신 말하세요. 침묵 시 자동 전송, 음성 명령, 구문 대체, 무전기 모드.',
+    short: '인기 AI 채팅에서 타이핑 대신 말하세요. 침묵 시 자동 전송, 음성 명령, 구문 대체, 무전기 모드.',
     featuresHeader: '주요 기능:',
     features: [
       '지원되는 AI 채팅 입력 필드의 실시간 음성 인식',
@@ -167,7 +167,7 @@ const LISTING = {
   fr: {
     name: 'French',
     title: 'Dictée vocale pour les chats IA',
-    short: 'Parlez au lieu de taper dans ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai et Perplexity. Envoi automatique en cas de silence, commandes vocales, remplacements de phrases, mode talkie-walkie.',
+    short: 'Parlez au lieu de taper dans les chats IA populaires. Envoi automatique au silence, commandes vocales, remplacements, talkie-walkie.',
     featuresHeader: 'Fonctionnalités principales :',
     features: [
       'Reconnaissance vocale en temps réel dans les champs de chat IA pris en charge',
@@ -192,7 +192,7 @@ const LISTING = {
   pt: {
     name: 'Portuguese',
     title: 'Ditado por voz para chats de IA',
-    short: 'Fale em vez de digitar no ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai e Perplexity. Envio automático em silêncio, comandos de voz, substituições de frases, modo rádio.',
+    short: 'Fale em vez de digitar em chats de IA populares. Envio automático no silêncio, comandos de voz, substituições, modo rádio.',
     featuresHeader: 'Principais recursos:',
     features: [
       'Reconhecimento de voz em tempo real nos campos de entrada de chats de IA compatíveis',
@@ -217,7 +217,7 @@ const LISTING = {
   hi: {
     name: 'Hindi',
     title: 'AI चैट के लिए वॉइस इनपुट',
-    short: 'ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai और Perplexity में टाइपिंग के बजाय बोलें। शांति पर ऑटो-सेंड, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, वॉकी-टॉकी मोड।',
+    short: 'लोकप्रिय AI चैट में टाइपिंग के बजाय बोलें। शांति पर ऑटो-सेंड, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, वॉकी-टॉकी मोड।',
     featuresHeader: 'मुख्य विशेषताएँ:',
     features: [
       'समर्थित AI चैट इनपुट फ़ील्ड में रीयल-टाइम स्पीच रिकग्निशन',

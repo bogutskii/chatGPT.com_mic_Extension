@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity에서 받아쓰기 — 음성 명령, 구문 대체, 자동 전송.",
+    "message": "인기 AI 채팅에서 음성으로 입력하세요 — 음성 명령, 구문 대체, 침묵 시 자동 전송.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {

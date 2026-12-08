@@ -12,7 +12,7 @@ Paste these into the Chrome Web Store Dashboard under the **Store listing** tab 
 Voice input for AI chats
 
 **Short description**  
-Speak instead of typing in ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai and Perplexity. Auto-send on silence, voice commands, phrase replacements, push-to-talk.
+Speak instead of typing in popular AI chats. Auto-send on silence, voice commands, phrase replacements, push-to-talk.
 
 **Full description**  
 Voice typing for popular AI chats — speech-to-text dictation right in the chat input field.
@@ -66,7 +66,7 @@ Your voice data never leaves your device. All processing happens inside the brow
 Голосовой ввод для AI-чатов
 
 **Short description**  
-Говорите вместо печати в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai и Perplexity. Автоотправка по тишине, голосовые команды, замены фраз, режим рации.
+Говорите вместо печати в популярных AI-чатах. Автоотправка по тишине, голосовые команды, замены фраз, режим рации.
 
 **Full description**  
 Голосовой ввод для популярных AI-чатов — распознавание речи прямо в поле ввода чата.
@@ -121,7 +121,7 @@ Your voice data never leaves your device. All processing happens inside the brow
 Dictado por voz para chats IA
 
 **Short description**  
-Habla en vez de escribir en ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai y Perplexity. Envío automático tras silencio, comandos de voz, reemplazos de frases, modo walkie-talkie.
+Habla en vez de escribir en chats de IA populares. Envío automático tras silencio, comandos de voz, reemplazos, walkie-talkie.
 
 **Full description**  
 Escritura por voz para los chats de IA más populares — dictado de voz a texto directamente en el campo del chat.
@@ -175,7 +175,7 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 Голосове введення для AI-чатів
 
 **Short description**  
-Говоріть замість друкування в ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai та Perplexity. Автовідправка за тишею, голосові команди, заміни фраз, режим рації.
+Говоріть замість друкування в популярних AI-чатах. Автовідправка за тишею, голосові команди, заміни фраз, режим рації.
 
 **Full description**  
 Голосове введення для популярних AI-чатів — розпізнавання мовлення прямо в полі вводу чату.
@@ -229,7 +229,7 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 AI 聊天语音输入
 
 **Short description**  
-在 ChatGPT、DeepSeek、Kimi、Qwen、Grok、Z.ai 和 Perplexity 中说话代替打字。静音自动发送、语音命令、短语替换、一键通模式。
+在主流 AI 聊天中说话代替打字。静音自动发送、语音命令、短语替换、一键通模式。
 
 **Full description**  
 适用于主流 AI 聊天的语音输入——在聊天输入框中直接语音转文字。
@@ -283,7 +283,7 @@ AI 聊天语音输入
 AI 채팅 음성 입력
 
 **Short description**  
-ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity에서 타이핑 대신 말하세요. 침묵 시 자동 전송, 음성 명령, 구문 대체, 무전기 모드.
+인기 AI 채팅에서 타이핑 대신 말하세요. 침묵 시 자동 전송, 음성 명령, 구문 대체, 무전기 모드.
 
 **Full description**  
 인기 AI 채팅용 음성 입력 — 채팅 입력란에서 바로 음성을 텍스트로 변환합니다.
@@ -337,7 +337,7 @@ ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai, Perplexity에서 타이핑 대신 말
 Dictée vocale pour les chats IA
 
 **Short description**  
-Parlez au lieu de taper dans ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai et Perplexity. Envoi automatique en cas de silence, commandes vocales, remplacements de phrases, mode talkie-walkie.
+Parlez au lieu de taper dans les chats IA populaires. Envoi automatique au silence, commandes vocales, remplacements, talkie-walkie.
 
 **Full description**  
 Saisie vocale pour les chats IA populaires — dictée vocale directement dans le champ de saisie du chat.
@@ -391,7 +391,7 @@ Vos données vocales ne quittent jamais votre appareil. Tout le traitement s'eff
 Ditado por voz para chats de IA
 
 **Short description**  
-Fale em vez de digitar no ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai e Perplexity. Envio automático em silêncio, comandos de voz, substituições de frases, modo rádio.
+Fale em vez de digitar em chats de IA populares. Envio automático no silêncio, comandos de voz, substituições, modo rádio.
 
 **Full description**  
 Digitação por voz para os chats de IA populares — reconhecimento de fala direto no campo de entrada do chat.
@@ -445,7 +445,7 @@ Seus dados de voz nunca saem do seu dispositivo. Todo o processamento ocorre den
 AI चैट के लिए वॉइस इनपुट
 
 **Short description**  
-ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai और Perplexity में टाइपिंग के बजाय बोलें। शांति पर ऑटो-सेंड, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, वॉकी-टॉकी मोड।
+लोकप्रिय AI चैट में टाइपिंग के बजाय बोलें। शांति पर ऑटो-सेंड, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, वॉकी-टॉकी मोड।
 
 **Full description**  
 लोकप्रिय AI चैट के लिए वॉइस टाइपिंग — चैट इनपुट में सीधे स्पीच-टू-टेक्स्ट डिक्टेशन।

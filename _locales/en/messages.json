@@ -4,7 +4,7 @@
     "description": "Extension name shown in Chrome toolbar and Web Store."
   },
   "extensionDescription": {
-    "message": "Dictate in ChatGPT, DeepSeek, Kimi, Qwen, Grok, Z.ai and Perplexity — voice commands, phrase replacements, auto-send.",
+    "message": "Dictate in popular AI chats — speech-to-text with voice commands, phrase replacements and auto-send on silence.",
     "description": "Short description for Chrome Web Store and extension management page."
   },
   "settingsTitle": {
