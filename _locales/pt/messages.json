@@ -431,5 +431,74 @@
   },
   "updateCheckError": {
     "message": "Não foi possível verificar atualizações — tente novamente mais tarde."
+  },
+  "platformsTitle": {
+    "message": "Acesso a chats de IA"
+  },
+  "platformAlwaysOn": {
+    "message": "Sempre"
+  },
+  "platformEnabled": {
+    "message": "Ativo"
+  },
+  "platformEnable": {
+    "message": "Ativar"
+  },
+  "platformsHint": {
+    "message": "O acesso é solicitado para cada chat separadamente — ative apenas os serviços que você usa."
+  },
+  "accessPageTitle": {
+    "message": "Ativar acesso"
+  },
+  "accessPageEnable": {
+    "message": "Ativar acesso"
+  },
+  "accessPageDone": {
+    "message": "Acesso concedido! Você pode fechar esta aba e recarregar a página do chat."
+  },
+  "accessPageIntro": {
+    "message": "A extensão precisa de acesso a $1 para funcionar neste site. O Chrome pedirá confirmação."
+  },
+  "platformContextPrompt": {
+    "message": "Você está no $1 — ative o acesso para ditar aqui"
+  },
+  "settingsTabPlatforms": {
+    "message": "Plataformas"
+  },
+  "platformEnableAll": {
+    "message": "Ativar tudo"
+  },
+  "accessPageOpenSite": {
+    "message": "Abrir"
+  },
+  "platformRefresh": {
+    "message": "Atualizar acessos"
+  },
+  "updatePlatformsTitle": {
+    "message": "Novidade: Kimi, Qwen, Grok, Z.ai e Perplexity"
+  },
+  "updatePlatformsText": {
+    "message": "Esses chats ficam inativos até você permitir o acesso — o Chrome exige sua aprovação explícita para cada novo site. Ative todos de uma vez ou um por um."
+  },
+  "updatePlatformsButton": {
+    "message": "Permitir acesso"
+  },
+  "platformManualTitle": {
+    "message": "Não funcionou? Ative o acesso manualmente"
+  },
+  "platformManualStep1": {
+    "message": "Abra chrome://extensions em uma nova guia (ou menu do Chrome ⋮ → Extensões → Gerenciar extensões)."
+  },
+  "platformManualStep2": {
+    "message": "Encontre «$1» e clique em «Detalhes»."
+  },
+  "platformManualStep3": {
+    "message": "Role até a seção «Acesso a sites»."
+  },
+  "platformManualStep4": {
+    "message": "Escolha «Em sites específicos» e adicione os endereços dos chats desejados (ex.: https://www.kimi.ai/)."
+  },
+  "platformManualStep5": {
+    "message": "Ou mais simples: abra o site do chat, clique no ícone de quebra-cabeça no canto superior direito, encontre a extensão e no menu ⋮ escolha «Sempre permitir neste site»."
   }
 }

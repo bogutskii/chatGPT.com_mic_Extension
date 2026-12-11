@@ -431,5 +431,74 @@
   },
   "updateCheckError": {
     "message": "无法检查更新——请稍后重试。"
+  },
+  "platformsTitle": {
+    "message": "AI 聊天访问权限"
+  },
+  "platformAlwaysOn": {
+    "message": "始终"
+  },
+  "platformEnabled": {
+    "message": "已开启"
+  },
+  "platformEnable": {
+    "message": "开启"
+  },
+  "platformsHint": {
+    "message": "每个聊天的访问权限单独请求——只开启你使用的服务。"
+  },
+  "accessPageTitle": {
+    "message": "开启访问权限"
+  },
+  "accessPageEnable": {
+    "message": "开启访问权限"
+  },
+  "accessPageDone": {
+    "message": "权限已授予！你可以关闭此标签页并刷新聊天页面。"
+  },
+  "accessPageIntro": {
+    "message": "扩展需要访问 $1 才能在该网站工作。Chrome 会要求确认。"
+  },
+  "platformContextPrompt": {
+    "message": "您正在 $1 —— 开启权限即可在此听写"
+  },
+  "settingsTabPlatforms": {
+    "message": "平台"
+  },
+  "platformEnableAll": {
+    "message": "全部开启"
+  },
+  "accessPageOpenSite": {
+    "message": "打开"
+  },
+  "platformRefresh": {
+    "message": "刷新访问状态"
+  },
+  "updatePlatformsTitle": {
+    "message": "新增：Kimi、Qwen、Grok、Z.ai 和 Perplexity"
+  },
+  "updatePlatformsText": {
+    "message": "在您允许访问之前，这些聊天网站保持关闭状态——Chrome 要求对每个新网站进行明确授权。可以一次性全部启用或逐个启用。"
+  },
+  "updatePlatformsButton": {
+    "message": "启用访问"
+  },
+  "platformManualTitle": {
+    "message": "没有成功？手动启用访问权限"
+  },
+  "platformManualStep1": {
+    "message": "在新标签页中打开 chrome://extensions（或 Chrome 菜单 ⋮ → 扩展程序 → 管理扩展程序）。"
+  },
+  "platformManualStep2": {
+    "message": "找到“$1”并点击“详情”。"
+  },
+  "platformManualStep3": {
+    "message": "向下滚动到“网站访问权限”部分。"
+  },
+  "platformManualStep4": {
+    "message": "选择“在特定网站上”并添加所需的聊天网址（例如：https://www.kimi.ai/）。"
+  },
+  "platformManualStep5": {
+    "message": "或者更简单：打开聊天网站，点击右上角的拼图图标，找到该扩展，在其 ⋮ 菜单中选择“始终允许在此网站上”。"
   }
 }

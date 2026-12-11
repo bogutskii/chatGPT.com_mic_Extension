@@ -431,5 +431,74 @@
   },
   "updateCheckError": {
     "message": "업데이트를 확인할 수 없습니다 — 나중에 다시 시도하세요."
+  },
+  "platformsTitle": {
+    "message": "AI 채팅 접근 권한"
+  },
+  "platformAlwaysOn": {
+    "message": "항상"
+  },
+  "platformEnabled": {
+    "message": "켜짐"
+  },
+  "platformEnable": {
+    "message": "켜기"
+  },
+  "platformsHint": {
+    "message": "접근 권한은 채팅별로 개별 요청됩니다 — 사용하는 서비스만 켜세요."
+  },
+  "accessPageTitle": {
+    "message": "접근 권한 켜기"
+  },
+  "accessPageEnable": {
+    "message": "접근 권한 켜기"
+  },
+  "accessPageDone": {
+    "message": "접근 권한이 부여되었습니다! 이 탭을 닫고 채팅 페이지를 새로고침하세요."
+  },
+  "accessPageIntro": {
+    "message": "확장 프로그램이 이 사이트에서 작동하려면 $1 접근 권한이 필요합니다. Chrome이 확인을 요청합니다."
+  },
+  "platformContextPrompt": {
+    "message": "$1에 있습니다 — 여기서 받아쓰려면 접근을 켜세요"
+  },
+  "settingsTabPlatforms": {
+    "message": "플랫폼"
+  },
+  "platformEnableAll": {
+    "message": "모두 켜기"
+  },
+  "accessPageOpenSite": {
+    "message": "열기"
+  },
+  "platformRefresh": {
+    "message": "액세스 상태 새로 고침"
+  },
+  "updatePlatformsTitle": {
+    "message": "새로운 지원: Kimi, Qwen, Grok, Z.ai, Perplexity"
+  },
+  "updatePlatformsText": {
+    "message": "이 채팅들은 액세스를 허용하기 전까지 비활성 상태입니다 — Chrome은 새 사이트마다 명시적인 승인을 요구합니다. 한 번에 모두 켜거나 하나씩 켤 수 있습니다."
+  },
+  "updatePlatformsButton": {
+    "message": "액세스 허용"
+  },
+  "platformManualTitle": {
+    "message": "안 되나요? 수동으로 액세스 허용하기"
+  },
+  "platformManualStep1": {
+    "message": "새 탭에서 chrome://extensions를 엽니다(또는 Chrome 메뉴 ⋮ → 확장 프로그램 → 확장 프로그램 관리)."
+  },
+  "platformManualStep2": {
+    "message": "“$1”를 찾아 “세부정보”를 클릭합니다."
+  },
+  "platformManualStep3": {
+    "message": "“사이트 액세스” 섹션까지 아래로 스크롤합니다."
+  },
+  "platformManualStep4": {
+    "message": "“특정 사이트에서”를 선택하고 필요한 채팅 주소를 추가합니다(예: https://www.kimi.ai/)."
+  },
+  "platformManualStep5": {
+    "message": "더 쉬운 방법: 채팅 사이트를 열고 오른쪽 위 퍼즐 아이콘을 클릭한 뒤 확장 프로그램을 찾아 ⋮ 메뉴에서 “이 사이트에서 항상 허용”을 선택합니다."
   }
 }

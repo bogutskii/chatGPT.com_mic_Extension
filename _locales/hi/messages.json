@@ -431,5 +431,74 @@
   },
   "updateCheckError": {
     "message": "अपडेट जांच नहीं सका — बाद में पुनः प्रयास करें।"
+  },
+  "platformsTitle": {
+    "message": "AI चैट एक्सेस"
+  },
+  "platformAlwaysOn": {
+    "message": "हमेशा"
+  },
+  "platformEnabled": {
+    "message": "चालू"
+  },
+  "platformEnable": {
+    "message": "चालू करें"
+  },
+  "platformsHint": {
+    "message": "एक्सेस हर चैट के लिए अलग से मांगा जाता है — केवल वही सेवाएँ चालू करें जो आप उपयोग करते हैं।"
+  },
+  "accessPageTitle": {
+    "message": "एक्सेस चालू करें"
+  },
+  "accessPageEnable": {
+    "message": "एक्सेस चालू करें"
+  },
+  "accessPageDone": {
+    "message": "एक्सेस मिल गया! आप इस टैब को बंद करके चैट पेज रीलोड कर सकते हैं।"
+  },
+  "accessPageIntro": {
+    "message": "एक्सटेंशन को इस साइट पर काम करने के लिए $1 तक पहुंच की आवश्यकता है। Chrome पुष्टि मांगेगा।"
+  },
+  "platformContextPrompt": {
+    "message": "आप $1 पर हैं — यहाँ डिक्टेट करने के लिए एक्सेस चालू करें"
+  },
+  "settingsTabPlatforms": {
+    "message": "प्लेटफ़ॉर्म"
+  },
+  "platformEnableAll": {
+    "message": "सभी चालू करें"
+  },
+  "accessPageOpenSite": {
+    "message": "खोलें"
+  },
+  "platformRefresh": {
+    "message": "एक्सेस स्थिति रीफ्रेश करें"
+  },
+  "updatePlatformsTitle": {
+    "message": "नया: Kimi, Qwen, Grok, Z.ai और Perplexity"
+  },
+  "updatePlatformsText": {
+    "message": "ये चैट तब तक निष्क्रिय रहते हैं जब तक आप एक्सेस नहीं देते — Chrome को हर नई साइट के लिए आपकी स्पष्ट स्वीकृति चाहिए। सभी को एक साथ या एक-एक करके चालू करें।"
+  },
+  "updatePlatformsButton": {
+    "message": "एक्सेस चालू करें"
+  },
+  "platformManualTitle": {
+    "message": "काम नहीं हुआ? एक्सेस मैन्युअल रूप से चालू करें"
+  },
+  "platformManualStep1": {
+    "message": "नए टैब में chrome://extensions खोलें (या Chrome मेनू ⋮ → एक्सटेंशन → एक्सटेंशन प्रबंधित करें)।"
+  },
+  "platformManualStep2": {
+    "message": "«$1» ढूंढें और «विवरण» पर क्लिक करें।"
+  },
+  "platformManualStep3": {
+    "message": "नीचे «साइट एक्सेस» सेक्शन तक स्क्रॉल करें।"
+  },
+  "platformManualStep4": {
+    "message": "«विशिष्ट साइटों पर» चुनें और ज़रूरी चैट के पते जोड़ें (जैसे: https://www.kimi.ai/)।"
+  },
+  "platformManualStep5": {
+    "message": "या आसान तरीका: चैट साइट खोलें, ऊपर दाईं ओर पज़ल आइकन पर क्लिक करें, एक्सटेंशन ढूंढें और उसके ⋮ मेनू में «इस साइट पर हमेशा अनुमति दें» चुनें।"
   }
 }

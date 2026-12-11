@@ -2,6 +2,31 @@ import {getState, setState} from './state.js';
 import {t, UI_LANGUAGES, getStoreReviewUrl} from './i18n.js';
 import {CURRENT_VERSION} from './changelog.js';
 import {syncQwenDarkTheme} from './qwenTheme.js';
+import {PLATFORMS as PLATFORM_REGISTRY} from './platforms.js';
+
+// Requests optional platform access through the service worker. The click
+// gesture survives exactly one sendMessage hop on modern Chrome, so the
+// native prompt appears without opening any extra page; on older Chrome the
+// gesture is lost across messaging and we fall back to the access.html
+// bridge page. onGranted runs only when access was actually granted.
+const requestPlatformAccess = (platformId, onGranted) => {
+  const fallback = () => {
+    window.open(chrome.runtime.getURL(`access.html?platform=${platformId}`), '_blank', 'noopener');
+  };
+  try {
+    chrome.runtime.sendMessage({action: 'request-platform-access', platform: platformId}, (resp) => {
+      if (chrome.runtime.lastError || !resp || resp.error === 'gesture-lost') {
+        fallback();
+        return;
+      }
+      if (resp.granted && typeof onGranted === 'function') {
+        onGranted();
+      }
+    });
+  } catch {
+    fallback();
+  }
+};
 
 const loadCSS = (url) => {
   const existingLink = document.querySelector(`link[href="${url}"]`);
@@ -210,6 +235,7 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   const settingsTabButtons = {};
   const SETTINGS_TABS = [
     {id: 'general', labelKey: 'settingsTabGeneral'},
+    {id: 'platforms', labelKey: 'settingsTabPlatforms'},
     {id: 'dictation', labelKey: 'settingsTabDictation'},
     {id: 'commands', labelKey: 'settingsTabCommands'},
     {id: 'replacements', labelKey: 'settingsTabReplacements'},
@@ -221,6 +247,9 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
       settingsTabButtons[id].classList.toggle('is-active', id === tabId);
     });
   };
+  // Deep-link entry point: the post-update card opens settings straight on
+  // the Platforms tab. Same isolated world, so the window handoff is safe.
+  window.__vttActivateSettingsTab = activateSettingsTab;
 
   SETTINGS_TABS.forEach(({id, labelKey}) => {
     const tabButton = document.createElement('button');
@@ -979,6 +1008,149 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   debugContainer.appendChild(debugRow);
   settingsPanels.general.appendChild(debugContainer);
 
+  // Platform access manager — mirrors the popup section. Content scripts
+  // lack chrome.permissions entirely, so everything goes through the service
+  // worker: state queries, revokes, and requests (the click gesture survives
+  // one sendMessage hop on modern Chrome; otherwise access.html is used).
+  const platformAccessContainer = document.createElement('div');
+  platformAccessContainer.classList.add('silence-autosend-container', 'settings-card');
+
+  const platformAccessTitle = document.createElement('div');
+  platformAccessTitle.classList.add('voice-commands-guide-title');
+  platformAccessTitle.style.marginBottom = '8px';
+  platformAccessTitle.textContent = t('platformsTitle');
+  platformAccessContainer.appendChild(platformAccessTitle);
+
+  const platformRefreshBtn = document.createElement('button');
+  platformRefreshBtn.style.cssText = 'position:absolute;top:10px;right:10px;font-size:13px;border:none;background:transparent;color:inherit;opacity:.6;cursor:pointer;padding:2px 4px;line-height:1;';
+  platformRefreshBtn.textContent = '↻';
+  platformRefreshBtn.title = t('platformRefresh');
+  platformRefreshBtn.addEventListener('click', () => loadPlatformAccessStates());
+  platformAccessContainer.style.position = 'relative';
+  platformAccessContainer.appendChild(platformRefreshBtn);
+
+  const platformAccessHint = document.createElement('div');
+  platformAccessHint.classList.add('voice-commands-guide-text');
+  platformAccessHint.style.cssText = 'margin-bottom:10px;font-size:12px;opacity:.8;';
+  platformAccessHint.textContent = t('platformsHint');
+  platformAccessContainer.appendChild(platformAccessHint);
+
+  const enableAllRow = document.createElement('div');
+  enableAllRow.style.cssText = 'margin-bottom:12px;';
+  const enableAllBtn = document.createElement('button');
+  enableAllBtn.style.cssText = 'font-size:12px;font-weight:700;border:none;background:#1d8bf1;color:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;';
+  enableAllBtn.textContent = t('platformEnableAll');
+  enableAllBtn.addEventListener('click', () => {
+    requestPlatformAccess('all', loadPlatformAccessStates);
+  });
+  enableAllRow.appendChild(enableAllBtn);
+  platformAccessContainer.appendChild(enableAllRow);
+
+  const renderPlatformRows = (states) => {
+    platformAccessContainer.querySelectorAll('.platform-access-row').forEach((row) => row.remove());
+    PLATFORM_REGISTRY.forEach((platform) => {
+      // Honest state for every platform: even mandatory hosts can be
+      // withheld by the user in Chrome settings — show them as disabled then.
+      const granted = states
+        ? Boolean(states[platform.id])
+        : platform.mandatory;
+      const row = document.createElement('div');
+      row.classList.add('platform-access-row');
+      row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:6px 0;';
+
+      const chip = document.createElement('div');
+      chip.style.cssText = `width:24px;height:24px;border-radius:7px;background:${platform.color};color:#0d1017;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;`;
+      chip.textContent = platform.letter;
+
+      const name = document.createElement('div');
+      name.style.cssText = 'flex:1;font-size:13px;font-weight:600;';
+      name.textContent = platform.name;
+
+      const status = document.createElement('span');
+      status.style.cssText = `font-size:11px;font-weight:700;color:${granted ? '#16a34a' : '#999'};`;
+      status.textContent = granted
+        ? (platform.mandatory ? t('platformAlwaysOn') : t('platformEnabled'))
+        : '—';
+
+      row.appendChild(chip);
+      row.appendChild(name);
+      row.appendChild(status);
+
+      // Grant-only by design — no revoke in the extension UI: access is
+      // removed through Chrome's own site settings. The button appears only
+      // for platforms currently off (including withheld mandatory ones).
+      if (!granted) {
+        const action = document.createElement('button');
+        action.style.cssText = 'font-size:11px;font-weight:700;border:none;background:#1d8bf1;color:#fff;border-radius:7px;padding:4px 10px;cursor:pointer;';
+        action.textContent = t('platformEnable');
+        action.addEventListener('click', () => {
+          requestPlatformAccess(platform.id, loadPlatformAccessStates);
+        });
+        row.appendChild(action);
+      }
+      platformAccessContainer.appendChild(row);
+    });
+  };
+
+  const loadPlatformAccessStates = () => {
+    try {
+      chrome.runtime.sendMessage({action: 'get-platform-access'}, (response) => {
+        renderPlatformRows(response?.states || null);
+      });
+    } catch {
+      renderPlatformRows(null);
+    }
+  };
+  // Collapsible fallback instructions: granting access manually through
+  // chrome://extensions, for users whose in-app request failed or who got
+  // lost. Steps 2 uses the localized extension name as a substitution.
+  const manualBlock = document.createElement('div');
+  manualBlock.style.cssText = 'margin-top:14px;border-top:1px solid rgba(128,128,128,.2);padding-top:10px;';
+
+  const manualToggle = document.createElement('button');
+  manualToggle.style.cssText = 'display:flex;align-items:center;gap:6px;width:100%;border:none;background:transparent;color:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:2px 0;opacity:.75;text-align:left;';
+  const manualArrow = document.createElement('span');
+  manualArrow.style.cssText = 'font-size:10px;transition:transform .15s;';
+  manualArrow.textContent = '▶';
+  const manualLabel = document.createElement('span');
+  manualLabel.textContent = t('platformManualTitle');
+  manualToggle.appendChild(manualArrow);
+  manualToggle.appendChild(manualLabel);
+
+  const manualSteps = document.createElement('ol');
+  manualSteps.style.cssText = 'display:none;margin:8px 0 2px;padding-left:20px;font-size:12px;line-height:1.5;opacity:.85;';
+  ['platformManualStep1', 'platformManualStep2', 'platformManualStep3', 'platformManualStep4', 'platformManualStep5'].forEach((key) => {
+    const li = document.createElement('li');
+    li.style.marginBottom = '5px';
+    li.textContent = key === 'platformManualStep2' ? t(key, t('extensionName')) : t(key);
+    manualSteps.appendChild(li);
+  });
+
+  let manualOpen = false;
+  manualToggle.addEventListener('click', () => {
+    manualOpen = !manualOpen;
+    manualSteps.style.display = manualOpen ? 'block' : 'none';
+    manualArrow.style.transform = manualOpen ? 'rotate(90deg)' : 'none';
+  });
+
+  manualBlock.appendChild(manualToggle);
+  manualBlock.appendChild(manualSteps);
+  platformAccessContainer.appendChild(manualBlock);
+
+  loadPlatformAccessStates();
+  settingsPanels.platforms.appendChild(platformAccessContainer);
+
+  // The worker broadcasts access changes that happen outside the extension
+  // (Chrome settings, toolbar puzzle menu) — re-query instead of going stale.
+  if (!window.__vttAccessChangeListener) {
+    window.__vttAccessChangeListener = true;
+    chrome.runtime.onMessage.addListener((message) => {
+      if (message?.action === 'platform-access-changed') {
+        loadPlatformAccessStates();
+      }
+    });
+  }
+
   // Changelog badge + tooltip
   const changelogBadge = document.createElement('button');
   changelogBadge.classList.add('changelog-badge');
@@ -1077,17 +1249,33 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
       badge.setAttribute('role', 'button');
       const openSite = () => {
         const url = SITE_URLS[id];
-        // The background worker owns chrome.tabs; window.open is the fallback
-        // if the message channel is unavailable.
-        try {
-          chrome.runtime.sendMessage({action: 'open-site-tab', url}, () => {
-            if (chrome.runtime.lastError) {
-              window.open(url, '_blank', 'noopener');
-            }
-          });
-        } catch {
-          window.open(url, '_blank', 'noopener');
+        const openTarget = (target) => {
+          // The background worker owns chrome.tabs; window.open is the fallback
+          // if the message channel is unavailable.
+          try {
+            chrome.runtime.sendMessage({action: 'open-site-tab', url: target}, () => {
+              if (chrome.runtime.lastError) {
+                window.open(target, '_blank', 'noopener');
+              }
+            });
+          } catch {
+            window.open(target, '_blank', 'noopener');
+          }
+        };
+        // Optional platforms without granted access get no content script —
+        // opening the bare site would show a page where nothing works, so
+        // route the click through the access bridge first.
+        const platformEntry = (typeof PLATFORM_REGISTRY !== 'undefined')
+          ? PLATFORM_REGISTRY.find((pl) => pl.id === id && !pl.mandatory)
+          : null;
+        if (!platformEntry) {
+          openTarget(url);
+          return;
         }
+        // Already-granted origins resolve silently without a prompt, so the
+        // request is safe to fire unconditionally — the click gesture makes
+        // it in-place on modern Chrome (access.html otherwise).
+        requestPlatformAccess(id, () => openTarget(url));
       };
       badge.addEventListener('click', openSite);
       badge.addEventListener('keydown', (e) => {

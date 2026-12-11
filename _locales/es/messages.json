@@ -431,5 +431,74 @@
   },
   "updateCheckError": {
     "message": "No se pudo buscar actualizaciones — inténtalo más tarde."
+  },
+  "platformsTitle": {
+    "message": "Acceso a chats IA"
+  },
+  "platformAlwaysOn": {
+    "message": "Siempre"
+  },
+  "platformEnabled": {
+    "message": "Activo"
+  },
+  "platformEnable": {
+    "message": "Activar"
+  },
+  "platformsHint": {
+    "message": "El acceso se solicita para cada chat por separado: activa solo los servicios que uses."
+  },
+  "accessPageTitle": {
+    "message": "Activar acceso"
+  },
+  "accessPageEnable": {
+    "message": "Activar acceso"
+  },
+  "accessPageDone": {
+    "message": "¡Acceso concedido! Puedes cerrar esta pestaña y recargar la página del chat."
+  },
+  "accessPageIntro": {
+    "message": "La extensión necesita acceso a $1 para funcionar en este sitio. Chrome pedirá confirmación."
+  },
+  "platformContextPrompt": {
+    "message": "Estás en $1 — activa el acceso para dictar aquí"
+  },
+  "settingsTabPlatforms": {
+    "message": "Plataformas"
+  },
+  "platformEnableAll": {
+    "message": "Activar todo"
+  },
+  "accessPageOpenSite": {
+    "message": "Abrir"
+  },
+  "platformRefresh": {
+    "message": "Actualizar estados de acceso"
+  },
+  "updatePlatformsTitle": {
+    "message": "Novedad: Kimi, Qwen, Grok, Z.ai y Perplexity"
+  },
+  "updatePlatformsText": {
+    "message": "Estos chats permanecen inactivos hasta que permitas el acceso: Chrome exige tu aprobación explícita para cada sitio nuevo. Actívalos todos a la vez o uno por uno."
+  },
+  "updatePlatformsButton": {
+    "message": "Permitir acceso"
+  },
+  "platformManualTitle": {
+    "message": "¿No funcionó? Activa el acceso manualmente"
+  },
+  "platformManualStep1": {
+    "message": "Abre chrome://extensions en una pestaña nueva (o menú de Chrome ⋮ → Extensiones → Gestionar extensiones)."
+  },
+  "platformManualStep2": {
+    "message": "Busca «$1» y pulsa «Detalles»."
+  },
+  "platformManualStep3": {
+    "message": "Baja hasta la sección «Acceso al sitio»."
+  },
+  "platformManualStep4": {
+    "message": "Elige «En sitios específicos» y añade las direcciones de los chats que necesites (p. ej.: https://www.kimi.ai/)."
+  },
+  "platformManualStep5": {
+    "message": "O más fácil: abre el sitio del chat, pulsa el icono del puzle arriba a la derecha, busca la extensión y en su menú ⋮ elige «Permitir siempre en este sitio»."
   }
 }

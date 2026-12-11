@@ -431,5 +431,74 @@
   },
   "updateCheckError": {
     "message": "Impossible de vérifier les mises à jour — réessayez plus tard."
+  },
+  "platformsTitle": {
+    "message": "Accès aux chats IA"
+  },
+  "platformAlwaysOn": {
+    "message": "Toujours"
+  },
+  "platformEnabled": {
+    "message": "Actif"
+  },
+  "platformEnable": {
+    "message": "Activer"
+  },
+  "platformsHint": {
+    "message": "L'accès est demandé pour chaque chat séparément — n'activez que les services que vous utilisez."
+  },
+  "accessPageTitle": {
+    "message": "Activer l'accès"
+  },
+  "accessPageEnable": {
+    "message": "Activer l'accès"
+  },
+  "accessPageDone": {
+    "message": "Accès accordé ! Vous pouvez fermer cet onglet et recharger la page du chat."
+  },
+  "accessPageIntro": {
+    "message": "L'extension a besoin d'accéder à $1 pour fonctionner sur ce site. Chrome demandera confirmation."
+  },
+  "platformContextPrompt": {
+    "message": "Vous êtes sur $1 — activez l'accès pour dicter ici"
+  },
+  "settingsTabPlatforms": {
+    "message": "Plateformes"
+  },
+  "platformEnableAll": {
+    "message": "Tout activer"
+  },
+  "accessPageOpenSite": {
+    "message": "Ouvrir"
+  },
+  "platformRefresh": {
+    "message": "Actualiser les accès"
+  },
+  "updatePlatformsTitle": {
+    "message": "Nouveau : Kimi, Qwen, Grok, Z.ai et Perplexity"
+  },
+  "updatePlatformsText": {
+    "message": "Ces chats restent inactifs tant que vous n'autorisez pas l'accès — Chrome exige votre approbation explicite pour chaque nouveau site. Activez-les tous en une fois ou un par un."
+  },
+  "updatePlatformsButton": {
+    "message": "Autoriser l'accès"
+  },
+  "platformManualTitle": {
+    "message": "Ça n'a pas marché ? Activez l'accès manuellement"
+  },
+  "platformManualStep1": {
+    "message": "Ouvrez chrome://extensions dans un nouvel onglet (ou menu Chrome ⋮ → Extensions → Gérer les extensions)."
+  },
+  "platformManualStep2": {
+    "message": "Trouvez « $1 » et cliquez sur « Détails »."
+  },
+  "platformManualStep3": {
+    "message": "Faites défiler jusqu'à la section « Accès aux sites »."
+  },
+  "platformManualStep4": {
+    "message": "Choisissez « Sur des sites spécifiques » et ajoutez les adresses des chats souhaités (par ex. : https://www.kimi.ai/)."
+  },
+  "platformManualStep5": {
+    "message": "Ou plus simple : ouvrez le site du chat, cliquez sur l'icône puzzle en haut à droite, trouvez l'extension et dans son menu ⋮ choisissez « Toujours autoriser sur ce site »."
   }
 }

@@ -431,5 +431,74 @@
   },
   "updateCheckError": {
     "message": "Не удалось проверить обновления — попробуйте позже."
+  },
+  "platformsTitle": {
+    "message": "Доступ к AI-чатам"
+  },
+  "platformAlwaysOn": {
+    "message": "Всегда"
+  },
+  "platformEnabled": {
+    "message": "Вкл"
+  },
+  "platformEnable": {
+    "message": "Включить"
+  },
+  "platformsHint": {
+    "message": "Доступ запрашивается для каждого чата отдельно — включайте только те сервисы, которыми пользуетесь."
+  },
+  "accessPageTitle": {
+    "message": "Включение доступа"
+  },
+  "accessPageEnable": {
+    "message": "Включить доступ"
+  },
+  "accessPageDone": {
+    "message": "Доступ выдан! Можете закрыть эту вкладку и обновить страницу чата."
+  },
+  "accessPageIntro": {
+    "message": "Расширению нужен доступ к $1, чтобы работать на этом сайте. Chrome попросит подтверждение."
+  },
+  "platformContextPrompt": {
+    "message": "Вы на сайте $1 — включите доступ, чтобы диктовать здесь"
+  },
+  "settingsTabPlatforms": {
+    "message": "Платформы"
+  },
+  "platformEnableAll": {
+    "message": "Включить все"
+  },
+  "accessPageOpenSite": {
+    "message": "Открыть"
+  },
+  "platformRefresh": {
+    "message": "Обновить статусы доступа"
+  },
+  "updatePlatformsTitle": {
+    "message": "Новое: Kimi, Qwen, Grok, Z.ai и Perplexity"
+  },
+  "updatePlatformsText": {
+    "message": "Эти чаты не активны, пока вы не дадите доступ — Chrome требует явного разрешения для каждого нового сайта. Можно включить все сразу или по одному."
+  },
+  "updatePlatformsButton": {
+    "message": "Включить доступ"
+  },
+  "platformManualTitle": {
+    "message": "Не получилось? Включите доступ вручную"
+  },
+  "platformManualStep1": {
+    "message": "Откройте chrome://extensions в новой вкладке (или меню Chrome ⋮ → Расширения → Управление расширениями)."
+  },
+  "platformManualStep2": {
+    "message": "Найдите «$1» и нажмите «Подробнее»."
+  },
+  "platformManualStep3": {
+    "message": "Прокрутите вниз до раздела «Доступ к сайтам»."
+  },
+  "platformManualStep4": {
+    "message": "Выберите «На указанных сайтах» и добавьте адреса нужных чатов (например: https://www.kimi.ai/)."
+  },
+  "platformManualStep5": {
+    "message": "Или проще: откройте сайт чата, нажмите значок пазла справа вверху, найдите расширение и в его меню ⋮ выберите «Всегда разрешать на этом сайте»."
   }
 }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enable access</title>
+  <style>
+    body {
+      margin: 0; padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8f9fa; color: #1a1a2e;
+      display: flex; justify-content: center;
+    }
+    .card {
+      max-width: 420px; width: 100%;
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 14px;
+      padding: 24px; text-align: center;
+    }
+    .chip {
+      width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; color: #0d1017;
+    }
+    h1 { font-size: 18px; margin: 0 0 8px; }
+    p { font-size: 13px; color: #555; line-height: 1.5; margin: 0 0 18px; }
+    button {
+      font-size: 14px; font-weight: 700; border: none; cursor: pointer;
+      background: #1d8bf1; color: #fff; border-radius: 9px; padding: 10px 22px;
+    }
+    button:disabled { opacity: .5; cursor: default; }
+    .done { color: #16a34a; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="chip" id="chip"></div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+    <button id="enableBtn"></button>
+  </div>
+  <script type="module" src="access.js"></script>
+</body>
+</html>

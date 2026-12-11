@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "author": "Petr Bogutskii",
@@ -9,27 +9,16 @@
     "storage",
     "contextMenus",
     "activeTab",
-    "alarms"
+    "alarms",
+    "scripting"
   ],
   "host_permissions": [
     "*://chatgpt.com/*",
-    "*://chat.deepseek.com/*",
-    "*://kimi.com/*",
-    "*://www.kimi.com/*",
-    "*://kimi.ai/*",
-    "*://www.kimi.ai/*",
-    "*://kimi.moonshot.cn/*",
-    "*://chat.qwen.ai/*",
-    "*://grok.com/*",
-    "*://www.grok.com/*",
-    "*://z.ai/*",
-    "*://www.z.ai/*",
-    "*://chat.z.ai/*",
-    "*://perplexity.ai/*",
-    "*://www.perplexity.ai/*"
+    "*://chat.deepseek.com/*"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "action": {
     "default_popup": "popup.html",
@@ -42,20 +31,7 @@
     {
       "matches": [
         "*://chatgpt.com/*",
-        "*://chat.deepseek.com/*",
-        "*://kimi.com/*",
-        "*://www.kimi.com/*",
-        "*://kimi.ai/*",
-        "*://www.kimi.ai/*",
-        "*://kimi.moonshot.cn/*",
-        "*://chat.qwen.ai/*",
-        "*://grok.com/*",
-        "*://www.grok.com/*",
-        "*://z.ai/*",
-        "*://www.z.ai/*",
-        "*://chat.z.ai/*",
-        "*://perplexity.ai/*",
-        "*://www.perplexity.ai/*"
+        "*://chat.deepseek.com/*"
       ],
       "js": [
         "content.js"
@@ -84,25 +60,29 @@
         "changelog.js",
         "voiceCommands.js",
         "page-bridge.js",
-        "qwenTheme.js"
+        "qwenTheme.js",
+        "platforms.js",
+        "access.html",
+        "access.js"
       ],
       "matches": [
-        "*://chatgpt.com/*",
-        "*://chat.deepseek.com/*",
-        "*://kimi.com/*",
-        "*://www.kimi.com/*",
-        "*://kimi.ai/*",
-        "*://www.kimi.ai/*",
-        "*://kimi.moonshot.cn/*",
-        "*://chat.qwen.ai/*",
-        "*://grok.com/*",
-        "*://www.grok.com/*",
-        "*://z.ai/*",
-        "*://www.z.ai/*",
-        "*://chat.z.ai/*",
-        "*://perplexity.ai/*",
-        "*://www.perplexity.ai/*"
+        "<all_urls>"
       ]
     }
+  ],
+  "optional_host_permissions": [
+    "*://kimi.com/*",
+    "*://www.kimi.com/*",
+    "*://kimi.ai/*",
+    "*://www.kimi.ai/*",
+    "*://kimi.moonshot.cn/*",
+    "*://chat.qwen.ai/*",
+    "*://grok.com/*",
+    "*://www.grok.com/*",
+    "*://z.ai/*",
+    "*://www.z.ai/*",
+    "*://chat.z.ai/*",
+    "*://perplexity.ai/*",
+    "*://www.perplexity.ai/*"
   ]
 }

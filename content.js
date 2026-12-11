@@ -3447,6 +3447,40 @@ const resolveCurrentTabId = async () => {
       actions.appendChild(dismissBtn);
       card.appendChild(title);
       card.appendChild(text);
+
+      // Multi-platform announcement: optional sites stay inactive until the
+      // user explicitly grants access, so the update card is the one chance
+      // to tell existing users — and the button deep-links straight into the
+      // Platforms settings tab where the grant is one click away.
+      const platformBlock = document.createElement('div');
+      platformBlock.style.cssText = 'margin-top:10px;padding:10px;border-radius:8px;background:rgba(29,139,241,.08);border:1px solid rgba(29,139,241,.25);';
+
+      const platformTitle = document.createElement('div');
+      platformTitle.style.cssText = 'font-weight:700;font-size:13px;margin-bottom:4px;';
+      platformTitle.textContent = t('updatePlatformsTitle');
+
+      const platformText = document.createElement('div');
+      platformText.style.cssText = 'font-size:12px;line-height:1.45;opacity:.85;margin-bottom:8px;';
+      platformText.textContent = t('updatePlatformsText');
+
+      const platformBtn = document.createElement('button');
+      platformBtn.classList.add('onboarding-button');
+      platformBtn.style.cssText = 'border:none;cursor:pointer;width:100%;text-align:center;';
+      platformBtn.textContent = t('updatePlatformsButton');
+      platformBtn.addEventListener('click', () => {
+        card.remove();
+        openModal();
+        // The activator is registered while setupModal runs — long done by
+        // the time this card can appear, but guard just in case.
+        if (typeof window.__vttActivateSettingsTab === 'function') {
+          window.__vttActivateSettingsTab('platforms');
+        }
+      });
+
+      platformBlock.appendChild(platformTitle);
+      platformBlock.appendChild(platformText);
+      platformBlock.appendChild(platformBtn);
+      card.appendChild(platformBlock);
       card.appendChild(actions);
       document.body.appendChild(card);
 

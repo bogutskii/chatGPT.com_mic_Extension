@@ -1,0 +1,6 @@
+{
+  "comment": "Approved mandatory permission baseline. The release check fails if manifest.json grows beyond this. Update ONLY deliberately when a new mandatory permission is truly unavoidable — never for new platforms (they belong in optional_host_permissions).",
+  "permissions": ["storage", "contextMenus", "activeTab", "alarms", "scripting"],
+  "host_permissions": ["*://chatgpt.com/*", "*://chat.deepseek.com/*"],
+  "content_script_matches": ["*://chatgpt.com/*", "*://chat.deepseek.com/*"]
+}

@@ -1,3 +1,5 @@
+import {PLATFORMS, OPTIONAL_PLATFORMS, platformScriptId} from './platforms.js';
+
 // Builds the context menus honoring the interface-language override: when
 // the user picked a UI language in settings, menu titles come from that
 // locale's messages.json instead of the browser UI language.
@@ -58,6 +60,38 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  // Permission requests from in-page UI. The user gesture survives exactly
+  // one sendMessage hop — but only for this synchronous turn — so
+  // permissions.request MUST be invoked before any await in this listener.
+  // If the gesture did not propagate (older Chrome), the call throws; the
+  // content script then falls back to the access.html bridge page.
+  if (message?.action === 'request-platform-access') {
+    // Mandatory platforms are included as well: the user can withhold even
+    // required host permissions in Chrome's site-access settings, and the
+    // permissions API explicitly supports re-requesting withheld required
+    // permissions. Already-granted origins resolve silently, so requesting
+    // everything is safe — only the missing pieces trigger the prompt.
+    const targets = message.platform === 'all'
+      ? PLATFORMS
+      : PLATFORMS.filter((pl) => pl.id === message.platform);
+    const origins = targets.flatMap((pl) => pl.hostPatterns);
+    if (!origins.length) {
+      sendResponse({granted: false, error: 'unknown-platform'});
+      return true;
+    }
+    let requestPromise;
+    try {
+      requestPromise = chrome.permissions.request({origins});
+    } catch {
+      sendResponse({granted: false, error: 'gesture-lost'});
+      return true;
+    }
+    requestPromise
+      .then((granted) => sendResponse({granted: Boolean(granted)}))
+      .catch(() => sendResponse({granted: false, error: 'gesture-lost'}));
+    return true;
+  }
+
   if (message?.action === 'voice-get-tab-id') {
     sendResponse({ tabId: sender?.tab?.id ?? null });
     return true;
@@ -114,6 +148,21 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+
+  if (message?.action === 'get-platform-access') {
+    (async () => {
+      const states = {};
+      // Mandatory hosts are reported honestly too: the user can withhold
+      // even required site access in Chrome settings, and hardcoding true
+      // here made the UI lie about ChatGPT/DeepSeek being enabled.
+      for (const platform of PLATFORMS) {
+        states[platform.id] = await hasHostAccess(platform.hostPatterns);
+      }
+      sendResponse({states});
+    })();
+    return true;
+  }
+
   if (message?.action === 'check-for-updates') {
     try {
       chrome.runtime.requestUpdateCheck((status, details) => {
@@ -146,6 +195,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message?.action === 'open-site-tab') {
     const allowed = [
+      chrome.runtime.getURL('access.html'),
       'https://chatgpt.com/',
       'https://chat.deepseek.com/',
       'https://www.kimi.com/',
@@ -155,13 +205,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       'https://chat.z.ai/',
       'https://www.perplexity.ai/',
     ];
-    if (allowed.includes(message.url)) {
+    const isAccessPage = typeof message.url === 'string'
+      && message.url.startsWith(chrome.runtime.getURL('access.html'));
+    if (isAccessPage || allowed.includes(message.url)) {
       chrome.tabs.create({ url: message.url });
     }
     // Must respond synchronously: without it the port closes, the sender's
     // callback sees runtime.lastError and fires its window.open fallback —
     // which is what opened a second tab.
-    sendResponse({ success: allowed.includes(message.url) });
+    sendResponse({ success: isAccessPage || allowed.includes(message.url) });
     return false;
   }
 
@@ -176,6 +228,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 const UPDATE_CHECK_ALARM = 'vtt-update-check';
 
 const markUpdateAvailable = async (version) => {
+  // One notification per version, ever: if the user already dismissed the
+  // card for this exact version, the periodic 4-hour check must not re-arm
+  // the badge. Only an even newer release notifies again — or a manual check.
+  const {dismissedUpdateVersion} = await chrome.storage.local.get('dismissedUpdateVersion');
+  if (dismissedUpdateVersion !== undefined && (version || '') === dismissedUpdateVersion) {
+    return;
+  }
   await chrome.storage.local.set({pendingUpdateVersion: version || ''});
   chrome.action.setBadgeText({text: '!'});
   chrome.action.setBadgeBackgroundColor({color: '#e5484d'});
@@ -207,3 +266,101 @@ chrome.runtime.onStartup.addListener(runUpdateCheck);
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === UPDATE_CHECK_ALARM) runUpdateCheck();
 });
+
+// --- Optional platform access engine ---
+// Optional platforms have no static content scripts: they are registered
+// dynamically only while the user-granted host permission exists. Sync is
+// idempotent — fixed script ids make re-runs safe after worker restarts.
+const hasHostAccess = async (patterns) => {
+  try {
+    return await chrome.permissions.contains({origins: patterns});
+  } catch {
+    return false;
+  }
+};
+
+const syncPlatformContentScripts = async () => {
+  let registered;
+  try {
+    registered = await chrome.scripting.getRegisteredContentScripts();
+  } catch (error) {
+    console.warn('Failed to list registered content scripts:', error);
+    return;
+  }
+  const registeredIds = new Set(registered.map((script) => script.id));
+  for (const platform of OPTIONAL_PLATFORMS) {
+    const id = platformScriptId(platform.id);
+    const granted = await hasHostAccess(platform.hostPatterns);
+    if (granted && !registeredIds.has(id)) {
+      try {
+        await chrome.scripting.registerContentScripts([{
+          id,
+          matches: platform.hostPatterns,
+          js: ['content.js'],
+          runAt: 'document_idle',
+        }]);
+      } catch (error) {
+        console.warn(`Failed to register content script for ${platform.id}:`, error);
+      }
+    } else if (!granted && registeredIds.has(id)) {
+      try {
+        await chrome.scripting.unregisterContentScripts({ids: [id]});
+      } catch (error) {
+        console.warn(`Failed to unregister content script for ${platform.id}:`, error);
+      }
+    }
+  }
+};
+
+// Dynamically registered scripts apply only to future page loads — inject
+// into already-open platform tabs right after a fresh grant so the user
+// does not have to reload manually.
+const injectIntoOpenPlatformTabs = async (platform) => {
+  let tabs;
+  try {
+    tabs = await chrome.tabs.query({url: platform.hostPatterns});
+  } catch {
+    return;
+  }
+  for (const tab of tabs || []) {
+    if (!tab?.id) continue;
+    try {
+      await chrome.scripting.executeScript({target: {tabId: tab.id}, files: ['content.js']});
+    } catch {
+      // Chrome-protected or not-yet-loaded pages cannot be injected — the
+      // next navigation will pick the script up through registration.
+    }
+  }
+};
+
+// Grants and revokes can happen outside the extension UI (Chrome settings,
+// the toolbar puzzle menu). Open in-page modals cannot observe that, so the
+// worker pushes a change notification to every platform tab — the modal
+// re-queries its access states on receipt.
+const broadcastAccessChange = () => {
+  const patterns = PLATFORMS.flatMap((pl) => pl.hostPatterns);
+  chrome.tabs.query({url: patterns}, (tabs) => {
+    for (const tab of tabs || []) {
+      if (!tab?.id) continue;
+      chrome.tabs.sendMessage(tab.id, {action: 'platform-access-changed'}, () => {
+        void chrome.runtime.lastError;
+      });
+    }
+  });
+};
+
+chrome.permissions.onAdded.addListener(({origins}) => {
+  syncPlatformContentScripts();
+  for (const platform of OPTIONAL_PLATFORMS) {
+    if ((origins || []).some((origin) => platform.hostPatterns.includes(origin))) {
+      injectIntoOpenPlatformTabs(platform);
+    }
+  }
+  broadcastAccessChange();
+});
+chrome.permissions.onRemoved.addListener(() => {
+  syncPlatformContentScripts();
+  broadcastAccessChange();
+});
+chrome.runtime.onInstalled.addListener(syncPlatformContentScripts);
+chrome.runtime.onStartup.addListener(syncPlatformContentScripts);

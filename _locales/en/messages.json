@@ -431,5 +431,74 @@
   },
   "updateCheckError": {
     "message": "Couldn't check for updates — try again later."
+  },
+  "platformsTitle": {
+    "message": "AI chats access"
+  },
+  "platformAlwaysOn": {
+    "message": "Always on"
+  },
+  "platformEnabled": {
+    "message": "On"
+  },
+  "platformEnable": {
+    "message": "Enable"
+  },
+  "platformsHint": {
+    "message": "Access is requested per chat — enable only the services you use."
+  },
+  "accessPageTitle": {
+    "message": "Enable access"
+  },
+  "accessPageEnable": {
+    "message": "Enable access"
+  },
+  "accessPageDone": {
+    "message": "Access granted! You can close this tab and reload the chat page."
+  },
+  "accessPageIntro": {
+    "message": "The extension needs access to $1 to work on this site. Chrome will ask for confirmation."
+  },
+  "platformContextPrompt": {
+    "message": "You are on $1 — enable access to dictate here"
+  },
+  "settingsTabPlatforms": {
+    "message": "Platforms"
+  },
+  "platformEnableAll": {
+    "message": "Enable all"
+  },
+  "accessPageOpenSite": {
+    "message": "Open"
+  },
+  "platformRefresh": {
+    "message": "Refresh access statuses"
+  },
+  "updatePlatformsTitle": {
+    "message": "New: Kimi, Qwen, Grok, Z.ai and Perplexity"
+  },
+  "updatePlatformsText": {
+    "message": "These chats stay off until you allow access — Chrome requires your explicit approval for each new site. Enable them all at once or one by one."
+  },
+  "updatePlatformsButton": {
+    "message": "Enable access"
+  },
+  "platformManualTitle": {
+    "message": "Didn't work? Enable access manually"
+  },
+  "platformManualStep1": {
+    "message": "Open chrome://extensions in a new tab (or Chrome menu ⋮ → Extensions → Manage extensions)."
+  },
+  "platformManualStep2": {
+    "message": "Find “$1” and click “Details”."
+  },
+  "platformManualStep3": {
+    "message": "Scroll down to the “Site access” section."
+  },
+  "platformManualStep4": {
+    "message": "Choose “On specific sites” and add the chat addresses you need (e.g. https://www.kimi.ai/)."
+  },
+  "platformManualStep5": {
+    "message": "Or simpler: open the chat site, click the puzzle-piece icon at the top right, find the extension and choose “Always allow on this site” in its ⋮ menu."
   }
 }

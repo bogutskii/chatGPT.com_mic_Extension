@@ -38,6 +38,11 @@ Your voice data never leaves your device. All processing happens inside the brow
 
 **What’s New**
 
+**Version 3.1.2**
+- New AI chats — Kimi, Qwen, Grok, Z.ai and Perplexity — now turn on individually: open the extension popup or Settings → Platforms and enable access. Chrome asks your approval once, and the extension is never disabled by updates again.
+- Voice commands got smarter: “undo three” undoes several phrases at once, “delete five” removes words one by one, and commands fire instantly without waiting for a pause.
+- The extension now checks for updates itself and shows a badge when a new version is ready to install.
+
 **Version 3.1**
 - Added support for five new AI chats: dictation, voice commands, phrase replacements, language switching and silence auto-send now use site-specific composer adapters.
 - Added direct Lexical and Tiptap editor integration so multiline text is inserted, replaced and cleared reliably in modern chat composers.
@@ -88,6 +93,11 @@ Your voice data never leaves your device. All processing happens inside the brow
 
 **Что нового**
 
+**Версия 3.1.2**
+- Новые AI-чаты — Kimi, Qwen, Grok, Z.ai и Perplexity — теперь включаются по одному: откройте popup расширения или Настройки → Платформы и дайте доступ. Chrome один раз спросит разрешение, и обновления больше никогда не отключат расширение.
+- Голосовые команды стали умнее: «отмена три» отменяет сразу несколько фраз, «удали пять» стирает слова по одному, а команды срабатывают мгновенно, не дожидаясь паузы.
+- Расширение теперь само проверяет обновления и показывает значок, когда новая версия готова к установке.
+
 **Версия 3.1**
 - Добавлена поддержка пяти новых AI-чатов: диктовка, голосовые команды, замены фраз, переключение языка и автоотправка теперь работают через адаптеры конкретных сайтов.
 - Добавлена прямая интеграция с редакторами Lexical и Tiptap: многострочный текст надёжно вставляется, заменяется и очищается в современных полях ввода.
@@ -136,6 +146,11 @@ Características principales:
 Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza dentro del navegador mediante la API Web Speech integrada.
 
 **Novedades**
+
+**Versión 3.1.2**
+- Los nuevos chats de IA — Kimi, Qwen, Grok, Z.ai y Perplexity — ahora se activan individualmente: abre el popup de la extensión o Ajustes → Plataformas y permite el acceso. Chrome pide tu aprobación una vez, y las actualizaciones ya nunca desactivan la extensión.
+- Los comandos de voz son más inteligentes: «deshacer tres» deshace varias frases a la vez, «borra cinco» elimina palabras una a una, y los comandos se ejecutan al instante sin esperar una pausa.
+- La extensión ahora busca actualizaciones por sí misma y muestra una insignia cuando hay una nueva versión lista.
 
 **Versión 3.1**
 - Añadido soporte para cinco nuevos chats de IA: el dictado, los comandos de voz, los reemplazos, el cambio de idioma y el envío automático usan adaptadores específicos de cada sitio.
@@ -186,6 +201,11 @@ Tus datos de voz nunca salen de tu dispositivo. Todo el procesamiento se realiza
 
 **Що нового**
 
+**Версія 3.1.2**
+- Нові AI-чати — Kimi, Qwen, Grok, Z.ai та Perplexity — тепер вмикаються окремо: відкрийте popup розширення або Налаштування → Платформи й надайте доступ. Chrome один раз запитає дозвіл, і оновлення більше ніколи не вимкнуть розширення.
+- Голосові команди стали розумнішими: «скасувати три» скасовує одразу кілька фраз, «видали п'ять» стирає слова по одному, а команди спрацьовують миттєво, не чекаючи паузи.
+- Розширення тепер саме перевіряє оновлення й показує значок, коли нова версія готова до встановлення.
+
 **Версія 3.1**
 - Додано підтримку п'яти нових AI-чатів: диктування, голосові команди, заміни фраз, перемикання мови й автовідправка працюють через адаптери конкретних сайтів.
 - Додано пряму інтеграцію з редакторами Lexical і Tiptap: багаторядковий текст надійно вставляється, замінюється й очищається в сучасних полях введення.
@@ -234,6 +254,11 @@ AI 채팅 음성 입력
 음성 데이터는 절대 기기를 떠나지 않습니다. 모든 처리는 내장된 Web Speech API를 사용하여 브라우저 내부에서 이루어집니다.
 
 **업데이트 내용**
+
+**버전 3.1.2**
+- 새 AI 채팅 — Kimi, Qwen, Grok, Z.ai, Perplexity — 이제 개별적으로 켤 수 있습니다. 확장 프로그램 팝업 또는 설정 → 플랫폼에서 액세스를 허용하세요. Chrome이 한 번만 승인을 요청하며, 업데이트가 확장 프로그램을 다시 비활성화하지 않습니다.
+- 음성 명령이 더 똑똑해졌습니다: “세 번 취소”는 여러 문구를 한꺼번에 취소하고, “다섯 단어 삭제”는 단어를 하나씩 지우며, 명령은 멈춤을 기다리지 않고 즉시 실행됩니다.
+- 확장 프로그램이 스스로 업데이트를 확인하고 새 버전이 준비되면 배지를 표시합니다.
 
 **버전 3.1**
 - 5개의 새로운 AI 채팅 지원을 추가했습니다. 받아쓰기, 음성 명령, 문구 대체, 언어 전환, 무음 자동 전송이 사이트별 작성기 어댑터를 사용합니다.
@@ -284,6 +309,11 @@ Vos données vocales ne quittent jamais votre appareil. Tout le traitement s'eff
 
 **Nouveautés**
 
+**Version 3.1.2**
+- Les nouveaux chats IA — Kimi, Qwen, Grok, Z.ai et Perplexity — s'activent désormais individuellement : ouvrez le popup de l'extension ou Réglages → Plateformes et autorisez l'accès. Chrome demande votre approbation une seule fois, et les mises à jour ne désactivent plus jamais l'extension.
+- Les commandes vocales sont plus intelligentes : « annuler trois » annule plusieurs phrases d'un coup, « supprime cinq » efface les mots un par un, et les commandes s'exécutent instantanément sans attendre de pause.
+- L'extension vérifie désormais elle-même les mises à jour et affiche un badge quand une nouvelle version est prête.
+
 **Version 3.1**
 - Ajout de la prise en charge de cinq nouveaux chats IA : dictée, commandes vocales, remplacements, changement de langue et envoi automatique utilisent des adaptateurs propres à chaque site.
 - Ajout d’une intégration directe aux éditeurs Lexical et Tiptap pour insérer, remplacer et effacer le texte multiligne de façon fiable.
@@ -332,6 +362,11 @@ AI चैट के लिए वॉइस इनपुट
 आपकी आवाज़ का डेटा कभी भी आपके डिवाइस को नहीं छोड़ता। सारी प्रोसेसिंग बिल्ट-इन Web Speech API के माध्यम से ब्राउज़र के अंदर होती है।
 
 **नया क्या है**
+
+**संस्करण 3.1.2**
+- नई AI चैट — Kimi, Qwen, Grok, Z.ai और Perplexity — अब अलग-अलग चालू होती हैं: एक्सटेंशन popup या सेटिंग्स → प्लेटफ़ॉर्म खोलें और एक्सेस दें। Chrome एक बार स्वीकृति मांगता है, और अपडेट अब कभी एक्सटेंशन बंद नहीं करेंगे।
+- वॉइस कमांड अब और बेहतर: «तीन पूर्ववत» एक साथ कई वाक्य पूर्ववत करती है, «पांच हटाओ» शब्द एक-एक करके मिटाती है, और कमांड बिना ठहराव की प्रतीक्षा किए तुरंत चलती हैं।
+- एक्सटेंशन अब खुद अपडेट जांचता है और नया संस्करण तैयार होने पर बैज दिखाता है।
 
 **संस्करण 3.1**
 - पांच नई AI चैट के लिए समर्थन जोड़ा गया: डिक्टेशन, वॉइस कमांड, फ्रेज़ रिप्लेसमेंट, भाषा स्विचिंग और ऑटो-सेंड अब साइट-विशिष्ट कंपोज़र एडाप्टर इस्तेमाल करते हैं।

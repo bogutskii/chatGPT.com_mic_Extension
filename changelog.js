@@ -1,5 +1,52 @@
 // Changelog data per version and locale
 const CHANGELOG_DATA = {
+  '3.1.2': {
+    en: [
+      "New AI chats — Kimi, Qwen, Grok, Z.ai and Perplexity — now turn on individually: open the extension popup or Settings → Platforms and enable access. Chrome asks your approval once, and the extension is never disabled by updates again.",
+      "Voice commands got smarter: \u201cundo three\u201d undoes several phrases at once, \u201cdelete five\u201d removes words one by one, and commands fire instantly without waiting for a pause.",
+      "The extension now checks for updates itself and shows a badge when a new version is ready to install.",
+    ],
+    ru: [
+      "Новые AI-чаты — Kimi, Qwen, Grok, Z.ai и Perplexity — теперь включаются по одному: откройте popup расширения или Настройки → Платформы и дайте доступ. Chrome один раз спросит разрешение, и обновления больше никогда не отключат расширение.",
+      "Голосовые команды стали умнее: «отмена три» отменяет сразу несколько фраз, «удали пять» стирает слова по одному, а команды срабатывают мгновенно, не дожидаясь паузы.",
+      "Расширение теперь само проверяет обновления и показывает значок, когда новая версия готова к установке.",
+    ],
+    uk: [
+      "Нові AI-чати — Kimi, Qwen, Grok, Z.ai та Perplexity — тепер вмикаються окремо: відкрийте popup розширення або Налаштування → Платформи й надайте доступ. Chrome один раз запитає дозвіл, і оновлення більше ніколи не вимкнуть розширення.",
+      "Голосові команди стали розумнішими: «скасувати три» скасовує одразу кілька фраз, «видали п'ять» стирає слова по одному, а команди спрацьовують миттєво, не чекаючи паузи.",
+      "Розширення тепер саме перевіряє оновлення й показує значок, коли нова версія готова до встановлення.",
+    ],
+    es: [
+      "Los nuevos chats de IA — Kimi, Qwen, Grok, Z.ai y Perplexity — ahora se activan individualmente: abre el popup de la extensión o Ajustes → Plataformas y permite el acceso. Chrome pide tu aprobación una vez, y las actualizaciones ya nunca desactivan la extensión.",
+      "Los comandos de voz son más inteligentes: «deshacer tres» deshace varias frases a la vez, «borra cinco» elimina palabras una a una, y los comandos se ejecutan al instante sin esperar una pausa.",
+      "La extensión ahora busca actualizaciones por sí misma y muestra una insignia cuando hay una nueva versión lista.",
+    ],
+    fr: [
+      "Les nouveaux chats IA — Kimi, Qwen, Grok, Z.ai et Perplexity — s'activent désormais individuellement : ouvrez le popup de l'extension ou Réglages → Plateformes et autorisez l'accès. Chrome demande votre approbation une seule fois, et les mises à jour ne désactivent plus jamais l'extension.",
+      "Les commandes vocales sont plus intelligentes : « annuler trois » annule plusieurs phrases d'un coup, « supprime cinq » efface les mots un par un, et les commandes s'exécutent instantanément sans attendre de pause.",
+      "L'extension vérifie désormais elle-même les mises à jour et affiche un badge quand une nouvelle version est prête.",
+    ],
+    pt: [
+      "Os novos chats de IA — Kimi, Qwen, Grok, Z.ai e Perplexity — agora são ativados individualmente: abra o popup da extensão ou Configurações → Plataformas e permita o acesso. O Chrome pede sua aprovação uma vez, e as atualizações nunca mais desativam a extensão.",
+      "Os comandos de voz ficaram mais inteligentes: «desfazer três» desfaz várias frases de uma vez, «apagar cinco» remove palavras uma a uma, e os comandos disparam instantaneamente sem esperar uma pausa.",
+      "A extensão agora verifica atualizações sozinha e mostra um selo quando uma nova versão está pronta.",
+    ],
+    hi: [
+      "नई AI चैट — Kimi, Qwen, Grok, Z.ai और Perplexity — अब अलग-अलग चालू होती हैं: एक्सटेंशन popup या सेटिंग्स → प्लेटफ़ॉर्म खोलें और एक्सेस दें। Chrome एक बार स्वीकृति मांगता है, और अपडेट अब कभी एक्सटेंशन बंद नहीं करेंगे।",
+      "वॉइस कमांड अब और बेहतर: «तीन पूर्ववत» एक साथ कई वाक्य पूर्ववत करती है, «पांच हटाओ» शब्द एक-एक करके मिटाती है, और कमांड बिना ठहराव की प्रतीक्षा किए तुरंत चलती हैं।",
+      "एक्सटेंशन अब खुद अपडेट जांचता है और नया संस्करण तैयार होने पर बैज दिखाता है।",
+    ],
+    ko: [
+      "새 AI 채팅 — Kimi, Qwen, Grok, Z.ai, Perplexity — 이제 개별적으로 켤 수 있습니다. 확장 프로그램 팝업 또는 설정 → 플랫폼에서 액세스를 허용하세요. Chrome이 한 번만 승인을 요청하며, 업데이트가 확장 프로그램을 다시 비활성화하지 않습니다.",
+      "음성 명령이 더 똑똑해졌습니다: \u201c세 번 취소\u201d는 여러 문구를 한꺼번에 취소하고, \u201c다섯 단어 삭제\u201d는 단어를 하나씩 지우며, 명령은 멈춤을 기다리지 않고 즉시 실행됩니다.",
+      "확장 프로그램이 스스로 업데이트를 확인하고 새 버전이 준비되면 배지를 표시합니다.",
+    ],
+    zh: [
+      "新的 AI 聊天网站——Kimi、Qwen、Grok、Z.ai 和 Perplexity——现在可以单独启用：打开扩展弹窗或 设置 → 平台 并授予访问权限。Chrome 只会请求一次批准，更新再也不会禁用扩展。",
+      "语音命令更智能：\u201c撤销三次\u201d一次撤销多个短语，\u201c删除五个\u201d逐词删除，命令立即执行，无需等待停顿。",
+      "扩展现在会自动检查更新，并在新版本就绪时显示徽章。",
+    ],
+  },
   '3.1': {
     en: [
       "Added support for five new AI chats: dictation, voice commands, phrase replacements, language switching and silence auto-send now use site-specific composer adapters.",
@@ -134,7 +181,7 @@ const CHANGELOG_DATA = {
   },
 };
 
-export const CURRENT_VERSION = '3.1';
+export const CURRENT_VERSION = '3.1.2';
 
 export const VERSIONS = Object.keys(CHANGELOG_DATA).sort().reverse();
 
