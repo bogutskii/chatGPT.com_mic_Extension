@@ -1,6 +1,6 @@
 import {getState, setState} from './state.js';
 import {t, UI_LANGUAGES, getStoreReviewUrl} from './i18n.js';
-import {CURRENT_VERSION} from './changelog.js';
+import {CURRENT_VERSION, getChangelog} from './changelog.js';
 import {syncQwenDarkTheme} from './qwenTheme.js';
 import {PLATFORMS as PLATFORM_REGISTRY} from './platforms.js';
 
@@ -1160,8 +1160,28 @@ export const setupModal = async (modal, favoriteLanguages, updateLanguageSelecto
   const changelogTooltip = document.createElement('div');
   changelogTooltip.classList.add('changelog-tooltip');
 
-  // Clicking the version badge shows the rate/donate prompt — the same
-  // message users see in the onboarding review card.
+  // Clicking the version badge shows the release notes for the current
+  // version — the same entries that go into the store listing — followed
+  // by the rate/donate prompt. The locale follows the UI-language override,
+  // falling back to the browser language like chrome.i18n does.
+  const whatsNewTitle = document.createElement('div');
+  whatsNewTitle.classList.add('changelog-review-title');
+  whatsNewTitle.textContent = `${t('ariaWhatsNew')} — v${CURRENT_VERSION}`;
+  changelogTooltip.appendChild(whatsNewTitle);
+
+  const uiLang = (getState().uiLanguage && getState().uiLanguage !== 'auto')
+    ? getState().uiLanguage
+    : ((chrome.i18n?.getUILanguage?.() || navigator.language || 'en').slice(0, 2).toLowerCase());
+  getChangelog(CURRENT_VERSION, uiLang).forEach((entry) => {
+    const p = document.createElement('p');
+    p.textContent = entry;
+    changelogTooltip.appendChild(p);
+  });
+
+  const reviewDivider = document.createElement('div');
+  reviewDivider.style.cssText = 'border-top:1px solid rgba(255,255,255,.15);margin:10px 0;';
+  changelogTooltip.appendChild(reviewDivider);
+
   const reviewTitle = document.createElement('div');
   reviewTitle.classList.add('changelog-review-title');
   reviewTitle.textContent = t('reviewPromptTitle');
